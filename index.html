@@ -439,5 +439,5 @@ addEventListener('scroll',onScroll,{passive:true});onScroll();
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.15});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 </script>
-</body>
+<script>window.chatwootSettings={locale:"pt",position:"right",type:"standard",launcherTitle:"Fale connosco"};(function(d,t){var B="https://chat.estudioponte.pt",g=d.createElement(t),s=d.getElementsByTagName(t)[0];g.src=B+"/packs/js/sdk.js";g.async=!0;s.parentNode.insertBefore(g,s);g.onload=function(){window.chatwootSDK.run({websiteToken:"skeDq84DhWkRj7Pv6EfexXuC",baseUrl:B})}})(document,"script");</script></body>
 </html>
