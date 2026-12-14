@@ -400,8 +400,8 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
     <div class="kicker reveal">Contacto</div>
     <h2 class="reveal">Vamos construir a sua ponte?</h2>
     <p class="lead reveal">Diga-nos o nome do seu negócio e o que procura. Respondemos com uma ideia e uma demonstração.</p>
-    <a class="mail reveal" href="mailto:contacto@estudioponte.pt?subject=Pedido%20de%20proposta">contacto@estudioponte.pt</a>
-    <p class="reply reveal">Respondemos em 24 horas úteis.</p>
+    <a class="mail reveal" href="mailto:contacto@estudioponte.pt?subject=Pedido%20de%20proposta" data-copy="contacto@estudioponte.pt" title="Clique para copiar">contacto@estudioponte.pt</a>
+    <p class="reply reveal">Clique no email para o copiar, ou <a href="#" data-plano="Contacto" style="color:inherit;text-decoration:underline;text-underline-offset:3px">fale connosco já no chat</a>. Respondemos em 24 horas úteis.</p>
   </div>
 </section>
 
@@ -439,5 +439,5 @@ addEventListener('scroll',onScroll,{passive:true});onScroll();
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.15});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 </script>
-<script>window.chatwootSettings={locale:"pt",position:"right",type:"standard",launcherTitle:"Fale connosco"};(function(d,t){var B="https://chat.estudioponte.pt",g=d.createElement(t),s=d.getElementsByTagName(t)[0];g.src=B+"/packs/js/sdk.js";g.async=!0;s.parentNode.insertBefore(g,s);g.onload=function(){window.chatwootSDK.run({websiteToken:"skeDq84DhWkRj7Pv6EfexXuC",baseUrl:B})}})(document,"script");</script><script>document.addEventListener("click",function(e){var a=e.target.closest("[data-plano]");if(!a||!window.$chatwoot)return;e.preventDefault();try{window.$chatwoot.setCustomAttributes({plano:a.dataset.plano})}catch(_){}window.$chatwoot.toggle("open")});</script></body>
+<script>window.chatwootSettings={locale:"pt",position:"right",type:"standard",launcherTitle:"Fale connosco"};(function(d,t){var B="https://chat.estudioponte.pt",g=d.createElement(t),s=d.getElementsByTagName(t)[0];g.src=B+"/packs/js/sdk.js";g.async=!0;s.parentNode.insertBefore(g,s);g.onload=function(){window.chatwootSDK.run({websiteToken:"skeDq84DhWkRj7Pv6EfexXuC",baseUrl:B})}})(document,"script");</script><script>document.addEventListener("click",function(e){var a=e.target.closest("[data-plano]");if(!a||!window.$chatwoot)return;e.preventDefault();try{window.$chatwoot.setCustomAttributes({plano:a.dataset.plano})}catch(_){}window.$chatwoot.toggle("open")});</script><script>document.addEventListener("click",function(e){var a=e.target.closest("[data-copy]");if(!a||!navigator.clipboard)return;e.preventDefault();var v=a.dataset.copy,o=a.textContent;navigator.clipboard.writeText(v).then(function(){a.textContent="Email copiado ✓";setTimeout(function(){a.textContent=o},1800)})});</script></body>
 </html>
