@@ -80,6 +80,19 @@ nav ul a:hover{color:var(--ink)}
 @keyframes sc{60%{transform:translate(-50%,12px);opacity:0}100%{opacity:0}}
 @media(max-width:760px),(max-height:900px){.scroll{display:none}}
 @media(max-width:760px){.mark{width:min(60vw,300px)}.hero{padding:96px 0 48px}}
+/* ponte 2030: aura arco-íris, luz a percorrer o arco, luzes no tabuleiro */
+.lay.lm{position:relative}
+.aura{position:absolute;left:50%;top:42%;width:min(92vw,640px);aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);background:conic-gradient(from 0deg,#2443ff,#7d93ff,#b46bff,#ff6ad5,#ff6a3d,#ffd23d,#3dd6ff,#2443ff);filter:blur(80px);opacity:0;pointer-events:none;animation:auraIn 2s 1.6s forwards,auraSpin 22s linear infinite}
+@keyframes auraIn{to{opacity:.26}}
+@keyframes auraSpin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.comet{opacity:0;stroke-dasharray:.2 1.3;stroke-dashoffset:.2;animation:comet 5s cubic-bezier(.45,0,.25,1) 2.6s infinite;filter:drop-shadow(0 0 6px rgba(255,255,255,.9)) drop-shadow(0 0 16px rgba(180,107,255,.8))}
+.comet.r{animation-delay:2.75s;filter:none}
+@keyframes comet{0%{stroke-dashoffset:.2;opacity:0}6%{opacity:1}52%{stroke-dashoffset:-1;opacity:1}58%,100%{stroke-dashoffset:-1;opacity:0}}
+.car{opacity:0;animation:carIn .6s 2.4s forwards;filter:drop-shadow(0 0 5px #fff) drop-shadow(0 0 10px #7d93ff)}
+@keyframes carIn{to{opacity:1}}
+.hero h1 em{background:linear-gradient(90deg,#7d93ff,#b46bff,#ff6ad5,#ff9a5c,#7d93ff);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 9s linear infinite}
+@keyframes shine{to{background-position:300% 0}}
+@media (prefers-reduced-motion:reduce){.aura{opacity:.22}.comet,.car{display:none}}
 
 /* services */
 .services{background:var(--bg2)}
@@ -149,6 +162,13 @@ nav .navcta{display:none;padding:10px 18px;font-size:15px}
 .plan:hover{transform:translateY(-6px);border-color:var(--cob)}
 .plan.top{border-color:var(--cob);background:linear-gradient(180deg,rgba(36,67,255,.16),var(--card) 45%)}
 .plan .tag{position:absolute;top:-13px;left:28px;background:var(--sun);color:#0d0e14;font-size:13px;font-weight:700;padding:4px 12px;border-radius:999px;letter-spacing:.02em}
+@property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
+.plan.top::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1.5px;background:conic-gradient(from var(--a),#2443ff,#7d93ff,#b46bff,#ff6ad5,#ff6a3d,#ffd23d,#3dd6ff,#2443ff);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:rot 6s linear infinite;pointer-events:none}
+@keyframes rot{to{--a:360deg}}
+.plan .tag{z-index:2}
+.card{position:relative}
+.card::after,.plan::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(360px circle at var(--mx,50%) var(--my,-40%),rgba(125,147,255,.14),transparent 45%);opacity:0;transition:opacity .3s;pointer-events:none}
+@media (hover:hover){.card:hover::after,.plan:hover::after{opacity:1}}
 .plan .who{color:var(--mute);font-size:15px;margin-top:6px}
 .price{font-family:Unbounded;font-weight:800;font-size:44px;margin-top:22px;line-height:1}
 .price small{font-family:Inter;font-weight:500;font-size:16px;color:var(--soft)}
@@ -196,15 +216,19 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
   <div class="halo" aria-hidden="true"></div>
   <div class="grid" aria-hidden="true"></div>
   <div class="stage" id="stage">
-    <div class="lay" data-z="80">
+    <div class="lay lm" data-z="80">
+      <div class="aura" aria-hidden="true"></div>
       <svg class="mark" viewBox="0 0 400 300" role="img" aria-label="Símbolo do Estúdio Ponte: uma ponte em arco e o seu reflexo">
-        <defs><linearGradient id="arc" x1="0" x2="1"><stop offset="0" stop-color="#2443ff"/><stop offset=".5" stop-color="#7d93ff"/><stop offset="1" stop-color="#2443ff"/></linearGradient></defs>
+        <defs><linearGradient id="arc" x1="0" x2="1"><stop offset="0" stop-color="#2443ff"/><stop offset=".5" stop-color="#7d93ff"/><stop offset="1" stop-color="#2443ff"/></linearGradient><linearGradient id="rb" gradientUnits="userSpaceOnUse" x1="40" y1="0" x2="360" y2="0"><stop offset="0" stop-color="#ff6a3d"/><stop offset=".18" stop-color="#ffd23d"/><stop offset=".36" stop-color="#3dffb0"/><stop offset=".52" stop-color="#3dd6ff"/><stop offset=".7" stop-color="#7d93ff"/><stop offset=".85" stop-color="#b46bff"/><stop offset="1" stop-color="#ff6ad5"/></linearGradient></defs>
         <g class="sunb"><circle cx="318" cy="52" r="15" fill="#ff6a3d"/></g>
         <path class="draw glow" pathLength="1" d="M40 160 Q200 -40 360 160" fill="none" stroke="url(#arc)" stroke-width="14" stroke-linecap="round"/>
+        <path class="comet" pathLength="1" d="M40 160 Q200 -40 360 160" fill="none" stroke="url(#rb)" stroke-width="9" stroke-linecap="round"/>
         <path class="draw" pathLength="1" d="M120 103 V160 M200 62 V160 M280 103 V160" stroke="#f1eee8" stroke-width="5" stroke-linecap="round" fill="none" style="animation-delay:.9s"/>
         <path class="draw" pathLength="1" d="M18 160 H382" stroke="#f1eee8" stroke-width="12" stroke-linecap="round" fill="none" style="animation-delay:.6s"/>
+        <g class="cars"><circle class="car" r="3.6" fill="#3dd6ff" style="animation-delay:2.45s"><animateMotion dur="3.4s" begin="2.4s" repeatCount="indefinite" path="M30 160 H370"/></circle><circle class="car" r="3.6" fill="#ffd23d" style="animation-delay:3.15s"><animateMotion dur="4.6s" begin="3.1s" repeatCount="indefinite" path="M370 160 H30"/></circle></g>
         <g class="ripple" style="transform-origin:200px 170px">
           <path class="draw" pathLength="1" d="M40 180 Q200 360 360 180" fill="none" stroke="url(#arc)" stroke-width="10" stroke-linecap="round" opacity=".38" style="animation-delay:1.2s"/>
+          <path class="comet r" pathLength="1" d="M40 180 Q200 360 360 180" fill="none" stroke="url(#rb)" stroke-width="7" stroke-linecap="round" opacity=".45"/>
           <path d="M150 238 H250 M120 256 H280" stroke="#7d93ff" stroke-width="3" stroke-linecap="round" opacity=".25"/>
         </g>
       </svg>
@@ -418,17 +442,21 @@ const nav=document.getElementById('nav');
 const stage=document.getElementById('stage');
 const lays=[...stage.querySelectorAll('.lay')];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(reduce)document.querySelectorAll('.cars').forEach(g=>g.remove());
+const small=matchMedia('(max-width:760px)').matches;let bub=!small;
+function showBub(){if(!bub&&window.$chatwoot&&scrollY>innerHeight*.5){window.$chatwoot.toggleBubbleVisibility('show');bub=true}}
+addEventListener('chatwoot:ready',()=>{if(small&&!bub&&scrollY<=innerHeight*.5)window.$chatwoot.toggleBubbleVisibility('hide');showBub()});
 function tilt(x,y){
   if(reduce)return;
   stage.style.transform=`rotateY(${x*10}deg) rotateX(${-y*8}deg)`;
   lays.forEach(l=>{const z=+l.dataset.z;l.style.transform=`translate3d(${x*z*.35}px,${y*z*.35}px,${z}px)`});
 }
-addEventListener('pointermove',e=>tilt(e.clientX/innerWidth-.5,e.clientY/innerHeight-.5),{passive:true});
+addEventListener('pointermove',e=>{tilt(e.clientX/innerWidth-.5,e.clientY/innerHeight-.5);const c=e.target.closest&&e.target.closest('.card,.plan');if(c){const r=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px')}},{passive:true});
 const band=document.getElementById('band');
 const layers=[...band.querySelectorAll('.layer')];
 const spin=document.getElementById('spin');
 function onScroll(){
-  nav.classList.toggle('solid',scrollY>40);
+  nav.classList.toggle('solid',scrollY>40);showBub();
   if(reduce)return;
   const r=band.getBoundingClientRect();
   const off=r.top+r.height/2-innerHeight/2;
