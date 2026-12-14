@@ -8,6 +8,15 @@
 <meta property="og:title" content="Estúdio Ponte">
 <meta property="og:description" content="Sites e redes que ligam pessoas a negócios.">
 <meta name="theme-color" content="#0d0e14">
+<link rel="canonical" href="https://estudioponte.pt/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://estudioponte.pt/">
+<meta property="og:locale" content="pt_PT">
+<meta property="og:site_name" content="Estúdio Ponte">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ProfessionalService","name":"Estúdio Ponte","url":"https://estudioponte.pt/","email":"contacto@estudioponte.pt","description":"Sites, redes sociais, email profissional e WhatsApp automático para pequenos negócios em Portugal e nos países de língua portuguesa.","areaServed":["PT","AO","CV","MZ","BR"],"availableLanguage":"pt","priceRange":"€€","makesOffer":[{"@type":"Offer","name":"WhatsApp Inteligente","price":"19","priceCurrency":"EUR","description":"Mensalidade; instalação 99 €"},{"@type":"Offer","name":"WhatsApp Pro","price":"39","priceCurrency":"EUR","description":"Mensalidade; instalação 199 €"},{"@type":"Offer","name":"Tudo Tratado","price":"79","priceCurrency":"EUR","description":"Mensalidade a partir de 79 €"}]}
+</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Crect width='400' height='300' rx='60' fill='%230d0e14'/%3E%3Ccircle cx='318' cy='62' r='22' fill='%23ff6a3d'/%3E%3Cpath d='M40 170 Q200 -30 360 170' fill='none' stroke='%232443ff' stroke-width='26' stroke-linecap='round'/%3E%3Cpath d='M40 200 Q200 380 360 200' fill='none' stroke='%232443ff' stroke-width='18' stroke-linecap='round' opacity='.45'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -69,6 +78,8 @@ nav ul a:hover{color:var(--ink)}
 .scroll{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);width:26px;height:42px;border:2px solid var(--line);border-radius:14px}
 .scroll::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;border-radius:2px;background:var(--cob2);transform:translateX(-50%);animation:sc 1.8s infinite}
 @keyframes sc{60%{transform:translate(-50%,12px);opacity:0}100%{opacity:0}}
+@media(max-width:760px),(max-height:900px){.scroll{display:none}}
+@media(max-width:760px){.mark{width:min(60vw,300px)}.hero{padding:96px 0 48px}}
 
 /* services */
 .services{background:var(--bg2)}
@@ -78,6 +89,7 @@ nav ul a:hover{color:var(--ink)}
 .ico{width:54px;height:54px;border-radius:16px;background:rgba(36,67,255,.14);display:grid;place-items:center;margin-bottom:22px}
 .ico svg{width:28px;height:28px;stroke:var(--cob2);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .card p{color:var(--soft);margin-top:12px;font-size:17px}
+@media(min-width:900px){.cards{grid-template-columns:repeat(6,minmax(0,1fr))}.card{grid-column:span 2}.card:nth-child(n+4){grid-column:span 3}}
 
 /* band parallax */
 .band{position:relative;height:340px;overflow:hidden;display:grid;place-items:center;text-align:center;padding:0 22px}
@@ -125,6 +137,38 @@ nav ul a:hover{color:var(--ink)}
 .contact .ctas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:34px}
 .mail{font-family:Unbounded;font-weight:700;font-size:clamp(22px,3.4vw,38px);margin-top:26px;display:inline-block;text-decoration:none;border-bottom:3px solid var(--sun)}
 
+/* focus */
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--cob2);outline-offset:3px;border-radius:8px}
+nav .navcta{display:none;padding:10px 18px;font-size:15px}
+@media(max-width:760px){nav .navcta{display:inline-flex}}
+
+/* prices */
+.prices{background:var(--bg2)}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:22px;margin-top:54px;align-items:stretch}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:34px 28px;display:flex;flex-direction:column;position:relative;transition:transform .3s,border-color .3s}
+.plan:hover{transform:translateY(-6px);border-color:var(--cob)}
+.plan.top{border-color:var(--cob);background:linear-gradient(180deg,rgba(36,67,255,.16),var(--card) 45%)}
+.plan .tag{position:absolute;top:-13px;left:28px;background:var(--sun);color:#0d0e14;font-size:13px;font-weight:700;padding:4px 12px;border-radius:999px;letter-spacing:.02em}
+.plan .who{color:var(--mute);font-size:15px;margin-top:6px}
+.price{font-family:Unbounded;font-weight:800;font-size:44px;margin-top:22px;line-height:1}
+.price small{font-family:Inter;font-weight:500;font-size:16px;color:var(--soft)}
+.setup{color:var(--soft);font-size:15px;margin-top:8px}
+.plan ul{list-style:none;padding:0;margin:24px 0 28px;display:grid;gap:10px;font-size:16px;color:var(--soft)}
+.plan li{display:flex;gap:10px}
+.plan li::before{content:"";flex:none;width:18px;height:18px;margin-top:4px;border-radius:50%;background:rgba(36,67,255,.25) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12l4 4 8-8' fill='none' stroke='%237d93ff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") center/12px no-repeat}
+.plan .btn{margin-top:auto;justify-content:center}
+.note{color:var(--mute);font-size:15px;margin-top:26px;text-align:center}
+
+/* faq */
+.faq .qs{max-width:860px}
+.faq details{border-bottom:1px solid var(--line);padding:20px 0}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:18px;font-weight:600;font-size:19px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--card);border:1px solid var(--line);color:var(--cob2);font-size:22px;transition:transform .3s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{color:var(--soft);margin-top:12px;font-size:17px}
+.reply{color:var(--mute);font-size:15px;margin-top:18px}
+
 footer{border-top:1px solid var(--line);padding:30px 0;color:var(--mute);font-size:15px}
 footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
 </style>
@@ -141,8 +185,10 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
       <li><a href="#servicos">Serviços</a></li>
       <li><a href="#como">Como funciona</a></li>
       <li><a href="#trabalho">Trabalho</a></li>
+      <li><a href="#precos">Preços</a></li>
       <li><a href="#contacto">Contacto</a></li>
     </ul>
+    <a class="btn main navcta" href="#contacto">Proposta</a>
   </div>
 </nav>
 
@@ -172,7 +218,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
       </div>
     </div>
   </div>
-  <div class="scroll" aria-hidden="true"></div>
+  <a class="scroll" href="#servicos" aria-label="Descer para os serviços"></a>
 </header>
 
 <section class="services" id="servicos">
@@ -200,6 +246,11 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
         <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="5"/></svg></div>
         <h3>Manutenção</h3>
         <p>Atualizamos o site, mudamos preços e fotos quando precisar e mantemos tudo a funcionar.</p>
+      </div>
+      <div class="card reveal">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12Z"/><path d="M8.5 10.5h7M8.5 14h4.5"/></svg></div>
+        <h3>WhatsApp automático</h3>
+        <p>Responde aos seus clientes a qualquer hora, com menus e respostas no seu tom.</p>
       </div>
     </div>
   </div>
@@ -251,6 +302,59 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
   </div>
 </section>
 
+<section class="prices" id="precos">
+  <div class="wrap">
+    <div class="kicker reveal">Preços</div>
+    <h2 class="reveal">Preços claros, sem fidelização</h2>
+    <p class="lead reveal">Escolha o ponto de partida. Antes de pagar, mostramos-lhe uma demonstração com a sua marca.</p>
+    <div class="plans">
+      <div class="plan reveal">
+        <h3>WhatsApp Inteligente</h3>
+        <p class="who">Para quem quer responder a tempo, sempre</p>
+        <div class="price">19 €<small> /mês</small></div>
+        <p class="setup">Instalação: 99 €</p>
+        <ul>
+          <li>Perfil profissional no WhatsApp Business</li>
+          <li>Resposta automática com inteligência artificial</li>
+          <li>Horários, preços e perguntas frequentes</li>
+          <li>Botão de WhatsApp no seu site</li>
+        </ul>
+        <a class="btn ghost" href="mailto:contacto@estudioponte.pt?subject=WhatsApp%20Inteligente">Quero este</a>
+      </div>
+      <div class="plan top reveal">
+        <span class="tag">Mais pedido</span>
+        <h3>WhatsApp Pro</h3>
+        <p class="who">Para negócios com muitas mensagens</p>
+        <div class="price">39 €<small> /mês</small></div>
+        <p class="setup">Instalação: 199 €</p>
+        <ul>
+          <li>Tudo do Inteligente</li>
+          <li>Menu de botões e perguntas guiadas</li>
+          <li>Caixa de entrada partilhada, no PC e no telemóvel</li>
+          <li>Várias pessoas a responder</li>
+          <li>Relatório mensal</li>
+        </ul>
+        <a class="btn main" href="mailto:contacto@estudioponte.pt?subject=WhatsApp%20Pro">Quero este</a>
+      </div>
+      <div class="plan reveal">
+        <h3>Tudo Tratado</h3>
+        <p class="who">Para quem quer zero preocupações</p>
+        <div class="price"><small>desde </small>79 €<small> /mês</small></div>
+        <p class="setup">Proposta à medida</p>
+        <ul>
+          <li>Site moderno com o seu domínio</li>
+          <li>Redes sociais com calendário de publicações</li>
+          <li>Email profissional</li>
+          <li>WhatsApp Pro incluído</li>
+          <li>Alterações e manutenção todos os meses</li>
+        </ul>
+        <a class="btn ghost" href="mailto:contacto@estudioponte.pt?subject=Tudo%20Tratado">Pedir proposta</a>
+      </div>
+    </div>
+    <p class="note reveal">Preços com IVA incluído. O domínio é do cliente e fica em nome dele. Angola, Cabo Verde e outros países: preços adaptados à moeda local.</p>
+  </div>
+</section>
+
 <section class="why">
   <div class="wrap">
     <div>
@@ -276,19 +380,35 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
   </div>
 </section>
 
+<section class="faq" id="perguntas">
+  <div class="wrap">
+    <div class="kicker reveal">Perguntas</div>
+    <h2 class="reveal">O que nos perguntam</h2>
+    <div class="qs" style="margin-top:34px">
+      <details><summary>Quanto tempo demora a ter o site no ar?</summary><p>Normalmente entre 5 e 10 dias, depois de recebermos as fotos e os textos. A demonstração vem antes, em poucos dias.</p></details>
+      <details><summary>O domínio e o site ficam meus?</summary><p>Sim. O domínio fica sempre em seu nome. Se um dia quiser sair, leva o domínio consigo.</p></details>
+      <details><summary>Há fidelização?</summary><p>Não. Pode cancelar a mensalidade quando quiser, com um simples aviso.</p></details>
+      <details><summary>Mantenho o meu número de WhatsApp?</summary><p>Sim. Trabalhamos com o número que os seus clientes já conhecem.</p></details>
+      <details><summary>Trabalham fora de Portugal?</summary><p>Sim. Trabalhamos à distância com negócios em Portugal, Angola, Cabo Verde e restantes países de língua portuguesa.</p></details>
+      <details><summary>E se eu não perceber nada de internet?</summary><p>Não precisa. Fala connosco por mensagem, explicamos tudo em português simples e tratamos do resto.</p></details>
+    </div>
+  </div>
+</section>
+
 <section class="contact" id="contacto">
   <div class="wrap">
     <div class="kicker reveal">Contacto</div>
     <h2 class="reveal">Vamos construir a sua ponte?</h2>
     <p class="lead reveal">Diga-nos o nome do seu negócio e o que procura. Respondemos com uma ideia e uma demonstração.</p>
     <a class="mail reveal" href="mailto:contacto@estudioponte.pt?subject=Pedido%20de%20proposta">contacto@estudioponte.pt</a>
+    <p class="reply reveal">Respondemos em 24 horas úteis.</p>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
     <span>© <span id="yr">2026</span> Estúdio Ponte</span>
-    <span>estudioponte.pt</span>
+    <span>Sites, redes e WhatsApp para negócios de língua portuguesa</span>
   </div>
 </footer>
 
