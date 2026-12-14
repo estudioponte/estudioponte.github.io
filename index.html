@@ -319,7 +319,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
           <li>Horários, preços e perguntas frequentes</li>
           <li>Botão de WhatsApp no seu site</li>
         </ul>
-        <a class="btn ghost" href="mailto:contacto@estudioponte.pt?subject=WhatsApp%20Inteligente">Quero este</a>
+        <a class="btn ghost" href="mailto:contacto@estudioponte.pt?subject=WhatsApp%20Inteligente" data-plano="WhatsApp Inteligente">Quero este</a>
       </div>
       <div class="plan top reveal">
         <span class="tag">Mais pedido</span>
@@ -334,7 +334,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
           <li>Várias pessoas a responder</li>
           <li>Relatório mensal</li>
         </ul>
-        <a class="btn main" href="mailto:contacto@estudioponte.pt?subject=WhatsApp%20Pro">Quero este</a>
+        <a class="btn main" href="mailto:contacto@estudioponte.pt?subject=WhatsApp%20Pro" data-plano="WhatsApp Pro">Quero este</a>
       </div>
       <div class="plan reveal">
         <h3>Tudo Tratado</h3>
@@ -348,7 +348,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
           <li>WhatsApp Pro incluído</li>
           <li>Alterações e manutenção todos os meses</li>
         </ul>
-        <a class="btn ghost" href="mailto:contacto@estudioponte.pt?subject=Tudo%20Tratado">Pedir proposta</a>
+        <a class="btn ghost" href="mailto:contacto@estudioponte.pt?subject=Tudo%20Tratado" data-plano="Tudo Tratado">Pedir proposta</a>
       </div>
     </div>
     <p class="note reveal">Preços com IVA incluído. O domínio é do cliente e fica em nome dele. Angola, Cabo Verde e outros países: preços adaptados à moeda local.</p>
@@ -439,5 +439,5 @@ addEventListener('scroll',onScroll,{passive:true});onScroll();
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.15});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 </script>
-<script>window.chatwootSettings={locale:"pt",position:"right",type:"standard",launcherTitle:"Fale connosco"};(function(d,t){var B="https://chat.estudioponte.pt",g=d.createElement(t),s=d.getElementsByTagName(t)[0];g.src=B+"/packs/js/sdk.js";g.async=!0;s.parentNode.insertBefore(g,s);g.onload=function(){window.chatwootSDK.run({websiteToken:"skeDq84DhWkRj7Pv6EfexXuC",baseUrl:B})}})(document,"script");</script></body>
+<script>window.chatwootSettings={locale:"pt",position:"right",type:"standard",launcherTitle:"Fale connosco"};(function(d,t){var B="https://chat.estudioponte.pt",g=d.createElement(t),s=d.getElementsByTagName(t)[0];g.src=B+"/packs/js/sdk.js";g.async=!0;s.parentNode.insertBefore(g,s);g.onload=function(){window.chatwootSDK.run({websiteToken:"skeDq84DhWkRj7Pv6EfexXuC",baseUrl:B})}})(document,"script");</script><script>document.addEventListener("click",function(e){var a=e.target.closest("[data-plano]");if(!a||!window.$chatwoot)return;e.preventDefault();try{window.$chatwoot.setCustomAttributes({plano:a.dataset.plano})}catch(_){}window.$chatwoot.toggle("open")});</script></body>
 </html>
