@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Khym Negoce · Proposta de site (demonstração)</title>
+<meta name="description" content="Proposta de site criada pelo Estúdio Ponte. Demonstração, não é o site oficial.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--b:#1c3d96;--b2:#132a6b;--r:#e3262f;--y:#ffb400;--ink:#14182b;--soft:#f3f5fb}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Figtree,system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.55;overflow-x:hidden}
+a{color:inherit}
+.w{max-width:1120px;margin:0 auto;padding:0 22px}
+.demo{background:var(--ink);color:#fff;text-align:center;font-size:13.5px;padding:9px 14px}
+.demo b{color:var(--y)}
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid #e6e9f2}
+header .w{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-weight:900;font-size:23px;letter-spacing:-.5px;text-decoration:none;display:flex;align-items:center;gap:9px}
+.logo .k{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--b),var(--b2));color:#fff;display:grid;place-items:center;font-size:19px;position:relative;overflow:hidden}
+.logo .k:after{content:"";position:absolute;right:-6px;bottom:-6px;width:16px;height:16px;background:var(--r);transform:rotate(45deg)}
+.logo span{color:var(--r)}
+nav{display:flex;gap:24px;font-weight:600;font-size:15px}
+nav a{text-decoration:none;opacity:.8}nav a:hover{opacity:1;color:var(--b)}
+.cta{background:#25d366;color:#fff;text-decoration:none;font-weight:800;padding:10px 16px;border-radius:30px;font-size:14px;display:inline-flex;gap:7px;align-items:center;box-shadow:0 6px 18px rgba(37,211,102,.35)}
+/* hero */
+.hero{position:relative;background:radial-gradient(1200px 500px at 80% -10%,#3157c9 0,transparent 60%),linear-gradient(160deg,var(--b) 0,var(--b2) 70%);color:#fff;overflow:hidden}
+.hero .w{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;padding-top:70px;padding-bottom:90px;position:relative;z-index:2}
+.tag{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);padding:6px 13px;border-radius:30px;font-size:13px;font-weight:600;margin-bottom:18px}
+h1{font-size:clamp(36px,5.4vw,62px);line-height:1.03;font-weight:900;letter-spacing:-1.5px}
+h1 em{font-style:normal;background:linear-gradient(90deg,#fff,#ffd36b,#fff);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh 5s linear infinite}
+@keyframes sh{to{background-position:200% center}}
+.hero p.l{font-size:19px;opacity:.9;margin:20px 0 28px;max-width:540px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.ghost{border:2px solid rgba(255,255,255,.5);color:#fff;text-decoration:none;font-weight:700;padding:10px 18px;border-radius:30px;font-size:14px}
+.isl{position:relative;height:340px}
+.isl svg{width:100%;height:100%}
+.isl .dot{animation:pu 2.4s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
+@keyframes pu{50%{transform:scale(1.5);opacity:.6}}
+.wave{position:absolute;left:0;right:0;bottom:-1px;z-index:1}
+.stripe{height:6px;background:linear-gradient(90deg,var(--b) 0 33%,#fff 33% 38%,var(--r) 38% 62%,#fff 62% 67%,var(--b) 67%)}
+/* counters */
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:-46px;position:relative;z-index:3}
+.fact{background:#fff;border-radius:18px;padding:22px 20px;box-shadow:0 14px 40px rgba(20,24,43,.12);text-align:center}
+.fact b{display:block;font-size:38px;font-weight:900;color:var(--b);line-height:1}
+.fact span{font-size:14px;opacity:.75}
+section{padding:80px 0}
+h2{font-size:clamp(28px,3.6vw,40px);font-weight:900;letter-spacing:-.8px;line-height:1.1;margin-bottom:12px}
+.sub{font-size:17px;opacity:.75;max-width:620px;margin-bottom:36px}
+.kick{color:var(--r);font-weight:800;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:8px}
+/* categories */
+.cats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.cat{position:relative;border-radius:20px;padding:26px;background:var(--soft);overflow:hidden;transition:transform .3s,box-shadow .3s;--mx:50%;--my:50%}
+.cat:before{content:"";position:absolute;inset:0;background:radial-gradient(260px circle at var(--mx) var(--my),rgba(28,61,150,.13),transparent 60%);opacity:0;transition:.3s}
+.cat:hover{transform:translateY(-5px);box-shadow:0 18px 40px rgba(20,24,43,.12)}.cat:hover:before{opacity:1}
+.cat .ic{width:52px;height:52px;border-radius:14px;background:#fff;display:grid;place-items:center;font-size:26px;margin-bottom:16px;box-shadow:0 4px 12px rgba(0,0,0,.06)}
+.cat h3{font-size:20px;margin-bottom:6px}.cat p{font-size:15px;opacity:.75}
+.cat.lg{background:linear-gradient(140deg,#a50034,#6b0022);color:#fff}.cat.lg p{opacity:.85}
+/* brands strip */
+.brands{background:var(--ink);color:#fff;overflow:hidden;padding:20px 0}
+.track{display:flex;gap:56px;white-space:nowrap;animation:mv 26s linear infinite;font-weight:900;font-size:22px;opacity:.85;width:max-content}
+.track span:nth-child(odd){color:#8fa8ff}
+@keyframes mv{to{transform:translateX(-50%)}}
+/* stores */
+.stores{background:var(--soft)}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:24px}
+.tabs button{font:700 15px Figtree,sans-serif;border:0;background:#fff;padding:11px 20px;border-radius:30px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.06);transition:.2s}
+.tabs button.on{background:var(--b);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.st{background:#fff;border-radius:16px;padding:18px 18px 16px;border-left:5px solid var(--b);animation:in .45s both}
+.st:nth-child(3n+2){border-left-color:var(--r)}.st:nth-child(3n){border-left-color:var(--y)}
+@keyframes in{from{opacity:0;transform:translateY(12px)}}
+.st h4{font-size:16.5px;margin-bottom:6px}
+.st .h{font-size:13.5px;opacity:.72;margin-bottom:10px}
+.st a{font-weight:800;color:var(--b);text-decoration:none;font-size:15px}
+/* diaspora */
+.dia .w{display:grid;grid-template-columns:1fr 1fr;gap:46px;align-items:center}
+.steps{list-style:none;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:0 0 22px 58px}
+.steps li:before{content:counter(s);position:absolute;left:0;top:-2px;width:40px;height:40px;border-radius:50%;background:var(--b);color:#fff;font-weight:900;display:grid;place-items:center}
+.steps b{display:block;font-size:17px}
+.phone{justify-self:center;width:290px;border-radius:36px;background:#0f1424;padding:14px;box-shadow:0 30px 60px rgba(20,24,43,.3);transform:perspective(900px) rotateY(-8deg);transition:transform .2s}
+.scr{background:#e9e1d8;border-radius:26px;overflow:hidden}
+.bar{background:#075e54;color:#fff;padding:12px 14px;font-weight:700;font-size:14px;display:flex;gap:9px;align-items:center}
+.bar i{width:30px;height:30px;border-radius:50%;background:#fff;color:var(--b);display:grid;place-items:center;font-style:normal;font-weight:900}
+.msgs{padding:14px 12px;display:flex;flex-direction:column;gap:8px;min-height:330px;font-size:13.5px}
+.m{max-width:82%;padding:8px 11px;border-radius:12px;opacity:0;transform:translateY(8px);transition:.4s}
+.m.v{opacity:1;transform:none}
+.m.u{align-self:flex-end;background:#d9fdd3}.m.k{background:#fff}
+/* grosso */
+.gro{background:linear-gradient(150deg,var(--ink),#1d2547);color:#fff;border-radius:26px;padding:44px;display:grid;grid-template-columns:1.3fr .7fr;gap:30px;align-items:center}
+.gro p{opacity:.8}
+.gro a.mail{display:inline-block;margin-top:16px;background:var(--y);color:var(--ink);font-weight:800;text-decoration:none;padding:12px 20px;border-radius:30px}
+/* reveal */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .8s}.rv.v{opacity:1;transform:none}
+footer{background:#0d1122;color:#c8cde0;padding:46px 0 96px;font-size:14px}
+footer .w{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:30px}
+footer h5{color:#fff;font-size:15px;margin-bottom:10px}
+.note{grid-column:1/-1;border-top:1px solid #262c45;padding-top:18px;font-size:12.5px;opacity:.7}
+.badge{position:fixed;left:14px;bottom:14px;z-index:30;background:#fff;color:#121212;border-radius:30px;padding:8px 14px 8px 10px;font:600 13px Figtree,sans-serif;box-shadow:0 6px 22px rgba(0,0,0,.18);text-decoration:none;display:flex;gap:7px;align-items:center}.badge b{font-weight:800}.badge i{font-style:normal;color:#2443ff}
+.wa{position:fixed;right:16px;bottom:16px;z-index:30;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 8px 24px rgba(37,211,102,.45);animation:bo 3s ease-in-out infinite}
+@keyframes bo{50%{transform:translateY(-6px)}}
+/* intro */
+#intro{position:fixed;inset:0;z-index:100;background:#fff;display:grid;place-items:center;text-align:center;transition:opacity .7s,visibility .7s}
+#intro.out{opacity:0;visibility:hidden}
+#intro .box{max-width:520px;padding:20px}
+#intro .t1{font-size:15px;letter-spacing:3px;text-transform:uppercase;color:#888;margin-bottom:14px}
+#intro .t2{font-size:clamp(28px,6vw,46px);font-weight:900;line-height:1.1;letter-spacing:-1px}
+#intro .t2 s{color:#bbb;text-decoration-color:var(--r);text-decoration-thickness:4px}
+#intro .t3{font-size:clamp(26px,5.5vw,42px);font-weight:900;color:var(--b);margin-top:10px;opacity:0;transform:scale(.9);transition:.6s}
+#intro .t3.on{opacity:1;transform:none}
+#intro .crane{width:120px;margin:0 auto 18px;display:block}
+#intro .prog{height:6px;background:#eef0f6;border-radius:6px;margin:26px auto 0;max-width:300px;overflow:hidden}
+#intro .prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--b),var(--r));transition:width 2.2s cubic-bezier(.6,0,.2,1)}
+#skip{position:absolute;right:18px;top:16px;border:0;background:#f1f2f6;font:700 13px Figtree,sans-serif;padding:8px 14px;border-radius:20px;cursor:pointer}
+@media(max-width:860px){.hero .w,.dia .w,.gro{grid-template-columns:1fr}.isl{height:230px}nav{display:none}.facts{grid-template-columns:1fr 1fr}.cats,.grid{grid-template-columns:1fr}footer .w{grid-template-columns:1fr}.badge span{display:none}.phone{transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.m{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="intro" aria-hidden="true">
+  <button id="skip">Saltar ›</button>
+  <div class="box">
+    <svg class="crane" viewBox="0 0 120 90"><path d="M20 88V14h6v74M10 88h40" stroke="#1c3d96" stroke-width="5" fill="none"/><path d="M23 14h80M23 14l20 14M60 14l-20 14" stroke="#e3262f" stroke-width="4" fill="none"/><path d="M95 14v26" stroke="#14182b" stroke-width="2"><animate attributeName="d" values="M95 14v20;M95 14v38;M95 14v20" dur="2s" repeatCount="indefinite"/></path></svg>
+    <div class="t1">khymnegoce.cv</div>
+    <div class="t2"><s>Manutenção agendada</s></div>
+    <div class="t3" id="t3">…e voltámos. Melhor.</div>
+    <div class="prog"><i id="pg"></i></div>
+  </div>
+</div>
+
+<div class="demo">✨ <b>Demonstração</b> feita pelo Estúdio Ponte para mostrar como poderia ser o novo site da Khym Negoce. Não é o site oficial.</div>
+
+<header><div class="w">
+  <a class="logo" href="#"><div class="k">K</div>Khym<span>Negoce</span></a>
+  <nav><a href="#categorias">Categorias</a><a href="#lojas">Lojas</a><a href="#diaspora">Diáspora</a><a href="#grosso">Venda por grosso</a></nav>
+  <a class="cta" href="#diaspora">💬 WhatsApp</a>
+</div></header>
+
+<section class="hero" style="padding:0">
+  <div class="w">
+    <div>
+      <div class="tag">🇨🇻 Em Cabo Verde desde 1994</div>
+      <h1>Tudo para a sua casa, <em>em quatro ilhas.</em></h1>
+      <p class="l">Eletrodomésticos, mobília, mercado e materiais de construção, com o melhor preço do mercado. Mais de 20 lojas no Sal, Santiago, Santo Antão e São Vicente.</p>
+      <div class="btns"><a class="cta" href="#lojas">📍 Encontrar uma loja</a><a class="ghost" href="#diaspora">Comprar a partir do estrangeiro</a></div>
+    </div>
+    <div class="isl" aria-hidden="true">
+      <svg viewBox="0 0 400 340">
+        <g fill="rgba(255,255,255,.14)" stroke="rgba(255,255,255,.35)" stroke-width="1.5">
+          <path d="M60 70c18-12 46-10 54 6s-6 34-30 34-40-28-24-40z"/>
+          <path d="M120 112c14-8 34-4 36 10s-14 22-30 18-18-22-6-28z"/>
+          <path d="M290 60c10-14 34-10 36 6s-10 30-24 28-20-22-12-34z"/>
+          <path d="M210 230c22-16 62-12 70 12s-14 50-44 48-50-40-26-60z"/>
+        </g>
+        <g fill="#ffd36b"><circle class="dot" cx="86" cy="88" r="6"/><circle class="dot" cx="136" cy="125" r="6" style="animation-delay:.4s"/><circle class="dot" cx="306" cy="78" r="6" style="animation-delay:.8s"/><circle class="dot" cx="244" cy="262" r="7" style="animation-delay:1.2s"/></g>
+        <g fill="#fff" font-family="Figtree" font-weight="800" font-size="13"><text x="40" y="128">Santo Antão</text><text x="128" y="160">São Vicente</text><text x="282" y="118">Sal</text><text x="214" y="318">Santiago</text></g>
+        <path d="M86 88 Q200 40 306 78 M136 125 Q200 200 244 262 M306 78 Q300 180 244 262" stroke="rgba(255,211,107,.55)" stroke-width="2" stroke-dasharray="5 7" fill="none"><animate attributeName="stroke-dashoffset" from="0" to="-48" dur="2s" repeatCount="indefinite"/></path>
+      </svg>
+    </div>
+  </div>
+  <svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none" height="70" width="100%"><path d="M0 40c240 30 480 30 720 0s480-30 720 0v30H0z" fill="#fff"/></svg>
+</section>
+<div class="stripe"></div>
+
+<div class="w"><div class="facts rv">
+  <div class="fact"><b data-n="1994">0</b><span>a servir Cabo Verde</span></div>
+  <div class="fact"><b data-n="20" data-p="+">0</b><span>lojas no país</span></div>
+  <div class="fact"><b data-n="4">0</b><span>ilhas</span></div>
+  <div class="fact"><b data-n="5" data-p="+">0</b><span>nacionalidades na equipa</span></div>
+</div></div>
+
+<section id="categorias"><div class="w">
+  <div class="kick rv">O que vendemos</div>
+  <h2 class="rv">Da cozinha à obra, está tudo cá.</h2>
+  <p class="sub rv">Importamos, distribuímos e vendemos. Escolha a categoria e veja onde encontrar.</p>
+  <div class="cats">
+    <div class="cat rv"><div class="ic">🧊</div><h3>Eletrodomésticos</h3><p>Frigoríficos, arcas, máquinas de lavar, ar condicionado e TV.</p></div>
+    <div class="cat rv"><div class="ic">🛋️</div><h3>Mobília · City Home</h3><p>Sala, quarto e cozinha, com estilo e para todos os orçamentos.</p></div>
+    <div class="cat rv"><div class="ic">🛒</div><h3>Mercado</h3><p>Arroz, massas, higiene e limpeza. O essencial da casa a bom preço.</p></div>
+    <div class="cat lg rv"><div class="ic">📺</div><h3>LG Eletronics</h3><p>Lojas LG dedicadas no Plateau, em Mindelo e no Porto Novo.</p></div>
+    <div class="cat rv"><div class="ic">🧱</div><h3>Materiais de construção</h3><p>Para quem está a construir ou a renovar a casa.</p></div>
+    <div class="cat rv"><div class="ic">🛴</div><h3>Lazer e saúde</h3><p>Aparelhos de ginásio, trotinetes elétricas e muito mais.</p></div>
+  </div>
+</div></section>
+
+<div class="brands"><div class="track"><span>LG</span><span>CITY HOME</span><span>WESTPOINT</span><span>PALÁCIO FENÍCIA</span><span>DECORAMI</span><span>NOVACOR</span><span>BERKLAYS</span><span>HOME CITY</span><span>LG</span><span>CITY HOME</span><span>WESTPOINT</span><span>PALÁCIO FENÍCIA</span><span>DECORAMI</span><span>NOVACOR</span><span>BERKLAYS</span><span>HOME CITY</span></div></div>
+
+<section class="stores" id="lojas"><div class="w">
+  <div class="kick rv">As nossas lojas</div>
+  <h2 class="rv">Há uma Khym perto de si.</h2>
+  <p class="sub rv">Escolha a ilha. Toque no número para ligar.</p>
+  <div class="tabs" id="tabs"></div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<section class="dia" id="diaspora"><div class="w">
+  <div>
+    <div class="kick rv">Para a diáspora</div>
+    <h2 class="rv">Está lá fora? Compre para a família cá.</h2>
+    <p class="sub rv">Milhares de cabo-verdianos em Portugal, França, EUA e Holanda querem oferecer um frigorífico ou uma mobília à família. Com o WhatsApp fica simples:</p>
+    <ol class="steps rv">
+      <li><b>Escolhe o artigo</b>Envia a foto ou o nome pelo WhatsApp.</li>
+      <li><b>Recebe o preço e a loja</b>Confirmamos o stock na ilha da família.</li>
+      <li><b>Paga à distância</b>Por transferência ou referência.</li>
+      <li><b>A família levanta ou recebe em casa</b>E recebe uma mensagem quando estiver pronto.</li>
+    </ol>
+  </div>
+  <div class="phone rv" id="phone"><div class="scr">
+    <div class="bar"><i>K</i>Khym Negoce · online</div>
+    <div class="msgs" id="msgs">
+      <div class="m u">Boa tarde! Estou em Lisboa e queria oferecer um frigorífico à minha mãe em Espargos 🙏</div>
+      <div class="m k">Boa tarde! Claro 😊 Temos vários modelos na loja de Espargos. Prefere com congelador em baixo ou em cima?</div>
+      <div class="m u">Em baixo. Até uns 60 mil escudos.</div>
+      <div class="m k">Temos 2 opções nesse valor, envio já as fotos e o preço. Pode pagar por transferência e a sua mãe recebe em casa 🚚</div>
+      <div class="m u">Perfeito, obrigado!</div>
+    </div>
+  </div></div>
+</div></section>
+
+<section id="grosso" style="padding-top:0"><div class="w">
+  <div class="gro rv">
+    <div>
+      <div class="kick" style="color:var(--y)">Empresas e revenda</div>
+      <h2>Venda por grosso e contacto internacional</h2>
+      <p>Hotéis, restaurantes, construtoras e revendedores: tratamos de encomendas grandes, com preços de armazém e entrega nas ilhas.</p>
+      <a class="mail" href="mailto:venda.grosso@khymnegoce.cv">✉️ venda.grosso@khymnegoce.cv</a>
+    </div>
+    <div style="font-size:15px;opacity:.85">📍 Sede: Avenida Amílcar Cabral, Plateau, Praia, Santiago<br><br>💼 Quer trabalhar connosco? Envie o currículo para website@khymnegoce.cv</div>
+  </div>
+</div></section>
+
+<footer><div class="w">
+  <div><h5>Khym Negoce</h5>Em Cabo Verde desde 1994. Uma equipa pluri-étnica, com mais de 5 nacionalidades, ao serviço de milhares de lares.</div>
+  <div><h5>Lojas</h5>Santiago · Sal · Santo Antão · São Vicente<br>*Preço varia consoante loja e ilha</div>
+  <div><h5>Contacto</h5>website@khymnegoce.cv<br>venda.grosso@khymnegoce.cv</div>
+  <div class="note">Página de demonstração criada pelo Estúdio Ponte. Como o site khymnegoce.cv está em manutenção, a informação foi tirada de páginas antigas do site (2023) que ainda estão disponíveis na internet e pode estar desatualizada. As conversas de WhatsApp são exemplos.</div>
+</div></footer>
+
+<a class="wa" href="#diaspora" aria-label="WhatsApp"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2s-1 .3-3.4-.7a11.6 11.6 0 0 1-4.6-4.1c-.4-.6-1-1.7-1-2.8s.6-1.7.9-2c.2-.2.5-.3.6-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.3.4c-.1.1-.2.3 0 .5a8 8 0 0 0 1.5 1.8 7 7 0 0 0 2.1 1.3c.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.4.2.5.3a2 2 0 0 1-.1 1z"/></svg></a>
+
+<a class="badge" href="https://estudioponte.pt/?ref=demo-khym" target="_blank" rel="noopener"><svg viewBox="0 0 400 300" width="26" height="20" aria-hidden="true"><circle cx="318" cy="52" r="18" fill="#ff6a3d"/><path d="M40 160 Q200 -40 360 160" fill="none" stroke="#2443ff" stroke-width="22" stroke-linecap="round"/><path d="M120 103 V160 M200 62 V160 M280 103 V160" stroke="#121212" stroke-width="9" stroke-linecap="round"/><path d="M18 160 H382" stroke="#121212" stroke-width="18" stroke-linecap="round"/></svg> <span>criado por</span> <b>estúdio<i>/</i>ponte</b></a>
+
+<script>
+(function(){
+var I=document.getElementById('intro');
+function done(){I.classList.add('out');try{sessionStorage.setItem('khIntro','1')}catch(e){}}
+var seen=false;try{seen=sessionStorage.getItem('khIntro')}catch(e){}
+if(seen||matchMedia('(prefers-reduced-motion:reduce)').matches){I.style.display='none'}else{
+ setTimeout(function(){document.getElementById('pg').style.width='100%'},200);
+ setTimeout(function(){document.getElementById('t3').classList.add('on')},1500);
+ setTimeout(done,3300);document.getElementById('skip').onclick=done;}
+
+var S={
+ "Santiago":[["Palácio Fenícia · Plateau","+238 261 56 59","Seg–Sex 08:00–12:30 / 14:30–18:00 · Sáb 08:30–13:30"],["LG Eletronics · Plateau","+238 261 80 94","Seg–Sex 08:00–12:30 / 14:30–18:00 · Sáb 08:30–12:30"],["LG Center · Plateau","+238 261 57 71","Seg–Sex 08:00–12:30 / 14:30–18:00 · Sáb 08:30–13:30"],["Palácio Fenícia · Palmarejo","+238 262 92 70","Seg–Sex 08:00–19:00 · Sáb 08:30–16:00"],["City Home · Fazenda","+238 261 48 00","Seg–Sex 08:00–18:30 · Sáb 08:30–14:30"],["Khym Negoce · Fazenda","+238 261 89 89","Seg–Sex 08:00–18:00 · Sáb 08:30–14:30"],["Decorami · Ponta d'Água","+238 915 86 88","Seg–Sex 08:00–12:30 / 14:30–18:00 · Sáb 09:00–12:30"],["Khym Negoce · Ponta d'Água","+238 534 85 84","Seg–Sex 08:00–19:30 · Sáb 08:00–16:00"],["Khym Negoce · Assomada","+238 526 11 00","Seg–Sex 08:00–18:00 · Sáb 08:30–17:00"]],
+ "Sal":[["Khym Negoce · Santa Maria","+238 976 75 11","Seg–Sex 08:30–13:00 / 15:00–19:00 · Sáb 09:00–13:00 / 15:00–19:00"],["Khym Negoce · Espargos, 12 de Setembro","+238 241 38 33","Seg–Sex 08:30–13:00 / 15:00–19:00 · Sáb 09:00–13:00 / 15:00–19:00"],["Khym Negoce · Espargos, São Tomé","+238 976 75 11","Seg–Sex 08:30–13:00 / 15:00–19:00 · Sáb 09:00–13:00 / 15:00–19:00"],["Khym Negoce · Espargos, Chã de Matias","+238 241 38 33","Seg–Sex 08:30–13:00 / 15:00–19:00 · Sáb 09:00–13:00 / 15:00–19:00"],["Khym Negoce · Palmeira","+238 988 21 62","Seg–Sex 08:00–13:00 / 14:00–18:00 · Sáb 08:00–13:00"]],
+ "São Vicente":[["Khym Negoce · Mindelo","",""],["LG · Mindelo","",""],["Decorami · Mindelo","",""],["Novacor · Mindelo","",""]],
+ "Santo Antão":[["LG · Porto Novo","",""],["Khym Negoce · Porto Novo","",""],["Khym Negoce · Ribeira Grande","",""],["Home City · Ribeira Grande","",""]]
+};
+var T=document.getElementById('tabs'),G=document.getElementById('grid');
+function show(k){[].forEach.call(T.children,function(b){b.classList.toggle('on',b.textContent.indexOf(k)==0)});
+ G.innerHTML=S[k].map(function(s,i){return '<div class="st" style="animation-delay:'+i*60+'ms"><h4>'+s[0]+'</h4><div class="h">'+(s[2]||'Horário e contacto a confirmar')+'</div>'+(s[1]?'<a href="tel:'+s[1].replace(/\s/g,'')+'">📞 '+s[1]+'</a>':'<a href="#grosso">📞 a confirmar</a>')+'</div>'}).join('')}
+Object.keys(S).forEach(function(k){var b=document.createElement('button');b.textContent=k+' ('+S[k].length+')';b.onclick=function(){show(k)};T.appendChild(b)});
+show('Santiago');
+
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;e.target.classList.add('v');io.unobserve(e.target);
+ e.target.querySelectorAll&&e.target.querySelectorAll('[data-n]').forEach(function(n){var to=+n.dataset.n,st=to>1000?1900:0,t0=performance.now();(function f(t){var p=Math.min(1,(t-t0)/1600);n.textContent=Math.round(st+(to-st)*(1-Math.pow(1-p,3)))+(p==1&&n.dataset.p?n.dataset.p:'');if(p<1)requestAnimationFrame(f)})(t0)});
+ if(e.target.id=='phone'){[].forEach.call(document.querySelectorAll('.m'),function(m,i){setTimeout(function(){m.classList.add('v')},400+i*900)})}
+})},{threshold:.2});
+document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+document.querySelectorAll('.cat').forEach(function(c){c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px')})});
+var ph=document.getElementById('phone');if(matchMedia('(min-width:861px)').matches){ph.addEventListener('pointermove',function(e){var r=ph.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;ph.style.transform='perspective(900px) rotateY('+(x*16)+'deg) rotateX('+(-y*12)+'deg)'});ph.addEventListener('pointerleave',function(){ph.style.transform=''})}
+})();
+</script>
+</body>
+</html>
