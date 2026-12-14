@@ -67,9 +67,36 @@ footer{padding:30px 0 96px;text-align:center;color:#5a7178;font-size:14px}
 @media(max-width:900px){.cats{grid-template-columns:1fr 1fr}.stores,.steps{grid-template-columns:1fr}}
 @media(max-width:760px){.hero .w{grid-template-columns:1fr}.stack{max-width:250px}nav{display:none}.facts{grid-template-columns:1fr}.cats{grid-template-columns:1fr}.badge span{display:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+
+/* ===== efeitos ===== */
+.intro{position:fixed;inset:0;z-index:50;background:#0b3d40;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;color:#fff;
+background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:32px 32px;transition:transform .9s cubic-bezier(.7,0,.2,1),opacity .9s}
+.intro.out{transform:translateY(-100%);opacity:.6}
+.intro p{font:900 clamp(26px,5vw,48px)/1.1 Archivo,sans-serif;margin:0;text-align:center;padding:0 20px;min-height:2.3em}
+.intro p span{color:#ffd29a}
+.wall{display:grid;grid-template-columns:repeat(6,46px);gap:6px}
+.wall i{height:22px;border-radius:3px;background:#e0892a;opacity:0;transform:translateY(-40px) scale(.9);animation:brick .45s cubic-bezier(.2,.9,.3,1.3) forwards}
+.wall i:nth-child(odd){background:#ffd29a}
+@keyframes brick{to{opacity:1;transform:none}}
+.skip{position:absolute;bottom:22px;right:22px;background:none;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:20px;padding:8px 14px;font:600 14px Figtree,sans-serif;cursor:pointer}
+.hero{background-image:linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(135deg,var(--teal2),var(--teal) 55%,#22c1c3);background-size:40px 40px,40px 40px,auto;animation:grid 20s linear infinite}
+@keyframes grid{to{background-position:40px 40px,40px 40px,0 0}}
+.art{position:relative}
+.crane{position:absolute;left:50%;top:-56px;width:300px;transform:translateX(-50%);pointer-events:none}
+.crane .hook{animation:hook 4.5s ease-in-out infinite}
+@keyframes hook{0%,100%{transform:translateY(0)}45%,55%{transform:translateY(46px)}}
+.prog{position:fixed;top:0;left:0;height:4px;width:0;z-index:20;background:repeating-linear-gradient(90deg,#e0892a 0 18px,#ffd29a 18px 22px)}
+.cat,.store,.step{transform-style:preserve-3d;will-change:transform}
+.shine{position:relative;overflow:hidden}
+.shine::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 40%,rgba(255,255,255,.35) 50%,transparent 60%);transform:translateX(-100%);animation:sh 4s ease-in-out infinite}
+@keyframes sh{60%,100%{transform:translateX(100%)}}
+@media(max-width:760px){.art{margin-top:80px}}
+@media (prefers-reduced-motion:reduce){.intro{display:none}.hero{animation:none}}
 </style>
 </head>
 <body>
+<div class="intro" id="intro" aria-hidden="true"><p id="itxt"></p><div class="wall" id="wall"></div><button class="skip" id="skip">Saltar ›</button></div>
+<div class="prog" id="prog"></div>
 <div class="demo">✨ <b>Demonstração</b> feita pelo Estúdio Ponte para mostrar como poderia ser o vosso novo site. Não é o site oficial.</div>
 <header><div class="w">
 <a class="logo" href="#"><b>MJ</b><i>.</i><small>Materiais de Construção</small></a>
@@ -81,8 +108,9 @@ footer{padding:30px 0 96px;text-align:center;color:#5a7178;font-size:14px}
 <span class="kick">🇨🇻 Há mais de 20 anos a construir Cabo Verde</span>
 <h1>Tudo para a sua obra, <span>em qualquer ilha.</span></h1>
 <p>Materiais de construção e equipamentos sanitários, com lojas em São Vicente, Santiago e Santo Antão e entregas para todo o país.</p>
-<div class="btns"><a class="btn b1" href="#como">Pedir orçamento</a><a class="btn b2" href="#lojas">Ver lojas</a></div>
+<div class="btns"><a class="btn b1 shine" href="#como">Pedir orçamento</a><a class="btn b2" href="#lojas">Ver lojas</a></div>
 </div>
+<div class="art"><svg class="crane" viewBox="0 0 300 120" aria-hidden="true"><path d="M150 0V30M30 30H280" stroke="#ffd29a" stroke-width="6" stroke-linecap="round"/><path d="M30 30L150 8L280 30" stroke="#ffd29a" stroke-width="3" fill="none" opacity=".7"/><g class="hook"><path d="M215 30V70" stroke="#fff" stroke-width="2"/><rect x="190" y="70" width="50" height="22" rx="4" fill="#e0892a"/></g></svg>
 <svg class="stack" viewBox="0 0 300 300" role="img" aria-label="Ilustração de blocos de construção empilhados">
 <rect x="40" y="220" width="100" height="50" rx="6" fill="#ffd29a"/>
 <rect x="160" y="220" width="100" height="50" rx="6" fill="#fff"/>
@@ -90,12 +118,12 @@ footer{padding:30px 0 96px;text-align:center;color:#5a7178;font-size:14px}
 <rect x="40" y="100" width="100" height="52" rx="6" fill="#fff" opacity=".85"/>
 <rect x="160" y="100" width="100" height="52" rx="6" fill="#ffd29a"/>
 <rect x="100" y="40" width="100" height="52" rx="6" fill="#fff"/>
-</svg>
+</svg></div>
 </div></section>
 
 <div class="w"><div class="facts">
-<div class="fact rv"><b>20+</b><span>anos no mercado cabo-verdiano</span></div>
-<div class="fact rv"><b>3</b><span>lojas: São Vicente, Santiago e Santo Antão</span></div>
+<div class="fact rv"><b><span class="cnt" data-n="20">0</span>+</b><span>anos no mercado cabo-verdiano</span></div>
+<div class="fact rv"><b class="cnt" data-n="3">0</b><span>lojas: São Vicente, Santiago e Santo Antão</span></div>
 <div class="fact rv"><b>🚚</b><span>entregas em todo o território nacional</span></div>
 </div></div>
 
@@ -143,6 +171,28 @@ footer{padding:30px 0 96px;text-align:center;color:#5a7178;font-size:14px}
 <script>
 (function(){var els=document.querySelectorAll('.rv');if(!('IntersectionObserver'in window)){els.forEach(function(e){e.classList.add('on')});return}
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:.12});els.forEach(function(e){io.observe(e)})})();
+</script>
+<script>
+(function(){
+var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var intro=document.getElementById('intro');
+function done(){if(!intro)return;intro.classList.add('out');setTimeout(function(){intro.remove();intro=null},900);try{sessionStorage.setItem('mjIntro','1')}catch(e){}}
+var seen=false;try{seen=sessionStorage.getItem('mjIntro')}catch(e){}
+if(rm||seen){intro.remove();intro=null}else{
+ document.getElementById('skip').onclick=done;
+ var msg='Estávamos a construir algo incrível…',el=document.getElementById('itxt'),i=0;
+ var ty=setInterval(function(){el.textContent=msg.slice(0,++i);if(i>=msg.length){clearInterval(ty);
+  var w=document.getElementById('wall');for(var k=0;k<18;k++){var b=document.createElement('i');b.style.animationDelay=(k*0.06)+'s';w.appendChild(b)}
+  setTimeout(function(){el.innerHTML='…e <span>ficou pronto.</span>';setTimeout(done,1100)},1300)}},38);
+}
+var pr=document.getElementById('prog');
+addEventListener('scroll',function(){var h=document.documentElement.scrollHeight-innerHeight;pr.style.width=(h>0?scrollY/h*100:0)+'%'},{passive:true});
+var cs=document.querySelectorAll('.cnt');
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var n=+e.target.dataset.n,s=performance.now();(function f(t){var p=Math.min(1,(t-s)/1200);e.target.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(s);io.unobserve(e.target)})},{threshold:.6});
+cs.forEach(function(c){io.observe(c)});
+if(!rm&&matchMedia('(pointer:fine)').matches){document.querySelectorAll('.cat,.store,.step').forEach(function(c){c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform='perspective(700px) rotateX('+(-y*8)+'deg) rotateY('+(x*10)+'deg) translateY(-4px)'});c.addEventListener('pointerleave',function(){c.style.transform=''})})}
+var art=document.querySelector('.art');if(art&&!rm)addEventListener('scroll',function(){if(scrollY<800)art.style.transform='translateY('+(scrollY*-.12)+'px)'},{passive:true});
+})();
 </script>
 </body>
 </html>
