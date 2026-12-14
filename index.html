@@ -88,8 +88,7 @@ nav ul a:hover{color:var(--ink)}
 .comet{opacity:0;stroke-dasharray:.2 1.3;stroke-dashoffset:.2;animation:comet 5s cubic-bezier(.45,0,.25,1) 2.6s infinite;filter:drop-shadow(0 0 6px rgba(255,255,255,.9)) drop-shadow(0 0 16px rgba(155,123,255,.8))}
 .comet.r{animation-delay:2.75s;filter:none}
 @keyframes comet{0%{stroke-dashoffset:.2;opacity:0}6%{opacity:1}52%{stroke-dashoffset:-1;opacity:1}58%,100%{stroke-dashoffset:-1;opacity:0}}
-.car{opacity:0;animation:carIn .6s 2.4s forwards;filter:drop-shadow(0 0 5px #fff) drop-shadow(0 0 10px #7d93ff)}
-@keyframes carIn{to{opacity:1}}
+.car{filter:drop-shadow(0 0 5px #fff) drop-shadow(0 0 10px #7d93ff)}
 .hero h1 em{background:linear-gradient(90deg,#7d93ff,#a98bff,#ff8f5c,#7d93ff);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 9s linear infinite}
 @keyframes shine{to{background-position:300% 0}}
 @media (prefers-reduced-motion:reduce){.aura{opacity:.22}.comet,.car{display:none}}
@@ -225,7 +224,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
         <path class="comet" pathLength="1" d="M40 160 Q200 -40 360 160" fill="none" stroke="url(#rb)" stroke-width="9" stroke-linecap="round"/>
         <path class="draw" pathLength="1" d="M120 103 V160 M200 62 V160 M280 103 V160" stroke="#f1eee8" stroke-width="5" stroke-linecap="round" fill="none" style="animation-delay:.9s"/>
         <path class="draw" pathLength="1" d="M18 160 H382" stroke="#f1eee8" stroke-width="12" stroke-linecap="round" fill="none" style="animation-delay:.6s"/>
-        <g class="cars"><circle class="car" r="3.6" fill="#9fb0ff" style="animation-delay:2.45s"><animateMotion dur="3.4s" begin="2.4s" repeatCount="indefinite" path="M30 160 H370"/></circle><circle class="car" r="3.6" fill="#ff8f5c" style="animation-delay:3.15s"><animateMotion dur="4.6s" begin="3.1s" repeatCount="indefinite" path="M370 160 H30"/></circle></g>
+        <g class="cars"><circle class="car" r="3.6" fill="#9fb0ff" opacity="0"><set attributeName="opacity" to="1" begin="2.4s"/><animateMotion dur="3.4s" begin="2.4s" repeatCount="indefinite" path="M30 160 H370"/></circle><circle class="car" r="3.6" fill="#ff8f5c" opacity="0"><set attributeName="opacity" to="1" begin="3.1s"/><animateMotion dur="4.6s" begin="3.1s" repeatCount="indefinite" path="M370 160 H30"/></circle></g>
         <g class="ripple" style="transform-origin:200px 170px">
           <path class="draw" pathLength="1" d="M40 180 Q200 360 360 180" fill="none" stroke="url(#arc)" stroke-width="10" stroke-linecap="round" opacity=".38" style="animation-delay:1.2s"/>
           <path class="comet r" pathLength="1" d="M40 180 Q200 360 360 180" fill="none" stroke="url(#rb)" stroke-width="7" stroke-linecap="round" opacity=".45"/>
