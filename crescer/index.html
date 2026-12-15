@@ -174,8 +174,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
     <h2>Quer ver isto com o nome do seu negócio?</h2>
     <p>Diga-nos o que faz e onde. Preparamos a demonstração sem compromisso e mostramos-lhe tudo a funcionar.</p>
     <div class="row">
-      <a class="btn main" href="mailto:contacto@estudioponte.pt?subject=Plano%20Crescer">✉️ Pedir demonstração</a>
-      <a class="btn ghost" href="/#precos">Ver os outros planos</a>
+      <a class="btn main" href="mailto:contacto@estudioponte.pt?subject=Plano%20Crescer" data-plano="Plano Crescer">💬 Pedir demonstração</a>
+      <a class="btn ghost" href="/#precos">Ver os outros planos</a><p style="flex-basis:100%;margin:8px 0 0;font-size:14px;color:var(--mute)">Abre o chat aqui mesmo, sem sair da página. Prefere email? contacto@estudioponte.pt</p>
     </div>
   </div>
 </div></section>
@@ -217,5 +217,5 @@ document.querySelectorAll('.f').forEach(function(c){c.addEventListener('pointerm
 var ph=document.getElementById('phone');if(matchMedia('(hover:hover) and (min-width:901px)').matches){ph.addEventListener('pointermove',function(e){var r=ph.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;ph.style.transform='perspective(1000px) rotateY('+x*10+'deg) rotateX('+(-y*8)+'deg)'});ph.addEventListener('pointerleave',function(){ph.style.transform=''})}
 })();
 </script>
-</body>
+<script>window.chatwootSettings={locale:"pt",position:"right",type:"standard",launcherTitle:"Fale connosco"};(function(d,t){var B="https://chat.estudioponte.pt",g=d.createElement(t),s=d.getElementsByTagName(t)[0];g.src=B+"/packs/js/sdk.js";g.async=!0;s.parentNode.insertBefore(g,s);g.onload=function(){window.chatwootSDK.run({websiteToken:"skeDq84DhWkRj7Pv6EfexXuC",baseUrl:B})}})(document,"script");</script><script>document.addEventListener("click",function(e){var a=e.target.closest("[data-plano]");if(!a||!window.$chatwoot)return;e.preventDefault();try{window.$chatwoot.setCustomAttributes({plano:a.dataset.plano})}catch(_){}window.$chatwoot.toggle("open")});</script></body>
 </html>
