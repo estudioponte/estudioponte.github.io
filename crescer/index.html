@@ -175,12 +175,12 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
     <p>Diga-nos o que faz e onde. Preparamos a demonstração sem compromisso e mostramos-lhe tudo a funcionar.</p>
     <div class="row">
       <a class="btn main" href="mailto:contacto@estudioponte.pt?subject=Plano%20Crescer" data-plano="Plano Crescer">💬 Pedir demonstração</a>
-      <a class="btn ghost" href="/#precos">Ver os outros planos</a><p style="flex-basis:100%;margin:8px 0 0;font-size:14px;color:var(--mute)">Abre o chat aqui mesmo, sem sair da página. Prefere email? contacto@estudioponte.pt</p>
+      <a class="btn ghost" href="/#precos">Ver os outros planos</a><p style="flex-basis:100%;margin:8px 0 0;font-size:14px;color:var(--mute)">Abre o chat aqui mesmo, sem sair da página. Prefere email? <a href="mailto:contacto@estudioponte.pt" data-copy="contacto@estudioponte.pt" style="color:inherit;text-decoration:underline;text-underline-offset:3px">contacto@estudioponte.pt</a> (toque para copiar)</p>
     </div>
   </div>
 </div></section>
 
-<footer><div class="wrap"><span>© 2026 Estúdio Ponte · contacto@estudioponte.pt</span><a href="/">estudioponte.pt</a></div></footer>
+<footer><div class="wrap"><span>© 2026 Estúdio Ponte · <a href="mailto:contacto@estudioponte.pt" data-copy="contacto@estudioponte.pt" style="color:inherit;text-decoration:underline;text-underline-offset:3px">contacto@estudioponte.pt</a></span><a href="/">estudioponte.pt</a></div></footer>
 
 <script>
 (function(){
@@ -217,5 +217,5 @@ document.querySelectorAll('.f').forEach(function(c){c.addEventListener('pointerm
 var ph=document.getElementById('phone');if(matchMedia('(hover:hover) and (min-width:901px)').matches){ph.addEventListener('pointermove',function(e){var r=ph.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;ph.style.transform='perspective(1000px) rotateY('+x*10+'deg) rotateX('+(-y*8)+'deg)'});ph.addEventListener('pointerleave',function(){ph.style.transform=''})}
 })();
 </script>
-<script>window.chatwootSettings={locale:"pt",position:"right",type:"standard",launcherTitle:"Fale connosco"};(function(d,t){var B="https://chat.estudioponte.pt",g=d.createElement(t),s=d.getElementsByTagName(t)[0];g.src=B+"/packs/js/sdk.js";g.async=!0;s.parentNode.insertBefore(g,s);g.onload=function(){window.chatwootSDK.run({websiteToken:"skeDq84DhWkRj7Pv6EfexXuC",baseUrl:B})}})(document,"script");</script><script>document.addEventListener("click",function(e){var a=e.target.closest("[data-plano]");if(!a||!window.$chatwoot)return;e.preventDefault();try{window.$chatwoot.setCustomAttributes({plano:a.dataset.plano})}catch(_){}window.$chatwoot.toggle("open")});</script></body>
+<script>window.chatwootSettings={locale:"pt",position:"right",type:"standard",launcherTitle:"Fale connosco"};(function(d,t){var B="https://chat.estudioponte.pt",g=d.createElement(t),s=d.getElementsByTagName(t)[0];g.src=B+"/packs/js/sdk.js";g.async=!0;s.parentNode.insertBefore(g,s);g.onload=function(){window.chatwootSDK.run({websiteToken:"skeDq84DhWkRj7Pv6EfexXuC",baseUrl:B})}})(document,"script");</script><script>document.addEventListener("click",function(e){var a=e.target.closest("[data-plano]");if(!a||!window.$chatwoot)return;e.preventDefault();try{window.$chatwoot.setCustomAttributes({plano:a.dataset.plano})}catch(_){}window.$chatwoot.toggle("open")});</script><script>document.addEventListener("click",function(e){var a=e.target.closest("[data-copy]");if(!a||!navigator.clipboard)return;e.preventDefault();var v=a.dataset.copy,o=a.textContent;navigator.clipboard.writeText(v).then(function(){a.textContent="Email copiado ✓";setTimeout(function(){a.textContent=o},1800)})});</script></body>
 </html>
