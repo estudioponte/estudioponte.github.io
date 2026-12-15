@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Calú &amp; Ângela · Proposta de site (demonstração)</title>
+<meta name="description" content="Proposta de site criada pelo Estúdio Ponte. Demonstração, não é o site oficial.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--g:#0c7a3e;--g2:#08552b;--o:#ff7a1a;--y:#ffd23f;--ink:#14201a;--soft:#f3f8f4;--cream:#fffaf2}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Figtree,system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.55;overflow-x:hidden}
+a{color:inherit}
+.w{max-width:1120px;margin:0 auto;padding:0 22px}
+.demo{background:var(--ink);color:#fff;text-align:center;font-size:13.5px;padding:9px 14px}
+.demo b{color:var(--y)}
+header{position:sticky;top:10px;z-index:20;margin:10px 14px -74px;border-radius:20px;background:rgba(255,255,255,.12);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);border:1px solid rgba(255,255,255,.3);box-shadow:0 10px 30px rgba(5,40,20,.18);transition:background .45s,border-color .45s,transform .45s;overflow:hidden}
+header .w{display:flex;align-items:center;justify-content:space-between;height:64px}
+header.sc{background:rgba(255,255,255,.9);border-color:rgba(12,122,62,.14)}
+header.hide{transform:translateY(-120%)}
+header:not(.sc) .logo,header:not(.sc) nav a{color:#fff}
+#prog{position:absolute;left:0;bottom:0;height:3px;width:0;background:linear-gradient(90deg,var(--g),var(--o),var(--y))}
+.logo{font-weight:900;font-size:22px;letter-spacing:-.4px;text-decoration:none;display:flex;align-items:center;gap:9px;transition:color .4s}
+.logo .k{width:36px;height:36px;border-radius:50%;background:var(--o);color:#fff;display:grid;place-items:center;font-size:18px;box-shadow:0 0 0 3px rgba(255,255,255,.35);transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.logo:hover .k{transform:rotate(-14deg) scale(1.1)}
+.logo span{color:var(--o)}
+nav{display:flex;gap:6px;font-weight:600;font-size:15px}
+nav a{position:relative;text-decoration:none;padding:8px 13px;border-radius:12px;transition:background .25s,color .4s}
+nav a:hover{background:rgba(12,122,62,.09)}header:not(.sc) nav a:hover{background:rgba(255,255,255,.15)}
+nav a:after{content:"";position:absolute;left:13px;right:13px;bottom:3px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--y),var(--o));transform:scaleX(0);transform-origin:left;transition:transform .35s}
+nav a:hover:after,nav a.act:after{transform:scaleX(1)}
+.cta{background:#25d366;color:#fff;text-decoration:none;font-weight:800;padding:10px 16px;border-radius:30px;font-size:14px;display:inline-flex;gap:7px;align-items:center;box-shadow:0 6px 18px rgba(37,211,102,.35);position:relative}
+header .cta:before{content:"";position:absolute;inset:-4px;border-radius:34px;border:2px solid #25d366;animation:ring 2.2s ease-out infinite;pointer-events:none}
+@keyframes ring{0%{transform:scale(.92);opacity:.8}100%{transform:scale(1.22);opacity:0}}
+.hero{position:relative;background:radial-gradient(900px 480px at 85% -5%,#1aa35a 0,transparent 60%),linear-gradient(160deg,var(--g) 0,var(--g2) 75%);color:#fff;overflow:hidden}
+.hero .w{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding-top:140px;padding-bottom:96px;position:relative;z-index:2}
+.tag{display:inline-block;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.28);padding:6px 13px;border-radius:30px;font-size:13px;font-weight:600;margin-bottom:18px}
+h1{font-size:clamp(36px,5.3vw,60px);line-height:1.04;font-weight:900;letter-spacing:-1.5px}
+h1 em{font-style:normal;background:linear-gradient(90deg,#fff,var(--y),#fff);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh 5s linear infinite}
+@keyframes sh{to{background-position:200% center}}
+.hero p.l{font-size:19px;opacity:.92;margin:20px 0 28px;max-width:540px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.ghost{border:2px solid rgba(255,255,255,.55);color:#fff;text-decoration:none;font-weight:700;padding:10px 18px;border-radius:30px;font-size:14px}
+.cartwrap{position:relative;height:340px}
+.cartwrap svg{width:100%;height:100%;overflow:visible}
+.item{animation:drop 3.6s ease-in infinite;transform-box:fill-box}
+@keyframes drop{0%{transform:translateY(-140px);opacity:0}15%{opacity:1}45%,100%{transform:translateY(0);opacity:1}}
+.plane{animation:fly 6s linear infinite}
+@keyframes fly{0%{transform:translate(-60px,40px)}100%{transform:translate(460px,-40px)}}
+.wave{position:absolute;left:0;right:0;bottom:-1px;z-index:1}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:-46px;position:relative;z-index:3}
+.fact{background:#fff;border-radius:18px;padding:22px 20px;box-shadow:0 14px 40px rgba(20,32,26,.12);text-align:center}
+.fact b{display:block;font-size:38px;font-weight:900;color:var(--g);line-height:1}
+.fact span{font-size:14px;opacity:.75}
+section{padding:84px 0}
+h2{font-size:clamp(28px,3.6vw,40px);font-weight:900;letter-spacing:-.8px;line-height:1.1;margin-bottom:12px}
+.sub{font-size:17px;opacity:.75;max-width:640px;margin-bottom:36px}
+.kick{color:var(--o);font-weight:800;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:8px}
+.cabaz{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.cb{position:relative;border-radius:22px;padding:26px;background:var(--cream);border:1px solid #f1e6d4;overflow:hidden;transition:transform .3s,box-shadow .3s;--mx:50%;--my:50%}
+.cb:before{content:"";position:absolute;inset:0;background:radial-gradient(260px circle at var(--mx) var(--my),rgba(255,122,26,.14),transparent 60%);opacity:0;transition:.3s}
+.cb:hover{transform:translateY(-5px);box-shadow:0 18px 40px rgba(20,32,26,.12)}.cb:hover:before{opacity:1}
+.cb.top{background:linear-gradient(150deg,var(--g),var(--g2));color:#fff;border:0}
+.cb .ic{font-size:34px}
+.cb h3{font-size:21px;margin:10px 0 4px}
+.cb .for{font-size:14px;opacity:.75;margin-bottom:14px}
+.cb ul{list-style:none;font-size:15px;margin-bottom:18px}
+.cb li{padding:5px 0;border-bottom:1px dashed rgba(0,0,0,.1)}.cb.top li{border-color:rgba(255,255,255,.2)}
+.cb li:before{content:"✓ ";color:var(--o);font-weight:800}
+.cb .pill{position:absolute;top:16px;right:16px;background:var(--y);color:var(--ink);font-size:12px;font-weight:800;padding:4px 10px;border-radius:20px}
+.cb a{display:inline-block;background:var(--o);color:#fff;text-decoration:none;font-weight:800;padding:10px 16px;border-radius:30px;font-size:14px;position:relative}
+.note2{font-size:13.5px;opacity:.65;margin-top:14px}
+.dia{background:var(--soft)}
+.dia .w{display:grid;grid-template-columns:1fr 1fr;gap:46px;align-items:center}
+.steps{list-style:none;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:0 0 22px 58px}
+.steps li:before{content:counter(s);position:absolute;left:0;top:-2px;width:40px;height:40px;border-radius:50%;background:var(--g);color:#fff;font-weight:900;display:grid;place-items:center}
+.steps b{display:block;font-size:17px}
+.phone{justify-self:center;width:290px;border-radius:36px;background:#0f1a14;padding:14px;box-shadow:0 30px 60px rgba(20,32,26,.3);transition:transform .2s}
+.scr{background:#e9e1d8;border-radius:26px;overflow:hidden}
+.bar{background:#075e54;color:#fff;padding:12px 14px;font-weight:700;font-size:14px;display:flex;gap:9px;align-items:center}
+.bar i{width:30px;height:30px;border-radius:50%;background:var(--o);color:#fff;display:grid;place-items:center;font-style:normal;font-weight:900}
+.msgs{padding:14px 12px;display:flex;flex-direction:column;gap:8px;min-height:350px;font-size:13.5px}
+.m{max-width:84%;padding:8px 11px;border-radius:12px;opacity:0;transform:translateY(8px);transition:.4s}
+.m.v{opacity:1;transform:none}
+.m.u{align-self:flex-end;background:#d9fdd3}.m.k{background:#fff}
+.stores .tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:24px}
+.tabs button{font:700 15px Figtree,sans-serif;border:0;background:var(--soft);padding:11px 20px;border-radius:30px;cursor:pointer;transition:.2s}
+.tabs button.on{background:var(--g);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.st{background:#fff;border:1px solid #e3ece6;border-radius:16px;padding:18px;border-left:5px solid var(--g);animation:in .45s both}
+.st:nth-child(3n+2){border-left-color:var(--o)}.st:nth-child(3n){border-left-color:var(--y)}
+@keyframes in{from{opacity:0;transform:translateY(12px)}}
+.st h4{font-size:16.5px;margin-bottom:6px}.st .h{font-size:13.5px;opacity:.72;margin-bottom:10px}
+.st a{font-weight:800;color:var(--g);text-decoration:none}
+.pay{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.py{border-radius:20px;padding:24px;background:#fff;border:1px solid #e3ece6}
+.py .ic{font-size:28px;margin-bottom:10px}.py h3{font-size:18px;margin-bottom:6px}.py p{opacity:.75;font-size:15px}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .8s}.rv.v{opacity:1;transform:none}
+footer{background:#0b1510;color:#c7d3cb;padding:46px 0 96px;font-size:14px}
+footer .w{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:30px}
+footer h5{color:#fff;font-size:15px;margin-bottom:10px}
+.foot-note{grid-column:1/-1;border-top:1px solid #23332a;padding-top:18px;font-size:12.5px;opacity:.7}
+.badge{position:fixed;left:14px;bottom:14px;z-index:30;background:#fff;color:#121212;border-radius:30px;padding:8px 14px 8px 10px;font:600 13px Figtree,sans-serif;box-shadow:0 6px 22px rgba(0,0,0,.18);text-decoration:none;display:flex;gap:7px;align-items:center}.badge b{font-weight:800}.badge i{font-style:normal;color:#2443ff}
+.wa{position:fixed;right:16px;bottom:16px;z-index:30;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 8px 24px rgba(37,211,102,.45);animation:bo 3s ease-in-out infinite}
+@keyframes bo{50%{transform:translateY(-6px)}}
+#intro{position:fixed;inset:0;z-index:100;background:var(--cream);display:grid;place-items:center;text-align:center;transition:opacity .7s,visibility .7s}
+#intro.out{opacity:0;visibility:hidden}
+#intro .t1{font-size:14px;letter-spacing:3px;text-transform:uppercase;color:#8a8a8a;margin-bottom:12px}
+#intro .t2{font-size:clamp(26px,6vw,44px);font-weight:900;line-height:1.12;letter-spacing:-1px;max-width:600px;padding:0 20px}
+#intro .t2 span{color:var(--g)}
+#intro .route{width:min(420px,86vw);margin:26px auto 0;display:block}
+#intro .dash{stroke-dasharray:6 8;animation:da 1s linear infinite}
+@keyframes da{to{stroke-dashoffset:-28}}
+#intro .pl{offset-path:path('M20 70 Q210 -20 400 70');animation:of 2.6s ease-in-out forwards}
+@keyframes of{from{offset-distance:0%}to{offset-distance:100%}}
+#skip{position:absolute;right:18px;top:16px;border:0;background:#efe7da;font:700 13px Figtree,sans-serif;padding:8px 14px;border-radius:20px;cursor:pointer}
+@media(max-width:860px){header{margin:8px 8px -72px}header .cta{display:none}.hero .w{padding-top:120px;grid-template-columns:1fr}.cartwrap{height:230px}nav{display:none}.facts{grid-template-columns:1fr 1fr}.cabaz,.grid,.pay{grid-template-columns:1fr}.dia .w{grid-template-columns:1fr}footer .w{grid-template-columns:1fr}.badge span{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.m{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="intro" aria-hidden="true">
+  <button id="skip">Saltar ›</button>
+  <div>
+    <div class="t1">Lisboa · Paris · Boston · Roterdão</div>
+    <div class="t2">Longe da família?<br><span>As compras chegam na mesma.</span></div>
+    <svg class="route" viewBox="0 0 420 100"><path class="dash" d="M20 70 Q210 -20 400 70" fill="none" stroke="#0c7a3e" stroke-width="3"/><circle cx="20" cy="70" r="7" fill="#ff7a1a"/><circle cx="400" cy="70" r="7" fill="#0c7a3e"/><text x="4" y="96" font-family="Figtree" font-weight="800" font-size="13" fill="#14201a">Diáspora</text><text x="372" y="96" font-family="Figtree" font-weight="800" font-size="13" fill="#14201a">Praia</text><g class="pl"><text font-size="24" x="-12" y="8">✈️</text></g></svg>
+  </div>
+</div>
+
+<div class="demo">✨ <b>Demonstração</b> feita pelo Estúdio Ponte para mostrar como poderia ser o site do Grupo Calú &amp; Ângela. Não é o site oficial.</div>
+
+<header><div class="w">
+  <a class="logo" href="#"><div class="k">🛒</div>Calú <span>&amp;</span> Ângela</a>
+  <nav><a href="#cabazes">Cabazes</a><a href="#diaspora">Diáspora</a><a href="#lojas">Lojas</a><a href="#pagar">Pagamentos</a></nav>
+  <a class="cta" href="#diaspora">💬 Encomendar</a>
+</div><i id="prog"></i></header>
+
+<section class="hero" style="padding:0">
+  <div class="w">
+    <div>
+      <div class="tag">Desde 2001 · Praia e Assomada</div>
+      <h1>O supermercado da família, <em>agora também à distância.</em></h1>
+      <p class="l">Está em Portugal, França ou nos Estados Unidos? Escolha o cabaz, pague com o seu cartão e a família levanta na loja ou recebe em casa. Simples, pelo WhatsApp.</p>
+      <div class="btns"><a class="cta" href="#cabazes">🧺 Ver os cabazes</a><a class="ghost" href="#lojas">Encontrar uma loja</a></div>
+    </div>
+    <div class="cartwrap" aria-hidden="true">
+      <svg viewBox="0 0 400 340">
+        <g class="plane"><text font-size="26" y="60">✈️</text></g>
+        <g font-size="40">
+          <text class="item" x="150" y="190" style="animation-delay:0s">🍚</text>
+          <text class="item" x="200" y="185" style="animation-delay:.5s">🥛</text>
+          <text class="item" x="245" y="192" style="animation-delay:1s">🫒</text>
+          <text class="item" x="175" y="160" style="animation-delay:1.5s">🍞</text>
+          <text class="item" x="225" y="158" style="animation-delay:2s">🍎</text>
+        </g>
+        <path d="M95 175 H330 L305 285 H125 Z" fill="rgba(255,255,255,.16)" stroke="#fff" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M60 130 H95 L130 285" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M120 210 H315 M115 245 H308" stroke="rgba(255,255,255,.4)" stroke-width="3"/>
+        <circle cx="150" cy="312" r="16" fill="#ff7a1a"/><circle cx="285" cy="312" r="16" fill="#ff7a1a"/>
+      </svg>
+    </div>
+  </div>
+  <svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none" height="70" width="100%"><path d="M0 40c240 30 480 30 720 0s480-30 720 0v30H0z" fill="#fff"/></svg>
+</section>
+
+<div class="w"><div class="facts rv">
+  <div class="fact"><b data-n="2001">0</b><span>a servir Santiago</span></div>
+  <div class="fact"><b data-n="7">0</b><span>lojas na ilha</span></div>
+  <div class="fact"><b data-n="300" data-p="+">0</b><span>colaboradores</span></div>
+  <div class="fact"><b data-n="7">0</b><span>dias por semana abertos</span></div>
+</div></div>
+
+<section id="cabazes"><div class="w">
+  <div class="kick rv">Cabazes para a família</div>
+  <h2 class="rv">Escolha. Pague. A família recebe.</h2>
+  <p class="sub rv">Cabazes prontos para quem quer ajudar a família sem complicações. Também pode enviar a sua própria lista pelo WhatsApp.</p>
+  <div class="cabaz">
+    <div class="cb rv"><div class="ic">🧺</div><h3>Cabaz Essencial</h3><div class="for">Para uma pessoa, um mês</div><ul><li>Arroz, massa e feijão</li><li>Óleo, açúcar e sal</li><li>Leite e café</li><li>Detergente e sabonete</li></ul><a href="#diaspora">Pedir este cabaz</a></div>
+    <div class="cb top rv"><span class="pill">Mais pedido</span><div class="ic">👨‍👩‍👧</div><h3>Cabaz Família</h3><div class="for">Para 4 pessoas, um mês</div><ul><li>Tudo do Essencial, a dobrar</li><li>Frango e peixe congelado</li><li>Ovos, manteiga e queijo</li><li>Fraldas ou papas (opcional)</li></ul><a href="#diaspora">Pedir este cabaz</a></div>
+    <div class="cb rv"><div class="ic">🎉</div><h3>Cabaz Festa</h3><div class="for">Natal, batizados e aniversários</div><ul><li>Bacalhau e azeite</li><li>Vinho, sumos e refrigerantes</li><li>Doces e bolo-rei</li><li>Tudo pronto a levantar</li></ul><a href="#diaspora">Pedir este cabaz</a></div>
+  </div>
+  <p class="note2 rv">Exemplos de cabazes para a demonstração. O conteúdo e os preços seriam definidos pelo Grupo Calú &amp; Ângela.</p>
+</div></section>
+
+<section class="dia" id="diaspora"><div class="w">
+  <div>
+    <div class="kick rv">Para quem está lá fora</div>
+    <h2 class="rv">Ajudar a família nunca foi tão fácil.</h2>
+    <ol class="steps rv" style="margin-top:26px">
+      <li><b>Escolhe o cabaz ou envia a lista</b>Pelo WhatsApp, a qualquer hora, de qualquer país.</li>
+      <li><b>Paga online</b>Com cartão estrangeiro ou transferência. Sem dinheiro vivo, sem complicações.</li>
+      <li><b>A família levanta ou recebe em casa</b>Na loja mais perto, ou entregue na Praia.</li>
+      <li><b>Recebe a confirmação</b>Com foto quando a família levantar as compras.</li>
+    </ol>
+  </div>
+  <div class="phone rv" id="phone"><div class="scr">
+    <div class="bar"><i>C</i>Calú &amp; Ângela · online</div>
+    <div class="msgs">
+      <div class="m u">Bom dia! Estou em Lisboa e queria mandar o Cabaz Família para a minha mãe em Achada Santo António 🙏</div>
+      <div class="m k">Bom dia! Com todo o gosto 😊 Prefere que ela levante na loja ou entregamos em casa?</div>
+      <div class="m u">Em casa, se der. Ela já tem 78 anos.</div>
+      <div class="m k">Claro! Envio-lhe já o link para pagar com cartão. Entregamos amanhã de manhã e mandamos foto quando chegar 📸</div>
+      <div class="m u">Perfeito, obrigado!! ❤️</div>
+    </div>
+  </div></div>
+</div></section>
+
+<section class="stores" id="lojas"><div class="w">
+  <div class="kick rv">As nossas lojas</div>
+  <h2 class="rv">Perto de casa, em toda a Santiago.</h2>
+  <p class="sub rv">Segunda a sábado das 8h às 20h, domingo das 8h às 13h (horário a confirmar por loja).</p>
+  <div class="tabs" id="tabs"></div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<section id="pagar" style="padding-top:20px"><div class="w">
+  <div class="kick rv">Pagar sem complicações</div>
+  <h2 class="rv">Cartão, transferência ou na loja.</h2>
+  <div class="pay" style="margin-top:30px">
+    <div class="py rv"><div class="ic">💳</div><h3>Cartão estrangeiro</h3><p>Link de pagamento seguro para quem paga de fora, com Visa ou Mastercard.</p></div>
+    <div class="py rv"><div class="ic">🏦</div><h3>Transferência</h3><p>Para quem prefere pagar pelo banco, com a referência da encomenda.</p></div>
+    <div class="py rv"><div class="ic">🧾</div><h3>Na loja</h3><p>Vinti4 e dinheiro, como sempre, para quem faz as compras ao balcão.</p></div>
+  </div>
+</div></section>
+
+<footer><div class="w">
+  <div><h5>Grupo Calú &amp; Ângela</h5>Empresa familiar desde 2001. Supermercados na Praia e na Assomada, com produtos nacionais e importados.</div>
+  <div><h5>Encomendas</h5>WhatsApp: +238 930 40 06<br>Tel.: +238 261 18 26<br>Cabazes para a família na diáspora</div>
+  <div><h5>Horário</h5>Seg. a sáb.: 8h–20h<br>Domingo: 8h–13h</div>
+  <div class="foot-note">Página de demonstração criada pelo Estúdio Ponte. A informação foi tirada do Google Maps, de notícias e de diretórios públicos, e pode estar desatualizada. Os cabazes e a conversa de WhatsApp são exemplos.</div>
+</div></footer>
+
+<a class="wa" href="#diaspora" aria-label="WhatsApp"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2s-1 .3-3.4-.7a11.6 11.6 0 0 1-4.6-4.1c-.4-.6-1-1.7-1-2.8s.6-1.7.9-2c.2-.2.5-.3.6-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.3.4c-.1.1-.2.3 0 .5a8 8 0 0 0 1.5 1.8 7 7 0 0 0 2.1 1.3c.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.4.2.5.3a2 2 0 0 1-.1 1z"/></svg></a>
+
+<a class="badge" href="https://estudioponte.pt/?ref=demo-calu" target="_blank" rel="noopener"><svg viewBox="0 0 400 300" width="26" height="20" aria-hidden="true"><circle cx="318" cy="52" r="18" fill="#ff6a3d"/><path d="M40 160 Q200 -40 360 160" fill="none" stroke="#2443ff" stroke-width="22" stroke-linecap="round"/><path d="M120 103 V160 M200 62 V160 M280 103 V160" stroke="#121212" stroke-width="9" stroke-linecap="round"/><path d="M18 160 H382" stroke="#121212" stroke-width="18" stroke-linecap="round"/></svg> <span>criado por</span> <b>estúdio<i>/</i>ponte</b></a>
+
+<script>
+(function(){
+var I=document.getElementById('intro');
+function done(){I.classList.add('out');try{sessionStorage.setItem('caIntro','1')}catch(e){}}
+var seen=false;try{seen=sessionStorage.getItem('caIntro')}catch(e){}
+if(seen||matchMedia('(prefers-reduced-motion:reduce)').matches){I.style.display='none'}else{setTimeout(done,3200);document.getElementById('skip').onclick=done}
+var S={
+ "Praia":[["Palmarejo · R. Ilha do Maio","+238 954 56 14"],["Achada Santo António",""],["Bairro Craveiro Lopes",""],["Terra Branca",""],["Praia Shopping",""],["Plateau",""]],
+ "Assomada":[["Txada Riba, Assomada","+238 265 41 94"]]
+};
+var T=document.getElementById('tabs'),G=document.getElementById('grid');
+function show(k){[].forEach.call(T.children,function(b){b.classList.toggle('on',b.textContent.indexOf(k)==0)});
+ G.innerHTML=S[k].map(function(s,i){return '<div class="st" style="animation-delay:'+i*60+'ms"><h4>'+s[0]+'</h4><div class="h">Seg–Sáb 8h–20h · Dom 8h–13h</div>'+(s[1]?'<a href="tel:'+s[1].replace(/\s/g,'')+'">📞 '+s[1]+'</a>':'<a href="#diaspora">📞 contacto a confirmar</a>')+'</div>'}).join('')}
+Object.keys(S).forEach(function(k){var b=document.createElement('button');b.textContent=k+' ('+S[k].length+')';b.onclick=function(){show(k)};T.appendChild(b)});
+show('Praia');
+var H=document.querySelector('header'),P=document.getElementById('prog'),ly=0;
+addEventListener('scroll',function(){var y=scrollY,d=document.documentElement;H.classList.toggle('sc',y>40);H.classList.toggle('hide',y>ly&&y>400);ly=y;P.style.width=(y/(d.scrollHeight-innerHeight)*100)+'%'},{passive:true});
+var nl={};document.querySelectorAll('nav a').forEach(function(a){nl[a.getAttribute('href').slice(1)]=a});
+var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){for(var k in nl)nl[k].classList.toggle('act',k==e.target.id)}})},{rootMargin:'-45% 0px -50% 0px'});
+['cabazes','diaspora','lojas','pagar'].forEach(function(id){var el=document.getElementById(id);el&&so.observe(el)});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;e.target.classList.add('v');io.unobserve(e.target);
+ e.target.querySelectorAll&&e.target.querySelectorAll('[data-n]').forEach(function(n){var to=+n.dataset.n,st=to>1000?1900:0,t0=performance.now();(function f(t){var p=Math.min(1,(t-t0)/1600);n.textContent=Math.round(st+(to-st)*(1-Math.pow(1-p,3)))+(p==1&&n.dataset.p?n.dataset.p:'');if(p<1)requestAnimationFrame(f)})(t0)});
+ if(e.target.id=='phone'){[].forEach.call(document.querySelectorAll('.m'),function(m,i){setTimeout(function(){m.classList.add('v')},400+i*900)})}
+})},{threshold:.2});
+document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+document.querySelectorAll('.cb').forEach(function(c){c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px')})});
+})();
+</script>
+</body>
+</html>
