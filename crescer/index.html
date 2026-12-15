@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plano Crescer · Estúdio Ponte</title>
+<meta name="description" content="Marcações, lembretes, avaliações e clientes que voltam, tudo automático no WhatsApp. Veja como funciona na prática.">
+<link rel="canonical" href="https://estudioponte.pt/crescer/">
+<meta property="og:title" content="Plano Crescer · Estúdio Ponte">
+<meta property="og:description" content="Menos faltas, mais avaliações, clientes que voltam. Veja a demonstração.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0e14;--bg2:#14151d;--card:#191a24;--ink:#f1eee8;--soft:#c4c0b8;--mute:#9b978f;--cob:#2443ff;--cob2:#7d93ff;--sun:#ff6a3d;--line:#2a2c3a;--wa:#25d366}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.6;overflow-x:hidden}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+h1,h2,h3,.uf{font-family:Unbounded,Inter,sans-serif;letter-spacing:-.02em;line-height:1.12}
+.top{position:sticky;top:0;z-index:20;background:rgba(13,14,20,.75);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+.brand{font-family:Unbounded;font-weight:800;text-decoration:none;display:flex;gap:9px;align-items:center;font-size:17px}
+.brand i{font-style:normal;color:var(--cob2)}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:40px;padding:12px 20px;font-weight:700;text-decoration:none;font-size:15px;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.main{background:var(--sun);color:#fff;box-shadow:0 10px 28px rgba(255,106,61,.35)}
+.btn.ghost{border:1.5px solid var(--line);color:var(--ink)}
+.btn.wa{background:var(--wa);color:#fff}
+/* hero */
+.hero{position:relative;padding:70px 0 40px;overflow:hidden}
+.aur{position:absolute;inset:-30% -10% auto;height:620px;background:radial-gradient(40% 50% at 20% 40%,rgba(36,67,255,.35),transparent 70%),radial-gradient(35% 45% at 80% 30%,rgba(255,106,61,.25),transparent 70%);filter:blur(30px);animation:au 14s ease-in-out infinite alternate;pointer-events:none}
+@keyframes au{to{transform:translate3d(4%,6%,0) scale(1.08)}}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:50px;align-items:center}
+.kick{display:inline-block;color:var(--sun);font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:14px}
+h1{font-size:clamp(34px,5vw,58px);font-weight:800}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--cob2),#fff,var(--sun),var(--cob2));background-size:300% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh 6s linear infinite}
+@keyframes sh{to{background-position:300% center}}
+.lead{font-size:18px;color:var(--soft);margin:20px 0 26px;max-width:520px}
+.pills{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
+.pills span{border:1px solid var(--line);background:var(--bg2);border-radius:30px;padding:7px 14px;font-size:14px;color:var(--soft)}
+.pills b{color:#fff}
+/* demo */
+.demo{display:flex;flex-direction:column;align-items:center}
+.sw{display:flex;background:var(--bg2);border:1px solid var(--line);border-radius:40px;padding:5px;margin-bottom:18px}
+.sw button{font:700 14px Inter,sans-serif;border:0;background:none;color:var(--soft);padding:10px 18px;border-radius:30px;cursor:pointer;transition:.25s}
+.sw button.on{background:var(--cob);color:#fff}
+.phone{width:300px;height:600px;border-radius:44px;background:#000;padding:12px;box-shadow:0 0 0 2px #2a2c3a,0 40px 90px rgba(0,0,0,.6),0 0 120px rgba(36,67,255,.25);position:relative;transition:transform .2s}
+.notch{position:absolute;top:12px;left:50%;transform:translateX(-50%);width:110px;height:26px;background:#000;border-radius:0 0 16px 16px;z-index:5}
+.scr{width:100%;height:100%;border-radius:34px;overflow:hidden;background:#efe7de;position:relative;color:#111}
+.bar{background:#075e54;color:#fff;padding:34px 14px 11px;display:flex;align-items:center;gap:10px;font-weight:600;font-size:14px}
+.av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:17px;background:#fff}
+.bar small{display:block;font-weight:400;opacity:.8;font-size:11.5px}
+.chat{padding:12px;display:flex;flex-direction:column;gap:8px;height:calc(100% - 79px);overflow:hidden;justify-content:flex-end}
+.m{max-width:85%;padding:8px 11px 6px;border-radius:12px;font-size:13.5px;line-height:1.4;box-shadow:0 1px 1px rgba(0,0,0,.08);animation:pop .45s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.96)}}
+.m.in{background:#fff;align-self:flex-start;border-top-left-radius:3px}
+.m.out{background:#d9fdd3;align-self:flex-end;border-top-right-radius:3px}
+.m .t{display:block;text-align:right;font-size:10.5px;color:#667;margin-top:2px}
+.m .bt{display:block;margin-top:7px;border-top:1px solid #e6e6e6;padding-top:6px;color:#0a84ff;text-align:center;font-weight:600}
+.day{align-self:center;background:#e1f2fb;color:#456;font-size:11.5px;padding:4px 10px;border-radius:8px;animation:pop .4s both}
+.typing{align-self:flex-start;background:#fff;border-radius:12px;padding:10px 14px;display:flex;gap:4px}
+.typing i{width:6px;height:6px;border-radius:50%;background:#999;animation:tp 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes tp{50%{transform:translateY(-4px);opacity:.5}}
+/* owner screens */
+.own{position:absolute;inset:0;background:#f5f6fb;padding:40px 14px 14px;overflow:hidden;display:none}
+.own.on{display:block}
+.own h4{font:800 15px Unbounded,sans-serif;margin-bottom:10px;color:#111}
+.card{background:#fff;border-radius:14px;padding:12px;margin-bottom:9px;box-shadow:0 2px 8px rgba(0,0,0,.05);animation:pop .45s both}
+.slot{display:flex;gap:10px;align-items:center;font-size:13.5px}
+.slot b{font-family:Unbounded;font-size:13px;color:var(--cob);width:44px}
+.slot .ok{margin-left:auto;font-size:11.5px;font-weight:700;color:#14a44d;background:#e6f8ee;padding:3px 8px;border-radius:20px}
+.slot .wait{margin-left:auto;font-size:11.5px;font-weight:700;color:#b77900;background:#fff4dc;padding:3px 8px;border-radius:20px}
+.stars{color:#f5a623;letter-spacing:1px}
+.big{font:800 30px Unbounded,sans-serif;color:var(--cob);line-height:1}
+.kp{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.kp .card{margin:0;text-align:center}
+.kp small{display:block;color:#667;font-size:11.5px;margin-top:5px}
+.ctrl{display:flex;gap:10px;align-items:center;margin-top:18px}
+.ctrl button{font:700 13.5px Inter,sans-serif;border:1px solid var(--line);background:var(--bg2);color:var(--ink);padding:9px 16px;border-radius:30px;cursor:pointer}
+.ctrl button.next{background:var(--sun);border-color:var(--sun);color:#fff}
+.dots{display:flex;gap:6px}
+.dots i{width:7px;height:7px;border-radius:50%;background:var(--line);transition:.3s}
+.dots i.on{background:var(--sun);width:20px;border-radius:6px}
+.cap{margin-top:14px;min-height:48px;text-align:center;color:var(--soft);font-size:15px;max-width:340px}
+.cap b{color:#fff}
+.fict{font-size:12.5px;color:var(--mute);margin-top:8px}
+/* sections */
+section{padding:90px 0}
+h2{font-size:clamp(26px,3.6vw,40px);font-weight:800;margin-bottom:14px}
+.sub{color:var(--soft);font-size:17px;max-width:640px;margin-bottom:40px}
+.feats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.f{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px;position:relative;overflow:hidden;--mx:50%;--my:50%;transition:transform .3s,border-color .3s}
+.f:before{content:"";position:absolute;inset:0;background:radial-gradient(280px circle at var(--mx) var(--my),rgba(125,147,255,.16),transparent 60%);opacity:0;transition:.3s}
+.f:hover{transform:translateY(-4px);border-color:#3a3d52}.f:hover:before{opacity:1}
+.f .ic{font-size:28px;margin-bottom:14px}
+.f h3{font-size:18px;margin-bottom:8px}
+.f p{color:var(--soft);font-size:15px}
+.f .res{display:inline-block;margin-top:14px;font-weight:700;font-size:13.5px;color:var(--sun)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:s}
+.st{border-top:2px solid var(--line);padding-top:20px;counter-increment:s}
+.st:before{content:"0" counter(s);font:800 34px Unbounded,sans-serif;color:var(--cob2);display:block;margin-bottom:10px}
+.st h3{font-size:18px;margin-bottom:6px}.st p{color:var(--soft)}
+.cta{background:linear-gradient(120deg,rgba(255,106,61,.18),rgba(36,67,255,.18));border:1px solid var(--line);border-radius:28px;padding:48px;text-align:center}
+.cta p{color:var(--soft);max-width:560px;margin:0 auto 26px}
+.cta .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+footer{border-top:1px solid var(--line);padding:30px 0 40px;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}.rv.v{opacity:1;transform:none}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr}.feats,.steps{grid-template-columns:1fr}.cta{padding:32px 20px}.hero{padding-top:40px}}
+@media(max-width:380px){.phone{width:280px;height:570px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap">
+  <a class="brand" href="/"><svg viewBox="0 0 400 300" width="30" height="23" aria-hidden="true"><circle cx="318" cy="52" r="18" fill="#ff6a3d"/><path d="M40 160 Q200 -40 360 160" fill="none" stroke="#2443ff" stroke-width="22" stroke-linecap="round"/><path d="M120 103 V160 M200 62 V160 M280 103 V160" stroke="#f1eee8" stroke-width="9" stroke-linecap="round"/><path d="M18 160 H382" stroke="#f1eee8" stroke-width="18" stroke-linecap="round"/></svg>estúdio<i>/</i>ponte</a>
+  <a class="btn main" href="#falar" style="padding:9px 16px;font-size:14px">Quero isto</a>
+</div></div>
+
+<section class="hero" style="padding-bottom:60px">
+  <div class="aur"></div>
+  <div class="wrap">
+    <div class="rv">
+      <span class="kick">Novo · Plano Crescer</span>
+      <h1>O seu negócio a trabalhar <em>sozinho</em>, enquanto trabalha.</h1>
+      <p class="lead">Marcações, lembretes, avaliações e clientes que voltam, tudo automático no WhatsApp. Não precisa de perceber nada de tecnologia: só vê os resultados no seu telemóvel.</p>
+      <div class="pills"><span><b>Menos</b> faltas</span><span><b>Mais</b> avaliações no Google</span><span>Clientes que <b>voltam</b></span><span>Relatório <b>todos os meses</b></span></div>
+      <a class="btn ghost" href="#demo">▶ Ver na prática</a>
+    </div>
+    <div class="demo rv" id="demo">
+      <div class="sw" role="tablist"><button class="on" data-v="cli">O cliente vê</button><button data-v="own">O dono vê</button></div>
+      <div class="phone" id="phone"><div class="notch"></div><div class="scr">
+        <div id="wa">
+          <div class="bar"><div class="av">💈</div><div>Barbearia do Zé<small>conta comercial</small></div></div>
+          <div class="chat" id="chat"></div>
+        </div>
+        <div class="own" id="own"></div>
+      </div></div>
+      <div class="cap" id="cap"></div>
+      <div class="ctrl"><button id="prev">‹</button><div class="dots" id="dots"></div><button class="next" id="next">Seguinte ›</button></div>
+      <div class="fict">Exemplo fictício, para mostrar como funciona.</div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:20px"><div class="wrap">
+  <span class="kick rv">O que inclui</span>
+  <h2 class="rv">Escolha o que faz falta ao seu negócio</h2>
+  <p class="sub rv">Juntamos 2 ou 3 destas peças ao seu site e WhatsApp, à medida. Nós instalamos e tratamos de tudo.</p>
+  <div class="feats">
+    <div class="f rv"><div class="ic">📅</div><h3>Marcações online</h3><p>O cliente marca no site ou no WhatsApp, a qualquer hora. A agenda preenche-se sozinha.</p><span class="res">Sem chamadas a meio do trabalho</span></div>
+    <div class="f rv"><div class="ic">⏰</div><h3>Lembretes automáticos</h3><p>Na véspera, o cliente recebe a mensagem e confirma ou muda com um toque.</p><span class="res">Muito menos faltas</span></div>
+    <div class="f rv"><div class="ic">⭐</div><h3>Avaliações no Google</h3><p>Depois de cada visita, um pedido simpático de avaliação, com o link direto. Respondemos às avaliações por si.</p><span class="res">Mais estrelas, mais clientes novos</span></div>
+    <div class="f rv"><div class="ic">🛒</div><h3>Encomendas e pagamentos</h3><p>Catálogo no site, pedido no WhatsApp e link de pagamento. Também para orçamentos: o cliente envia a lista ou uma foto.</p><span class="res">Vende mesmo com a loja fechada</span></div>
+    <div class="f rv"><div class="ic">💌</div><h3>Lista VIP</h3><p>Promoções e novidades no WhatsApp para os clientes que aceitaram receber. Ideal para as épocas mais fracas.</p><span class="res">Clientes que voltam</span></div>
+    <div class="f rv"><div class="ic">📊</div><h3>Relatório mensal</h3><p>No dia 1 de cada mês, uma mensagem com os números que interessam: marcações, faltas evitadas, avaliações, vendas.</p><span class="res">Vê o resultado, sem adivinhar</span></div>
+  </div>
+</div></section>
+
+<section style="padding-top:20px"><div class="wrap">
+  <span class="kick rv">Como começamos</span>
+  <h2 class="rv">Simples, do primeiro dia ao primeiro relatório</h2>
+  <div class="steps" style="margin-top:34px">
+    <div class="st rv"><h3>Mostramos com o seu nome</h3><p>Fazemos uma demonstração com a sua marca, os seus serviços e os seus horários. Vê antes de decidir.</p></div>
+    <div class="st rv"><h3>Instalamos tudo</h3><p>Site, WhatsApp, agenda e mensagens automáticas. Ensinamos em 15 minutos o pouco que precisa de saber.</p></div>
+    <div class="st rv"><h3>Um mês para experimentar</h3><p>No fim do primeiro mês recebe o relatório. Se gostar dos números, continua. Sem fidelização.</p></div>
+  </div>
+</div></section>
+
+<section id="falar" style="padding-top:10px"><div class="wrap">
+  <div class="cta rv">
+    <h2>Quer ver isto com o nome do seu negócio?</h2>
+    <p>Diga-nos o que faz e onde. Preparamos a demonstração sem compromisso e mostramos-lhe tudo a funcionar.</p>
+    <div class="row">
+      <a class="btn main" href="mailto:contacto@estudioponte.pt?subject=Plano%20Crescer">✉️ Pedir demonstração</a>
+      <a class="btn ghost" href="/#precos">Ver os outros planos</a>
+    </div>
+  </div>
+</div></section>
+
+<footer><div class="wrap"><span>© 2026 Estúdio Ponte · contacto@estudioponte.pt</span><a href="/">estudioponte.pt</a></div></footer>
+
+<script>
+(function(){
+var CLI=[
+ {cap:'<b>Domingo, 22h.</b> O João quer cortar o cabelo. Em vez de ligar, marca pelo WhatsApp.',msgs:[['day','Domingo'],['out','Olá! Queria marcar corte + barba para terça','22:04'],['typing'],['in','Olá João! 💈 Terça temos vagas às <b>11h, 15h30 e 18h</b>. Qual prefere?','22:04'],['out','18h 👍','22:05'],['in','Feito! ✅ <b>Terça, 18h</b>, corte + barba com o Zé. Até lá!','22:05']]},
+ {cap:'<b>Segunda, 18h.</b> O lembrete sai sozinho. O João confirma com um toque.',msgs:[['day','Segunda'],['in','Olá João 👋 Lembrete: <b>amanhã às 18h</b> na Barbearia do Zé.<span class="bt">✅ Confirmar</span><span class="bt">🔁 Mudar hora</span>','18:00'],['out','✅ Confirmar','18:12'],['in','Obrigado! Até amanhã 💈','18:12']]},
+ {cap:'<b>Terça, depois do corte.</b> O pedido de avaliação chega na altura certa.',msgs:[['day','Terça'],['in','Obrigado pela visita, João! Gostou? Uma avaliação ajuda-nos imenso 🙏<span class="bt">⭐ Avaliar no Google</span>','19:05'],['out','Já está! 5 estrelas, como sempre 😄','19:20'],['in','És o maior! Até à próxima 💈','19:20']]},
+ {cap:'<b>Um mês depois.</b> A lista VIP traz o João de volta numa semana mais fraca.',msgs:[['day','Quarta'],['in','💈 <b>Só esta semana:</b> barba grátis com qualquer corte, para clientes VIP.<span class="bt">📅 Marcar já</span>','10:00'],['out','Quinta às 17h dá?','10:31'],['in','Dá! ✅ Quinta, 17h. Até lá, João!','10:31']]}
+];
+var OWN=[
+ {cap:'<b>O Zé abre o telemóvel</b> e tem a agenda do dia já feita, com quem confirmou.',html:'<h4>Hoje · terça</h4>'+[['10:00','Rui · corte','ok'],['11:30','Paulo · barba','ok'],['15:30','Nelson · corte','wait'],['17:00','Sérgio · corte + barba','ok'],['18:00','João · corte + barba','ok']].map(function(s,i){return '<div class="card slot" style="animation-delay:'+i*90+'ms"><b>'+s[0]+'</b>'+s[1]+'<span class="'+s[2]+'">'+(s[2]=='ok'?'confirmado':'a confirmar')+'</span></div>'}).join('')},
+ {cap:'<b>As avaliações vão chegando</b>, e nós respondemos por ele.',html:'<h4>Novas avaliações</h4><div class="card"><div class="stars">★★★★★</div><b style="font-size:13.5px">João M.</b><p style="font-size:13px;color:#444">Sempre impecável, e marcar pelo WhatsApp é ótimo!</p></div><div class="card" style="animation-delay:.15s"><div class="stars">★★★★★</div><b style="font-size:13.5px">Carla S.</b><p style="font-size:13px;color:#444">Levei o meu filho, adorou. Recomendo.</p></div><div class="card" style="animation-delay:.3s;background:#eef1ff"><p style="font-size:12.5px;color:#334">↪ Resposta enviada: "Obrigado, Carla! Volte sempre 💈"</p></div>'},
+ {cap:'<b>No dia 1 do mês</b> chega o relatório. Em 5 segundos, o Zé sabe como correu.',html:'<h4>Relatório · novembro</h4><div class="kp"><div class="card"><div class="big" data-n="142">0</div><small>marcações</small></div><div class="card" style="animation-delay:.1s"><div class="big" data-n="9">0</div><small>faltas evitadas</small></div><div class="card" style="animation-delay:.2s"><div class="big" data-n="18">0</div><small>avaliações novas</small></div><div class="card" style="animation-delay:.3s"><div class="big" data-n="31">0</div><small>clientes voltaram (VIP)</small></div></div><div class="card" style="margin-top:9px;animation-delay:.4s;font-size:13px;color:#333">⭐ No Google: de <b>4,3</b> para <b>4,8</b> estrelas</div>'}
+];
+var view='cli',step=0,timers=[],auto=null;
+var chat=document.getElementById('chat'),own=document.getElementById('own'),wa=document.getElementById('wa'),cap=document.getElementById('cap'),dots=document.getElementById('dots');
+function clear(){timers.forEach(clearTimeout);timers=[]}
+function list(){return view=='cli'?CLI:OWN}
+function drawDots(){dots.innerHTML=list().map(function(_,i){return '<i class="'+(i==step?'on':'')+'"></i>'}).join('')}
+function render(){clear();var s=list()[step];cap.innerHTML=s.cap;drawDots();
+ if(view=='cli'){own.classList.remove('on');wa.style.display='';chat.innerHTML='';var t=0;
+  s.msgs.forEach(function(m){if(m[0]=='typing'){timers.push(setTimeout(function(){var d=document.createElement('div');d.className='typing';d.innerHTML='<i></i><i></i><i></i>';chat.appendChild(d)},t));t+=900;timers.push(setTimeout(function(){var x=chat.querySelector('.typing');x&&x.remove()},t));return}
+   timers.push(setTimeout(function(){var d=document.createElement('div');if(m[0]=='day'){d.className='day';d.textContent=m[1]}else{d.className='m '+m[0];d.innerHTML=m[1]+'<span class="t">'+m[2]+(m[0]=='out'?' ✓✓':'')+'</span>'}chat.appendChild(d)},t));t+=m[0]=='day'?300:1000});
+ }else{wa.style.display='none';own.classList.add('on');own.innerHTML=s.html;
+  own.querySelectorAll('[data-n]').forEach(function(n){var to=+n.dataset.n,t0=performance.now();(function f(t){var p=Math.min(1,(t-t0)/1300);n.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(t0)})}
+}
+function go(d){step=(step+d+list().length)%list().length;render();restart()}
+function restart(){clearInterval(auto);auto=setInterval(function(){step=(step+1)%list().length;render()},view=='cli'?7500:6000)}
+document.getElementById('next').onclick=function(){go(1)};document.getElementById('prev').onclick=function(){go(-1)};
+document.querySelectorAll('.sw button').forEach(function(b){b.onclick=function(){document.querySelectorAll('.sw button').forEach(function(x){x.classList.toggle('on',x==b)});view=b.dataset.v;step=0;render();restart()}});
+var started=false,io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;e.target.classList.add('v');if(e.target.id=='demo'&&!started){started=true;render();restart()}})},{threshold:.2});
+document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+document.querySelectorAll('.f').forEach(function(c){c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px')})});
+var ph=document.getElementById('phone');if(matchMedia('(hover:hover) and (min-width:901px)').matches){ph.addEventListener('pointermove',function(e){var r=ph.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;ph.style.transform='perspective(1000px) rotateY('+x*10+'deg) rotateX('+(-y*8)+'deg)'});ph.addEventListener('pointerleave',function(){ph.style.transform=''})}
+})();
+</script>
+</body>
+</html>
