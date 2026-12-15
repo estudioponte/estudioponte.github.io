@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Tasquinha Dom Ferreira · Proposta de site (demonstração)</title>
+<meta name="description" content="Demonstração do Estúdio Ponte: como poderia ser o site da Tasquinha Dom Ferreira, em Braga.">
+<meta name="theme-color" content="#8f1d17">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%238f1d17'/%3E%3Ccircle cx='32' cy='32' r='24' fill='none' stroke='%23f3e6cf' stroke-width='2'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Georgia' font-size='24' font-style='italic' fill='%23f3e6cf'%3EDF%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,400;1,9..144,600&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--red:#8f1d17;--red2:#b5261d;--wine:#5c120f;--paper:#f6eedf;--paper2:#efe3cc;--ink:#2a1a12;--wood:#4a2c1c;--muted:#6f5a4a;--gold:#c99a3f;--line:rgba(42,26,18,.14)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:"Work Sans",system-ui,sans-serif;color:var(--ink);background:var(--paper);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,.serif{font-family:"Fraunces",Georgia,serif;font-optical-sizing:auto}
+a{color:inherit}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.w{width:min(1160px,92vw);margin:0 auto}
+.demo{position:relative;z-index:60;background:var(--ink);color:#eadfcb;text-align:center;font-size:13px;padding:8px 14px}
+.demo b{color:#fff}
+
+/* intro */
+#intro{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;background:#1c110c;overflow:hidden}
+#intro .dl,#intro .dr{position:absolute;top:0;bottom:0;width:50.5%;background:
+ repeating-linear-gradient(90deg,rgba(0,0,0,.12) 0 2px,transparent 2px 46px),linear-gradient(180deg,#a3241c,#7e1913);transition:transform 1.25s cubic-bezier(.7,0,.2,1)}
+#intro .dl{left:0;border-right:3px solid #3a0b08;transform-origin:left}
+#intro .dr{right:0;border-left:3px solid #3a0b08;transform-origin:right}
+#intro .dl::after,#intro .dr::after{content:"";position:absolute;top:50%;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f1d58c,#9c7426)}
+#intro .dl::after{right:22px}#intro .dr::after{left:22px}
+#intro .it{position:relative;z-index:2;text-align:center;color:#f6eedf;padding:0 24px;transition:opacity .5s}
+#intro .it small{display:block;letter-spacing:.32em;text-transform:uppercase;font-size:12px;opacity:.8;margin-bottom:14px}
+#intro .it h2{font-size:clamp(34px,6vw,64px);font-weight:600;font-style:italic;line-height:1.05}
+#intro.open .dl{transform:perspective(1200px) rotateY(78deg)}
+#intro.open .dr{transform:perspective(1200px) rotateY(-78deg)}
+#intro.open .it{opacity:0}
+#intro.gone{opacity:0;pointer-events:none;transition:opacity .5s .9s}
+
+/* header */
+.bar{position:fixed;top:44px;left:50%;transform:translateX(-50%);z-index:50;width:min(1180px,94vw);display:flex;align-items:center;gap:18px;padding:10px 12px 10px 14px;border-radius:20px;background:rgba(246,238,223,.72);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border:1px solid rgba(255,255,255,.6);box-shadow:0 10px 40px rgba(42,26,18,.12);transition:top .35s}
+.bar.up{top:12px}
+.prog{position:absolute;left:18px;right:18px;bottom:0;height:2px;border-radius:2px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--red),var(--gold))}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo svg{flex:none}
+.logo .sw{transform-origin:24px 4px;animation:sway 4s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+.logo b{font-family:"Fraunces",serif;font-size:19px;line-height:1;font-weight:800;letter-spacing:-.01em;color:var(--wine)}
+.logo small{display:block;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-top:3px}
+.nav{display:flex;gap:4px;margin-left:auto}
+.nav a{text-decoration:none;font-size:14.5px;font-weight:500;padding:8px 12px;border-radius:10px}
+.nav a:hover{background:rgba(143,29,23,.08)}
+.lang{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.lang button{font-size:12px;font-weight:700;padding:7px 9px;color:var(--muted)}
+.lang button.on{background:var(--ink);color:#fff}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--red);color:#fff;text-decoration:none;font-weight:600;font-size:15px;padding:12px 20px;border-radius:12px;box-shadow:0 8px 24px rgba(143,29,23,.3);transition:transform .2s,background .2s}
+.btn:hover{background:var(--red2);transform:translateY(-1px)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:none;border:1.5px solid var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:#fff}
+.bar .btn{padding:10px 16px;font-size:14px}
+@media(max-width:900px){.nav{display:none}.lang{margin-left:auto}.logo small{display:none}}
+@media(max-width:480px){.bar .btn span{display:none}.logo b{font-size:16px}}
+
+/* hero */
+.hero{position:relative;min-height:100svh;padding:150px 0 80px;display:flex;align-items:center;background:
+ radial-gradient(1000px 600px at 85% 30%,rgba(201,154,63,.18),transparent 60%),
+ radial-gradient(800px 500px at 0% 100%,rgba(143,29,23,.10),transparent 60%),var(--paper)}
+.hero .w{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--red)}
+.eyebrow::before{content:"";width:28px;height:1.5px;background:currentColor}
+.hero h1{font-size:clamp(44px,6.4vw,84px);line-height:.98;letter-spacing:-.025em;font-weight:600;margin:18px 0 22px}
+.hero h1 em{color:var(--red);font-weight:400}
+.hero p.l{font-size:clamp(17px,1.6vw,20px);color:var(--muted);max-width:520px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin:32px 0 30px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:13px;font-weight:600;padding:7px 12px;border-radius:30px;background:#fff;border:1px solid var(--line)}
+.chip b{color:var(--red)}
+.facade{position:relative}
+.facade svg{width:100%;height:auto;filter:drop-shadow(0 30px 50px rgba(42,26,18,.25))}
+.facade .sign{transform-origin:300px 92px;animation:sway2 5s ease-in-out infinite}
+@keyframes sway2{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+.facade .steam path{stroke-dasharray:6 10;animation:steam 3s linear infinite}
+@keyframes steam{to{stroke-dashoffset:-32}}
+.stamp{position:absolute;right:-6px;bottom:24px;width:128px;height:128px;border-radius:50%;background:var(--ink);color:var(--paper);display:flex;align-items:center;justify-content:center;text-align:center;font-family:"Fraunces",serif;box-shadow:0 14px 34px rgba(0,0,0,.25);animation:spin 26s linear infinite}
+.stamp span{font-size:34px;font-weight:800;line-height:1;animation:spin 26s linear infinite reverse}
+.stamp span small{display:block;font-family:"Work Sans";font-size:10px;letter-spacing:.2em;font-weight:600;margin-top:4px}
+.stamp svg{position:absolute;inset:6px}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:900px){.hero{padding-top:170px}.hero .w{grid-template-columns:1fr;gap:34px}.facade{max-width:460px;margin:0 auto}.stamp{width:104px;height:104px;right:0}.stamp span{font-size:28px}}
+
+/* sections */
+section{padding:110px 0}
+.sh{max-width:680px;margin-bottom:54px}
+.sh h2{font-size:clamp(34px,4.4vw,56px);line-height:1.04;letter-spacing:-.02em;font-weight:600;margin-top:14px}
+.sh h2 em{color:var(--red);font-weight:400}
+.sh p{color:var(--muted);font-size:18px;margin-top:16px}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+/* pratos */
+#pratos{background:
+ linear-gradient(rgba(246,238,223,.93),rgba(246,238,223,.93)),
+ repeating-linear-gradient(0deg,rgba(143,29,23,.55) 0 22px,transparent 22px 44px),
+ repeating-linear-gradient(90deg,rgba(143,29,23,.55) 0 22px,#fff 22px 44px)}
+.dishes{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.dish{position:relative;background:#fff;border-radius:22px;padding:26px 24px 24px;border:1px solid var(--line);box-shadow:0 10px 30px rgba(42,26,18,.06);transition:transform .3s,box-shadow .3s;overflow:hidden}
+.dish:hover{transform:translateY(-4px);box-shadow:0 20px 44px rgba(42,26,18,.12)}
+.dish .ic{width:62px;height:62px;border-radius:50%;background:var(--paper2);display:flex;align-items:center;justify-content:center;margin-bottom:18px}
+.dish h3{font-size:24px;font-weight:600;line-height:1.15}
+.dish p{color:var(--muted);font-size:15px;margin-top:8px}
+.dish .tag{position:absolute;top:18px;right:18px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:var(--red);color:#fff;padding:5px 10px;border-radius:20px}
+.dish.star{grid-row:span 2;background:var(--wine);color:#f6eedf;display:flex;flex-direction:column;justify-content:flex-end;min-height:340px}
+.dish.star p{color:rgba(246,238,223,.78)}
+.dish.star h3{font-size:38px}
+.dish.star .ic{background:rgba(255,255,255,.1);width:84px;height:84px}
+.dish.star .tag{background:var(--gold);color:var(--ink)}
+.dish.star::before{content:"";position:absolute;right:-60px;top:-60px;width:240px;height:240px;border-radius:50%;border:1.5px dashed rgba(246,238,223,.25)}
+.note{font-size:13.5px;color:var(--muted);margin-top:26px;text-align:center}
+@media(max-width:900px){.dishes{grid-template-columns:1fr 1fr}.dish.star{grid-column:span 2;grid-row:auto;min-height:280px}}
+@media(max-width:560px){.dishes{grid-template-columns:1fr}.dish.star{grid-column:auto}}
+
+/* historia */
+#historia{background:var(--ink);color:var(--paper);position:relative;overflow:hidden}
+#historia .sh p{color:rgba(246,238,223,.7)}
+#historia .eyebrow{color:var(--gold)}
+#historia .sh h2 em{color:var(--gold)}
+.tl{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
+.tl::before{content:"";position:absolute;left:0;right:0;top:34px;height:2px;background:rgba(246,238,223,.15)}
+.tl .fill{position:absolute;left:0;top:34px;height:2px;width:0;background:linear-gradient(90deg,var(--gold),var(--red2));transition:width 2.2s cubic-bezier(.3,.7,.2,1)}
+.tl.in .fill{width:100%}
+.ev{position:relative;padding-top:64px}
+.ev::before{content:"";position:absolute;top:26px;left:0;width:18px;height:18px;border-radius:50%;background:var(--ink);border:3px solid var(--gold)}
+.ev b{font-family:"Fraunces",serif;font-size:42px;font-weight:600;line-height:1;color:var(--gold);display:block}
+.ev p{font-size:15px;color:rgba(246,238,223,.78);margin-top:10px}
+.ev.now b{color:#fff}
+.ev.now::before{background:var(--red2);border-color:#fff;box-shadow:0 0 0 6px rgba(181,38,29,.3)}
+.seal{display:flex;align-items:center;gap:18px;margin-top:60px;padding:22px 24px;border:1px solid rgba(246,238,223,.15);border-radius:20px;max-width:640px}
+.seal p{font-size:15px;color:rgba(246,238,223,.8)}
+.seal p b{color:#fff}
+@media(max-width:900px){.tl{grid-template-columns:1fr;gap:6px}.tl::before,.tl .fill{left:8px;right:auto;top:0;bottom:0;width:2px;height:auto}.tl .fill{height:0;transition:height 2.2s}.tl.in .fill{width:2px;height:100%}.ev{padding:0 0 26px 44px}.ev::before{top:8px;left:0}}
+
+/* dentro */
+.inside{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.in-c{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px}
+.in-c svg{margin-bottom:16px}
+.in-c h3{font-size:20px;font-weight:600}
+.in-c p{font-size:14.5px;color:var(--muted);margin-top:6px}
+@media(max-width:900px){.inside{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.inside{grid-template-columns:1fr}}
+
+/* reservar */
+#reservar{padding:0 0 110px}
+.rcard{position:relative;border-radius:30px;background:linear-gradient(135deg,var(--red),var(--wine));color:#fff;padding:60px 56px;display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center;overflow:hidden}
+.rcard::after{content:"";position:absolute;right:-120px;bottom:-160px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(201,154,63,.35),transparent 65%)}
+.rcard h2{font-size:clamp(32px,4vw,50px);line-height:1.05;font-weight:600}
+.rcard p{opacity:.85;margin-top:14px;font-size:17px;max-width:520px}
+.rcard .acts{display:flex;flex-direction:column;gap:12px;position:relative;z-index:1}
+.rcard .btn{background:#fff;color:var(--red);justify-content:center;font-size:16px;padding:16px 22px}
+.rcard .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
+.rcard .btn.ghost:hover{background:#fff;color:var(--red)}
+@media(max-width:800px){.rcard{grid-template-columns:1fr;padding:40px 26px}}
+
+/* visitar */
+#visitar{background:var(--paper2)}
+.vis{display:grid;grid-template-columns:.9fr 1.1fr;gap:30px}
+.info{background:#fff;border-radius:24px;padding:30px;border:1px solid var(--line)}
+.row{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border:0}
+.row .k{width:40px;height:40px;flex:none;border-radius:12px;background:var(--paper2);display:flex;align-items:center;justify-content:center}
+.row h4{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.row p,.row a{font-size:16.5px;font-weight:500;text-decoration:none}
+.row a:hover{color:var(--red)}
+.hours{width:100%;font-size:15px;margin-top:4px;border-collapse:collapse}
+.hours td{padding:3px 0}
+.hours td:last-child{text-align:right;color:var(--muted)}
+.hours tr.today td{color:var(--red);font-weight:700}
+.open{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;padding:4px 10px;border-radius:20px;margin-left:8px;vertical-align:middle}
+.open.y{background:#e3f3e5;color:#1e7a34}.open.n{background:#f8e1df;color:var(--red)}
+.open i{width:7px;height:7px;border-radius:50%;background:currentColor}
+.copy{cursor:pointer;border-bottom:1.5px dashed var(--line)}
+.map{border-radius:24px;overflow:hidden;border:1px solid var(--line);min-height:420px;background:#ddd}
+.map iframe{width:100%;height:100%;min-height:420px;border:0;filter:sepia(.25) saturate(.9)}
+@media(max-width:860px){.vis{grid-template-columns:minmax(0,1fr)}}
+.copy{overflow-wrap:anywhere}
+
+footer{background:var(--ink);color:rgba(246,238,223,.75);padding:50px 0 90px;font-size:14px}
+footer .w{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center}
+footer .fn{flex-basis:100%;font-size:12.5px;opacity:.7;border-top:1px solid rgba(246,238,223,.12);padding-top:20px;margin-top:10px}
+footer a{color:#fff}
+
+/* modal */
+.mod{position:fixed;inset:0;z-index:90;display:none;align-items:center;justify-content:center;background:rgba(28,17,12,.55);backdrop-filter:blur(6px);padding:16px}
+.mod.on{display:flex}
+.box{background:var(--paper);width:min(520px,100%);max-height:92vh;overflow:auto;border-radius:26px;padding:28px;box-shadow:0 30px 80px rgba(0,0,0,.35);animation:pop .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes pop{from{opacity:0;transform:translateY(20px) scale(.97)}}
+.box h3{font-size:28px;font-weight:600}
+.box .x{float:right;font-size:26px;line-height:1;color:var(--muted)}
+.lbl{font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:20px 0 10px}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+.day{flex:none;width:62px;padding:10px 0;border-radius:14px;background:#fff;border:1.5px solid var(--line);text-align:center;font-size:12px;color:var(--muted)}
+.day b{display:block;font-size:20px;color:var(--ink);font-family:"Fraunces",serif}
+.day.on{background:var(--red);border-color:var(--red);color:#fff}.day.on b{color:#fff}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg button,.slots button{padding:11px;border-radius:12px;background:#fff;border:1.5px solid var(--line);font-weight:600;font-size:14.5px}
+.seg button.on,.slots button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.step{display:flex;align-items:center;gap:16px}
+.step button{width:44px;height:44px;border-radius:50%;background:#fff;border:1.5px solid var(--line);font-size:22px}
+.step b{font-family:"Fraunces",serif;font-size:30px;min-width:40px;text-align:center}
+.box input{width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font:inherit;font-size:15px;margin-bottom:8px}
+.box input:focus{outline:none;border-color:var(--red)}
+.box .btn{width:100%;justify-content:center;margin-top:16px;font-size:16px;padding:15px}
+.ok{text-align:center;padding:14px 0}
+.ok .tick{width:76px;height:76px;border-radius:50%;background:#e3f3e5;margin:0 auto 18px;display:flex;align-items:center;justify-content:center}
+.ok p{color:var(--muted);margin-top:10px}
+.ok .sum{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:18px;font-weight:600}
+.small{font-size:12.5px;color:var(--muted);margin-top:12px;text-align:center}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);opacity:0;z-index:95;background:var(--ink);color:#fff;padding:11px 18px;border-radius:12px;font-size:14px;transition:.3s;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.fab{position:fixed;right:16px;bottom:16px;z-index:45;display:none;width:56px;height:56px;border-radius:50%;background:var(--red);color:#fff;align-items:center;justify-content:center;box-shadow:0 10px 26px rgba(143,29,23,.4)}
+@media(max-width:700px){.fab{display:flex}}
+
+.badge{position:fixed;left:14px;bottom:14px;z-index:40;background:#fff;color:#121212;border-radius:30px;padding:8px 14px 8px 10px;font:600 13px "Work Sans",sans-serif;box-shadow:0 6px 22px rgba(0,0,0,.18);display:flex;gap:7px;align-items:center;text-decoration:none}
+.badge b{font-weight:800}.badge i{font-style:normal;color:#2443ff}.badge span{display:none}
+@media(min-width:700px){.badge span{display:inline;color:#666;font-weight:500}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div id="intro"><div class="dl"></div><div class="dr"></div>
+ <div class="it"><small data-i="introS">Rua de São Vicente · Braga</small><h2 data-i="introH">As portas vermelhas<br>estão abertas.</h2></div>
+</div>
+
+<div class="demo">✨ <b data-i="demoB">Demonstração</b> <span data-i="demoT">feita pelo Estúdio Ponte para mostrar como poderia ser o site da Tasquinha Dom Ferreira. Não é o site oficial.</span></div>
+
+<header class="bar" id="bar">
+ <a class="logo" href="#top" aria-label="Tasquinha Dom Ferreira">
+  <svg width="48" height="52" viewBox="0 0 48 52" aria-hidden="true"><path d="M8 4H40" stroke="#4a2c1c" stroke-width="3" stroke-linecap="round"/><g class="sw"><path d="M24 4V12" stroke="#4a2c1c" stroke-width="2"/><circle cx="24" cy="31" r="19" fill="#8f1d17"/><circle cx="24" cy="31" r="15" fill="none" stroke="#f3e6cf" stroke-width="1.2"/><text x="24" y="37" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-style="italic" font-weight="600" font-size="16" fill="#f3e6cf">DF</text></g></svg>
+  <span><b>Tasquinha<br>Dom Ferreira</b><small data-i="tag">Braga · desde 1936</small></span>
+ </a>
+ <nav class="nav"><a href="#pratos" data-i="n1">Pratos</a><a href="#historia" data-i="n2">História</a><a href="#dentro" data-i="n3">A casa</a><a href="#visitar" data-i="n4">Visitar</a></nav>
+ <div class="lang" role="group" aria-label="Idioma"><button class="on" data-l="pt">PT</button><button data-l="en">EN</button><button data-l="es">ES</button></div>
+ <button class="btn" data-open><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg><span data-i="cta">Reservar mesa</span></button>
+ <div class="prog"><i id="prog"></i></div>
+</header>
+
+<main id="top">
+<section class="hero">
+ <div class="w">
+  <div class="rv">
+   <span class="eyebrow" data-i="eye">Cozinha minhota · Braga</span>
+   <h1 data-i="h1">Comer à moda do Minho, <em>como em casa da avó.</em></h1>
+   <p class="l" data-i="lead">Arroz de pato, bacalhau à Braga e petiscos de sempre, numa tasca com quase 90 anos de história no coração de Braga.</p>
+   <div class="cta">
+    <button class="btn" data-open><span data-i="cta2">Reservar mesa</span> →</button>
+    <a class="btn ghost" href="tel:+351253262870"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>253 262 870</a>
+   </div>
+   <div class="chips"><span class="chip"><b>★</b> <span data-i="c1">Comércio com História</span></span><span class="chip" data-i="c2">Desde 1936</span><span class="chip" data-i="c3">Rua de São Vicente, 35</span></div>
+  </div>
+  <div class="facade rv">
+   <svg viewBox="0 0 520 520" role="img" aria-label="Fachada ilustrada com as portas vermelhas e a tabuleta redonda">
+    <defs>
+     <pattern id="st" width="64" height="36" patternUnits="userSpaceOnUse"><rect width="64" height="36" fill="#d9c8ab"/><path d="M0 0H64M0 18H64M32 0V18M0 18V36M64 18V36" stroke="#b8a283" stroke-width="2"/><rect x="2" y="2" width="28" height="14" rx="3" fill="#e2d3b8"/><rect x="34" y="2" width="28" height="14" rx="3" fill="#d6c4a5"/><rect x="-14" y="20" width="44" height="14" rx="3" fill="#d4c1a1"/><rect x="34" y="20" width="28" height="14" rx="3" fill="#e0cfb2"/></pattern>
+     <linearGradient id="dr" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#b3281e"/><stop offset="1" stop-color="#7c1812"/></linearGradient>
+     <linearGradient id="gl" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ffd98a"/><stop offset="1" stop-color="#e89b3c"/></linearGradient>
+    </defs>
+    <rect x="20" y="40" width="480" height="470" rx="26" fill="url(#st)"/>
+    <rect x="20" y="40" width="480" height="470" rx="26" fill="none" stroke="#a48c6b" stroke-width="3"/>
+    <!-- window -->
+    <rect x="58" y="150" width="120" height="150" rx="8" fill="#5a3a26"/><rect x="68" y="160" width="100" height="130" rx="4" fill="url(#gl)" opacity=".92"/>
+    <path d="M118 160V290M68 225H168" stroke="#5a3a26" stroke-width="6"/>
+    <rect x="50" y="300" width="136" height="14" rx="4" fill="#a48c6b"/>
+    <g class="steam" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"><path d="M98 150c-8-14 8-22 0-36"/><path d="M128 150c-8-14 8-22 0-36"/></g>
+    <!-- door -->
+    <path d="M232 220a94 94 0 0 1 188 0V510H232z" fill="#3a2418"/>
+    <path d="M244 222a82 82 0 0 1 164 0V510H244z" fill="url(#dr)"/>
+    <path d="M326 140V510" stroke="#4d0f0b" stroke-width="5"/>
+    <g stroke="#6a1510" stroke-width="3" fill="none"><rect x="258" y="250" width="56" height="100" rx="6"/><rect x="338" y="250" width="56" height="100" rx="6"/><rect x="258" y="370" width="56" height="110" rx="6"/><rect x="338" y="370" width="56" height="110" rx="6"/></g>
+    <path d="M262 214a64 64 0 0 1 128 0z" fill="url(#gl)" opacity=".85"/><path d="M326 150V214M282 170l44 44 44-44" stroke="#6a1510" stroke-width="4" fill="none"/>
+    <circle cx="312" cy="400" r="6" fill="#e4bf64"/><circle cx="340" cy="400" r="6" fill="#e4bf64"/>
+    <!-- lantern -->
+    <path d="M198 160h22" stroke="#2a1a12" stroke-width="4"/><rect x="200" y="162" width="18" height="28" rx="4" fill="#ffd98a" stroke="#2a1a12" stroke-width="3"/>
+    <!-- sign -->
+    <path d="M300 40V70M240 70H420" stroke="#2a1a12" stroke-width="6" stroke-linecap="round"/>
+    <g class="sign">
+     <path d="M300 70V92" stroke="#2a1a12" stroke-width="3"/>
+     <circle cx="300" cy="134" r="44" fill="#8f1d17" stroke="#f3e6cf" stroke-width="4"/>
+     <circle cx="300" cy="134" r="35" fill="none" stroke="#f3e6cf" stroke-width="1.5" stroke-dasharray="3 4"/>
+     <text x="300" y="128" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-style="italic" font-size="13" fill="#f3e6cf">Tasquinha</text>
+     <text x="300" y="148" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-weight="800" font-size="15" fill="#fff">D. Ferreira</text>
+    </g>
+    <!-- pot -->
+    <ellipse cx="110" cy="490" rx="44" ry="12" fill="rgba(0,0,0,.2)"/><path d="M76 420h68l-6 64H82z" fill="#9a5b34"/><rect x="70" y="412" width="80" height="12" rx="5" fill="#7a4526"/>
+    <g fill="#3e7d3a"><circle cx="96" cy="404" r="16"/><circle cx="122" cy="398" r="18"/><circle cx="110" cy="386" r="14"/></g>
+   </svg>
+   <div class="stamp"><svg viewBox="0 0 116 116"><defs><path id="cp" d="M58 58m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs><text font-size="9.5" letter-spacing="3.2" fill="#c99a3f" font-family="Work Sans" font-weight="600"><textPath href="#cp" data-i="stamp">COZINHA MINHOTA · BRAGA · </textPath></text></svg><span>1936<small data-i="since">DESDE</small></span></div>
+  </div>
+ </div>
+</section>
+
+<section id="pratos">
+ <div class="w">
+  <div class="sh rv"><span class="eyebrow" data-i="pE">Os pratos da casa</span><h2 data-i="pH">Receitas que <em>não mudam</em>, porque não precisam.</h2><p data-i="pP">Doses generosas, panelas de barro e os sabores que fizeram desta tasca uma paragem obrigatória em Braga.</p></div>
+  <div class="dishes">
+   <article class="dish star rv"><span class="tag" data-i="spec">Especialidade</span>
+    <div class="ic"><svg width="46" height="46" viewBox="0 0 48 48" fill="none" stroke="#f3e6cf" stroke-width="2.2" stroke-linecap="round"><ellipse cx="24" cy="30" rx="19" ry="8"/><path d="M5 30c0 6 8.5 11 19 11s19-5 19-11"/><circle cx="17" cy="27" r="1.6" fill="#f3e6cf"/><circle cx="25" cy="25" r="1.6" fill="#f3e6cf"/><circle cx="31" cy="29" r="1.6" fill="#f3e6cf"/><path d="M19 14c-2-3 2-5 0-8M27 14c-2-3 2-5 0-8"/></svg></div>
+    <h3 data-i="d1">Arroz de pato</h3><p data-i="d1p">O prato que todos pedem. Pato desfiado, chouriço e arroz tostado no forno, como manda a tradição minhota.</p></article>
+   <article class="dish rv"><div class="ic"><svg width="32" height="32" viewBox="0 0 48 48" fill="none" stroke="#8f1d17" stroke-width="2.4" stroke-linecap="round"><path d="M6 24c8-10 22-10 32 0-10 10-24 10-32 0z"/><path d="M38 24l6-6v12z"/><circle cx="14" cy="22" r="1.8" fill="#8f1d17"/></svg></div><h3 data-i="d2">Bacalhau à Braga</h3><p data-i="d2p">Lombo frito com cebolada e batata às rodelas. O clássico da cidade.</p></article>
+   <article class="dish rv"><div class="ic"><svg width="32" height="32" viewBox="0 0 48 48" fill="none" stroke="#8f1d17" stroke-width="2.4" stroke-linecap="round"><path d="M8 26h32a16 16 0 0 1-32 0z"/><path d="M14 20c4-4 8 0 12-4s8 0 10-2"/></svg></div><h3 data-i="d3">Bacalhau à Brás</h3><p data-i="d3p">Desfiado, com batata palha, ovo e azeitona. Cremoso como deve ser.</p></article>
+   <article class="dish rv"><div class="ic"><svg width="32" height="32" viewBox="0 0 48 48" fill="none" stroke="#8f1d17" stroke-width="2.4" stroke-linecap="round"><path d="M8 22h32l-3 18H11z"/><path d="M14 22c0-8 20-8 20 0"/><path d="M24 8v6"/></svg></div><h3 data-i="d4">Frango na púcara</h3><p data-i="d4p">Cozinhado devagar na púcara de barro, com vinho e presunto.</p></article>
+   <article class="dish rv"><div class="ic"><svg width="32" height="32" viewBox="0 0 48 48" fill="none" stroke="#8f1d17" stroke-width="2.4" stroke-linecap="round"><ellipse cx="24" cy="28" rx="18" ry="9"/><path d="M12 26c4-3 8 3 12 0s8 3 12 0"/></svg></div><h3 data-i="d5">Massa à lavrador</h3><p data-i="d5p">Massa com carnes do fumeiro. Comida de lavoura, de aconchegar.</p></article>
+  </div>
+  <p class="note" data-i="pNote">Ementa ilustrativa, com pratos referidos publicamente. Na versão final, a ementa e os preços são os da casa e atualizam-se num minuto.</p>
+ </div>
+</section>
+
+<section id="historia">
+ <div class="w">
+  <div class="sh rv"><span class="eyebrow" data-i="hE">A nossa história</span><h2 data-i="hH">Quase um século <em>atrás das mesmas portas.</em></h2><p data-i="hP">De taberna de vinho a casa de pasto, a Tasquinha atravessou gerações sem perder a alma.</p></div>
+  <div class="tl rv" id="tl"><span class="fill"></span>
+   <div class="ev"><b>1936</b><p data-i="t1">Primeiro registo: Maria da Conceição Ferreira Rego pede licença para vender vinho a retalho.</p></div>
+   <div class="ev"><b>1939</b><p data-i="t2">É concedida a licença de taberna.</p></div>
+   <div class="ev"><b>1946</b><p data-i="t3">Passa a casa de pasto, com petiscos servidos ao balcão.</p></div>
+   <div class="ev"><b>1995</b><p data-i="t4">A J &amp; Ferreira, Lda. assume a casa e torna-a no espaço acolhedor de hoje.</p></div>
+   <div class="ev now"><b data-i="t5y">Hoje</b><p data-i="t5">Referência da cozinha minhota em Braga, recomendada em guias nacionais e estrangeiros.</p></div>
+  </div>
+  <div class="seal rv"><svg width="54" height="54" viewBox="0 0 54 54" fill="none"><circle cx="27" cy="27" r="25" stroke="#c99a3f" stroke-width="2"/><path d="M17 28l7 7 14-15" stroke="#c99a3f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><p data-i="seal"><b>Comércio com História.</b> A Tasquinha Dom Ferreira está distinguida no programa nacional que reconhece as lojas e restaurantes históricos do país.</p></div>
+ </div>
+</section>
+
+<section id="dentro">
+ <div class="w">
+  <div class="sh rv"><span class="eyebrow" data-i="iE">A casa</span><h2 data-i="iH">Entra-se pelas portas vermelhas <em>e o tempo abranda.</em></h2></div>
+  <div class="inside">
+   <div class="in-c rv"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#8f1d17" stroke-width="2.2" stroke-linecap="round"><circle cx="20" cy="22" r="13"/><path d="M20 4v5"/></svg><h3 data-i="i1">A tabuleta redonda</h3><p data-i="i1p">Balança nos dias de vento e avisa quem passa na Rua de São Vicente.</p></div>
+   <div class="in-c rv"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#8f1d17" stroke-width="2.2" stroke-linecap="round"><path d="M4 16h32M6 16v18M34 16v18M4 34h32"/><path d="M10 10h20"/></svg><h3 data-i="i2">O balcão de correr</h3><p data-i="i2p">E o armário de parede cheio de canecas, como nas tascas de antigamente.</p></div>
+   <div class="in-c rv"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#8f1d17" stroke-width="2.2"><rect x="5" y="5" width="30" height="30" rx="3"/><path d="M5 15h30M5 25h30M15 5v30M25 5v30"/></svg><h3 data-i="i3">Toalhas aos quadrados</h3><p data-i="i3p">Mesas simples, ambiente rural e conversa à mesa do lado.</p></div>
+   <div class="in-c rv"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#8f1d17" stroke-width="2.2"><path d="M4 12h14v8H4zM22 12h14v8H22zM10 24h14v8H10zM28 24h8v8h-8zM4 24h2v8H4z"/></svg><h3 data-i="i4">Paredes de pedra</h3><p data-i="i4p">Guardam memórias, lembranças e quase 90 anos de histórias.</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="reservar">
+ <div class="w"><div class="rcard rv">
+  <div><h2 data-i="rH">Ao jantar a casa enche. Guarde já a sua mesa.</h2><p data-i="rP">Escolha o dia, a hora e quantas pessoas são. A Tasquinha recebe o pedido na hora e confirma-lhe por mensagem.</p></div>
+  <div class="acts"><button class="btn" data-open data-i="rB">Reservar mesa online</button><a class="btn ghost" href="tel:+351253262870"><span data-i="rC">Ou ligue</span>&nbsp;253 262 870</a></div>
+ </div></div>
+</section>
+
+<section id="visitar">
+ <div class="w">
+  <div class="sh rv"><span class="eyebrow" data-i="vE">Visitar</span><h2 data-i="vH">No centro histórico, <em>a dois passos da Sé.</em></h2></div>
+  <div class="vis">
+   <div class="info rv">
+    <div class="row"><span class="k"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8f1d17" stroke-width="2"><path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></span><div><h4 data-i="vA">Morada</h4><p>Rua de São Vicente, 35<br>4710-312 Braga</p></div></div>
+    <div class="row"><span class="k"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8f1d17" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div style="flex:1"><h4><span data-i="vH2">Horário</span> <span class="open" id="open"></span></h4>
+     <table class="hours" id="hours"></table></div></div>
+    <div class="row"><span class="k"><svg width="20" height="20" viewBox="0 0 24 24" fill="#8f1d17"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></span><div><h4 data-i="vT">Telefone</h4><a href="tel:+351253262870">253 262 870</a></div></div>
+    <div class="row"><span class="k"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8f1d17" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><div><h4 data-i="vM">Email · clique para copiar</h4><p class="copy" data-copy="tasquinhadomferreira@gmail.com">tasquinhadomferreira@gmail.com</p></div></div>
+    <div class="row"><span class="k"><svg width="20" height="20" viewBox="0 0 24 24" fill="#8f1d17"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H8v4h2v8h4v-8h3l1-4h-4V8z"/></svg></span><div><h4>Facebook</h4><a href="https://www.facebook.com/tasquinha.domferreira" target="_blank" rel="noopener">/tasquinha.domferreira</a></div></div>
+   </div>
+   <div class="map rv"><iframe loading="lazy" title="Mapa" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Tasquinha%20Dom%20Ferreira%2C%20Rua%20de%20S%C3%A3o%20Vicente%2035%2C%20Braga&z=16&output=embed"></iframe></div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer><div class="w">
+ <div><b class="serif" style="font-size:20px;color:#fff">Tasquinha Dom Ferreira</b><br>Rua de São Vicente, 35 · Braga · <a href="tel:+351253262870">253 262 870</a></div>
+ <div data-i="fCopy">© Tasquinha Dom Ferreira</div>
+ <div class="fn" data-i="fn">Página de demonstração criada pelo Estúdio Ponte. História, morada, horário e contactos tirados de fontes públicas (programa Comércio com História e guias). As ilustrações, a ementa e o sistema de reservas são exemplos para mostrar o funcionamento.</div>
+</div></footer>
+
+<div class="mod" id="mod" role="dialog" aria-modal="true" aria-labelledby="mt">
+ <div class="box" id="box"></div>
+</div>
+<a class="fab" href="tel:+351253262870" aria-label="Ligar"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></a>
+<div class="toast" id="toast"></div>
+<a class="badge" href="https://estudioponte.pt/?ref=demo-tasquinha" target="_blank" rel="noopener"><svg viewBox="0 0 400 300" width="26" height="20" aria-hidden="true"><circle cx="318" cy="52" r="18" fill="#ff6a3d"/><path d="M40 160 Q200 -40 360 160" fill="none" stroke="#2443ff" stroke-width="22" stroke-linecap="round"/><path d="M120 103 V160 M200 62 V160 M280 103 V160" stroke="#121212" stroke-width="9" stroke-linecap="round"/><path d="M18 160 H382" stroke="#121212" stroke-width="18" stroke-linecap="round"/></svg> <span data-i="by">criado por</span> <b>estúdio<i>/</i>ponte</b></a>
+
+<script>
+(function(){
+const T={en:{introS:"Rua de São Vicente · Braga",introH:"The red doors<br>are open.",demoB:"Demo",demoT:"made by Estúdio Ponte to show what Tasquinha Dom Ferreira's website could look like. Not the official site.",tag:"Braga · since 1936",n1:"Dishes",n2:"History",n3:"The house",n4:"Visit",cta:"Book a table",eye:"Minho cooking · Braga",h1:"Minho food, <em>just like grandma's.</em>",lead:"Duck rice, Braga-style cod and timeless petiscos, in a tavern with almost 90 years of history in the heart of Braga.",cta2:"Book a table",c1:"Historic Shop of Portugal",c2:"Since 1936",c3:"35 Rua de São Vicente",stamp:"MINHO COOKING · BRAGA · ",since:"SINCE",pE:"House dishes",pH:"Recipes that <em>never change</em>, because they don't need to.",pP:"Generous portions, clay pots and the flavours that made this tavern a must-stop in Braga.",spec:"Speciality",d1:"Duck rice",d1p:"The dish everyone orders. Shredded duck, chouriço and rice crisped in the oven, the Minho way.",d2:"Cod à Braga",d2p:"Fried cod loin with slow-cooked onions and sliced potatoes. The city's classic.",d3:"Cod à Brás",d3p:"Shredded cod with straw potatoes, egg and olives. Creamy, as it should be.",d4:"Chicken in a clay pot",d4p:"Slow-cooked in a clay púcara with wine and cured ham.",d5:"Farmer's pasta",d5p:"Pasta with smoked meats. Hearty country food.",pNote:"Illustrative menu, based on dishes mentioned publicly. In the final version, the menu and prices are the house's own and can be updated in a minute.",hE:"Our story",hH:"Almost a century <em>behind the same doors.</em>",hP:"From wine tavern to casa de pasto, the Tasquinha has crossed generations without losing its soul.",t1:"First record: Maria da Conceição Ferreira Rego applies for a licence to sell wine.",t2:"A tavern licence is granted.",t3:"It becomes a casa de pasto, serving petiscos at the counter.",t4:"J & Ferreira, Lda. takes over and turns it into today's welcoming space.",t5y:"Today",t5:"A reference for Minho cooking in Braga, recommended by Portuguese and foreign guides.",seal:"<b>Comércio com História.</b> Tasquinha Dom Ferreira is recognised by Portugal's national programme for historic shops and restaurants.",iE:"The house",iH:"Step through the red doors <em>and time slows down.</em>",i1:"The round sign",i1p:"It sways on windy days and greets everyone walking down Rua de São Vicente.",i2:"The sliding counter",i2p:"And the wall cupboard full of mugs, like the taverns of old.",i3:"Checked tablecloths",i3p:"Simple tables, a rural feel and chatter from the next table.",i4:"Stone walls",i4p:"Holding memories, keepsakes and almost 90 years of stories.",rH:"At dinner the house fills up. Save your table now.",rP:"Pick the day, the time and how many you are. The Tasquinha gets your request instantly and confirms by message.",rB:"Book a table online",rC:"Or call",vE:"Visit",vH:"In the historic centre, <em>steps from the Cathedral.</em>",vA:"Address",vH2:"Opening hours",vT:"Phone",vM:"Email · click to copy",fCopy:"© Tasquinha Dom Ferreira",fn:"Demo page created by Estúdio Ponte. History, address, hours and contacts taken from public sources (Comércio com História programme and guides). The illustrations, menu and booking system are examples to show how it works.",by:"made by"},
+es:{introS:"Rua de São Vicente · Braga",introH:"Las puertas rojas<br>están abiertas.",demoB:"Demostración",demoT:"hecha por Estúdio Ponte para mostrar cómo podría ser la web de la Tasquinha Dom Ferreira. No es la web oficial.",tag:"Braga · desde 1936",n1:"Platos",n2:"Historia",n3:"La casa",n4:"Visitar",cta:"Reservar mesa",eye:"Cocina del Miño · Braga",h1:"Comer al estilo del Miño, <em>como en casa de la abuela.</em>",lead:"Arroz de pato, bacalao a la Braga y petiscos de siempre, en una tasca con casi 90 años de historia en el corazón de Braga.",cta2:"Reservar mesa",c1:"Comercio con Historia",c2:"Desde 1936",c3:"Rua de São Vicente, 35",stamp:"COCINA DEL MIÑO · BRAGA · ",since:"DESDE",pE:"Los platos de la casa",pH:"Recetas que <em>no cambian</em>, porque no lo necesitan.",pP:"Raciones generosas, ollas de barro y los sabores que hicieron de esta tasca una parada obligada en Braga.",spec:"Especialidad",d1:"Arroz de pato",d1p:"El plato que todos piden. Pato deshilachado, chorizo y arroz tostado al horno, como manda la tradición.",d2:"Bacalao a la Braga",d2p:"Lomo frito con cebolla pochada y patatas en rodajas. El clásico de la ciudad.",d3:"Bacalao a la Brás",d3p:"Desmigado, con patata paja, huevo y aceitunas. Cremoso, como debe ser.",d4:"Pollo en púcara",d4p:"Cocinado lentamente en olla de barro, con vino y jamón.",d5:"Pasta a la labradora",d5p:"Pasta con embutidos ahumados. Comida de campo, reconfortante.",pNote:"Carta ilustrativa, con platos citados públicamente. En la versión final, la carta y los precios son los de la casa y se actualizan en un minuto.",hE:"Nuestra historia",hH:"Casi un siglo <em>tras las mismas puertas.</em>",hP:"De taberna de vino a casa de comidas, la Tasquinha ha cruzado generaciones sin perder el alma.",t1:"Primer registro: Maria da Conceição Ferreira Rego pide licencia para vender vino.",t2:"Se concede la licencia de taberna.",t3:"Pasa a casa de comidas, con petiscos servidos en la barra.",t4:"J & Ferreira, Lda. asume la casa y la convierte en el espacio acogedor de hoy.",t5y:"Hoy",t5:"Referencia de la cocina del Miño en Braga, recomendada por guías nacionales y extranjeras.",seal:"<b>Comércio com História.</b> La Tasquinha Dom Ferreira está reconocida por el programa nacional de comercios históricos de Portugal.",iE:"La casa",iH:"Se entra por las puertas rojas <em>y el tiempo se detiene.</em>",i1:"El letrero redondo",i1p:"Se balancea los días de viento y saluda a quien pasa por la Rua de São Vicente.",i2:"La barra corredera",i2p:"Y el armario de pared lleno de jarras, como en las tascas de antes.",i3:"Manteles de cuadros",i3p:"Mesas sencillas, ambiente rural y conversación en la mesa de al lado.",i4:"Paredes de piedra",i4p:"Guardan recuerdos y casi 90 años de historias.",rH:"Por la noche la casa se llena. Reserve ya su mesa.",rP:"Elija el día, la hora y cuántos son. La Tasquinha recibe la petición al momento y confirma por mensaje.",rB:"Reservar mesa online",rC:"O llame al",vE:"Visitar",vH:"En el centro histórico, <em>a dos pasos de la Catedral.</em>",vA:"Dirección",vH2:"Horario",vT:"Teléfono",vM:"Email · clic para copiar",fCopy:"© Tasquinha Dom Ferreira",fn:"Página de demostración creada por Estúdio Ponte. Historia, dirección, horario y contactos de fuentes públicas (programa Comércio com História y guías). Las ilustraciones, la carta y el sistema de reservas son ejemplos.",by:"creado por"}};
+const UI={pt:{days:["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"],dl:["Domingo","Segunda","Terça","Quarta","Quinta","Sexta","Sábado"],closed:"Fechado",open:"Aberto agora",shut:"Fechado agora",mt:"Reservar mesa",when:"Dia",meal:"Refeição",lunch:"Almoço",dinner:"Jantar",time:"Hora",ppl:"Pessoas",you:"Os seus dados",name:"Nome",phone:"Telemóvel",send:"Pedir reserva",need:"Escolha a hora e preencha nome e telemóvel.",okH:"Pedido enviado!",okP:"A Tasquinha recebe o pedido na hora e confirma-lhe por SMS ou WhatsApp.",demo:"Demonstração: nada foi enviado. Na versão final o pedido chega à Tasquinha por WhatsApp ou email.",again:"Fechar",copied:"Email copiado ✓",p:"pessoas",p1:"pessoa",today:"Hoje"},
+en:{days:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],dl:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],closed:"Closed",open:"Open now",shut:"Closed now",mt:"Book a table",when:"Day",meal:"Meal",lunch:"Lunch",dinner:"Dinner",time:"Time",ppl:"Guests",you:"Your details",name:"Name",phone:"Mobile",send:"Request booking",need:"Pick a time and fill in your name and mobile.",okH:"Request sent!",okP:"The Tasquinha gets your request instantly and confirms by SMS or WhatsApp.",demo:"Demo: nothing was sent. In the final version the request reaches the Tasquinha by WhatsApp or email.",again:"Close",copied:"Email copied ✓",p:"guests",p1:"guest",today:"Today"},
+es:{days:["Dom","Lun","Mar","Mié","Jue","Vie","Sáb"],dl:["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"],closed:"Cerrado",open:"Abierto ahora",shut:"Cerrado ahora",mt:"Reservar mesa",when:"Día",meal:"Comida",lunch:"Almuerzo",dinner:"Cena",time:"Hora",ppl:"Personas",you:"Sus datos",name:"Nombre",phone:"Móvil",send:"Pedir reserva",need:"Elija la hora y rellene nombre y móvil.",okH:"¡Petición enviada!",okP:"La Tasquinha recibe la petición al momento y confirma por SMS o WhatsApp.",demo:"Demostración: no se ha enviado nada. En la versión final la petición llega a la Tasquinha por WhatsApp o email.",again:"Cerrar",copied:"Email copiado ✓",p:"personas",p1:"persona",today:"Hoy"}};
+const PT={};document.querySelectorAll("[data-i]").forEach(e=>PT[e.dataset.i]=e.innerHTML);T.pt=PT;
+let L="pt";try{const s=localStorage.getItem("tdfLang");if(s&&T[s])L=s}catch(e){}
+function apply(){document.documentElement.lang=L;document.querySelectorAll("[data-i]").forEach(e=>{const v=T[L][e.dataset.i];if(v!=null)e.innerHTML=v});document.querySelectorAll(".lang button").forEach(b=>b.classList.toggle("on",b.dataset.l===L));hours();if(mod.classList.contains("on")&&!done)render()}
+document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>{L=b.dataset.l;try{localStorage.setItem("tdfLang",L)}catch(e){}apply()});
+
+// intro
+const intro=document.getElementById("intro");let seen=false;try{seen=sessionStorage.getItem("tdfIntro")}catch(e){}
+if(seen||matchMedia("(prefers-reduced-motion:reduce)").matches)intro.remove();else{setTimeout(()=>intro.classList.add("open","gone"),1500);setTimeout(()=>intro.remove(),2700);try{sessionStorage.setItem("tdfIntro",1)}catch(e){}}
+
+// header + progress
+const bar=document.getElementById("bar"),prog=document.getElementById("prog");
+const demo=document.querySelector(".demo");function pos(){bar.style.top=(scrollY>30?12:demo.offsetHeight+8)+"px"}addEventListener("resize",pos);pos();
+addEventListener("scroll",()=>{const y=scrollY;bar.classList.toggle("up",y>30);pos();prog.style.width=(y/(document.documentElement.scrollHeight-innerHeight)*100)+"%"},{passive:true});
+
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll(".rv").forEach((e,i)=>{e.style.transitionDelay=(i%4)*70+"ms";io.observe(e)});
+
+// hours (Lisbon time)
+const H={0:null,1:[[720,900],[1170,1320]],2:[[720,900],[1170,1320]],3:[[720,900],[1170,1320]],4:[[720,900],[1170,1320]],5:[[720,900],[1170,1320]],6:[[720,900],[1170,1320]]};
+function lis(){const p=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Lisbon",weekday:"short",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date());const g=t=>p.find(x=>x.type===t).value;return{d:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(g("weekday")),m:(+g("hour")%24)*60+ +g("minute")}}
+const f=m=>String(m/60|0).padStart(2,"0")+":"+String(m%60).padStart(2,"0");
+function hours(){const u=UI[L],n=lis(),t=document.getElementById("hours");let h="";[1,2,3,4,5,6,0].forEach(d=>{h+=`<tr class="${d===n.d?"today":""}"><td>${u.dl[d]}</td><td>${H[d]?H[d].map(r=>f(r[0])+"–"+f(r[1])).join(" · "):u.closed}</td></tr>`});t.innerHTML=h;const o=H[n.d]&&H[n.d].some(r=>n.m>=r[0]&&n.m<r[1]);const el=document.getElementById("open");el.className="open "+(o?"y":"n");el.innerHTML="<i></i>"+(o?u.open:u.shut)}
+
+// copy
+const toast=document.getElementById("toast");function tst(s){toast.textContent=s;toast.classList.add("on");clearTimeout(tst.t);tst.t=setTimeout(()=>toast.classList.remove("on"),1800)}
+document.querySelectorAll("[data-copy]").forEach(e=>e.onclick=()=>{const v=e.dataset.copy;(navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).catch(()=>{const a=document.createElement("textarea");a.value=v;document.body.appendChild(a);a.select();document.execCommand("copy");a.remove()}).finally(()=>tst(UI[L].copied))});
+
+// booking
+const mod=document.getElementById("mod"),box=document.getElementById("box");
+let S={},done=false;
+function reset(){const n=new Date();let d=new Date(n);if(d.getDay()===0)d.setDate(d.getDate()+1);S={day:d.toDateString(),meal:"dinner",time:null,ppl:2,name:"",phone:""};done=false}
+function days(){const a=[],d=new Date();for(let i=0;a.length<14&&i<20;i++){const x=new Date(d);x.setDate(d.getDate()+i);if(x.getDay()!==0)a.push(x)}return a}
+function slots(){return S.meal==="lunch"?["12:00","12:30","13:00","13:30","14:00"]:["19:30","20:00","20:30","21:00","21:30"]}
+function esc(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function render(){const u=UI[L];const td=new Date().toDateString();
+ box.innerHTML=`<button class="x" aria-label="Fechar" data-x>×</button><h3 id="mt">${u.mt}</h3>
+ <div class="lbl">${u.when}</div><div class="days">${days().map(x=>`<button class="day ${x.toDateString()===S.day?"on":""}" data-d="${x.toDateString()}">${x.toDateString()===td?u.today:u.days[x.getDay()]}<b>${x.getDate()}</b></button>`).join("")}</div>
+ <div class="lbl">${u.meal}</div><div class="seg"><button data-m="lunch" class="${S.meal==="lunch"?"on":""}">${u.lunch}</button><button data-m="dinner" class="${S.meal==="dinner"?"on":""}">${u.dinner}</button></div>
+ <div class="lbl">${u.time}</div><div class="slots">${slots().map(s=>`<button data-t="${s}" class="${S.time===s?"on":""}">${s}</button>`).join("")}</div>
+ <div class="lbl">${u.ppl}</div><div class="step"><button data-p="-1" aria-label="-">−</button><b>${S.ppl}</b><button data-p="1" aria-label="+">+</button></div>
+ <div class="lbl">${u.you}</div><input id="fn" placeholder="${u.name}" value="${esc(S.name)}" autocomplete="name"><input id="fp" placeholder="${u.phone}" value="${esc(S.phone)}" inputmode="tel" autocomplete="tel">
+ <button class="btn" data-send>${u.send}</button><p class="small">${u.demo}</p>`}
+function ok(){const u=UI[L];const d=new Date(S.day);done=true;
+ box.innerHTML=`<button class="x" aria-label="Fechar" data-x>×</button><div class="ok"><div class="tick"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#1e7a34" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></div><h3>${u.okH}</h3><p>${u.okP}</p><div class="sum">${u.dl[d.getDay()]}, ${d.getDate()}/${d.getMonth()+1} · ${S.time} · ${S.ppl} ${S.ppl>1?u.p:u.p1}</div><p class="small">${u.demo}</p><button class="btn" data-x>${u.again}</button></div>`}
+box.addEventListener("input",e=>{if(e.target.id==="fn")S.name=e.target.value;if(e.target.id==="fp")S.phone=e.target.value});
+box.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+ if(b.hasAttribute("data-x"))return close();
+ if(b.dataset.d){S.day=b.dataset.d;const sc=box.querySelector(".days").scrollLeft;render();box.querySelector(".days").scrollLeft=sc}
+ else if(b.dataset.m){S.meal=b.dataset.m;S.time=null;render()}
+ else if(b.dataset.t){S.time=b.dataset.t;render()}
+ else if(b.dataset.p){S.ppl=Math.max(1,Math.min(20,S.ppl+ +b.dataset.p));render()}
+ else if(b.hasAttribute("data-send")){if(!S.time||S.name.trim().length<2||S.phone.replace(/\D/g,"").length<9){tst(UI[L].need);return}ok()}});
+function open(){reset();render();mod.classList.add("on");document.body.style.overflow="hidden"}
+function close(){mod.classList.remove("on");document.body.style.overflow=""}
+document.querySelectorAll("[data-open]").forEach(b=>b.addEventListener("click",open));
+mod.addEventListener("click",e=>{if(e.target===mod)close()});
+addEventListener("keydown",e=>{if(e.key==="Escape")close()});
+
+apply();setInterval(hours,60000);
+})();
+</script>
+</body>
+</html>
