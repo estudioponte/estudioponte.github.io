@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Forja · Exemplo de site · Estúdio Ponte</title>
+<meta name="description" content="Exemplo de site criado pelo Estúdio Ponte para um negócio fictício: Estúdio de treino personalizado.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0e0f12;--ink:#f3f4f1;--mute:#9aa0aa;--acc:#c6ff3d;--acc2:#c6ff3d;--card:#181a1f;--deep:#08090b;--fh:'Sora',Georgia,serif;--fb:'Inter',system-ui,sans-serif;--r:22px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 var(--fb);overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 22px}
+.demo{position:relative;z-index:60;background:var(--deep);color:#fff;font-size:13.5px;text-align:center;padding:9px 44px 9px 16px}
+.demo b{color:var(--acc2)}
+.demo button{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:0;color:#fff;font-size:18px;cursor:pointer;opacity:.75}
+header{position:sticky;top:0;z-index:50;transition:background .3s,box-shadow .3s,backdrop-filter .3s}
+header.sc{background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 color-mix(in srgb,var(--ink) 10%,transparent)}
+.bar{display:flex;align-items:center;gap:18px;height:72px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 19px var(--fh);min-width:0}
+.logo i{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--acc);color:#fff;font:700 15px var(--fb);font-style:normal;letter-spacing:.5px;flex:none}
+.logo span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+nav{display:flex;gap:22px;margin-left:auto}
+nav a{text-decoration:none;font-weight:500;color:var(--mute);font-size:15px}
+nav a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 22px;border-radius:999px;font:600 15px var(--fb);text-decoration:none;border:0;cursor:pointer;transition:transform .2s,box-shadow .2s;white-space:nowrap}
+.btn.main{background:var(--acc);color:#fff;box-shadow:0 10px 30px -10px var(--acc)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid color-mix(in srgb,var(--ink) 25%,transparent)}
+.btn:hover{transform:translateY(-2px)}
+.hero{padding:56px 0 80px}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:50px;align-items:center}
+.kind{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:color-mix(in srgb,var(--acc) 12%,transparent);color:var(--acc);font-weight:600;font-size:13.5px;margin-bottom:20px}
+.kind::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--acc);animation:pulse 2s infinite}
+h1{font:700 clamp(38px,5.6vw,66px)/1.04 var(--fh);letter-spacing:-.02em}
+h1 em{font-style:normal;color:var(--acc)}
+.sub{margin:22px 0 30px;color:var(--mute);font-size:18.5px;max-width:540px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.stats{display:flex;gap:30px;margin-top:40px;flex-wrap:wrap}
+.stats b{display:block;font:700 30px var(--fh);color:var(--ink)}
+.stats span{font-size:14px;color:var(--mute)}
+.artw{position:relative}
+.art{width:100%;height:auto;display:block;filter:drop-shadow(0 30px 50px rgba(0,0,0,.18))}
+.chip{position:absolute;background:var(--card);color:var(--ink);border-radius:16px;padding:12px 16px;font-size:14px;font-weight:600;box-shadow:0 18px 40px -12px rgba(0,0,0,.3);display:flex;align-items:center;gap:10px;animation:float 5s ease-in-out infinite}
+.chip small{display:block;font-weight:500;color:var(--mute);font-size:12px}
+.chip.c1{left:-14px;bottom:60px}.chip.c2{right:-8px;top:30px;animation-delay:-2.5s}
+.dot{width:10px;height:10px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 4px rgba(34,197,94,.2)}
+.dot.off{background:#ef4444;box-shadow:0 0 0 4px rgba(239,68,68,.2)}
+section{padding:90px 0}
+.kick{color:var(--acc);font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:12px}
+h2{font:700 clamp(30px,4vw,46px)/1.1 var(--fh);letter-spacing:-.015em;max-width:720px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:46px}
+.card{background:var(--card);border-radius:var(--r);padding:28px;border:1px solid color-mix(in srgb,var(--ink) 8%,transparent);transition:transform .3s,box-shadow .3s}
+.card:hover{transform:translateY(-6px);box-shadow:0 24px 50px -20px rgba(0,0,0,.25)}
+.card .ic{font-size:30px;width:58px;height:58px;display:grid;place-items:center;border-radius:16px;background:color-mix(in srgb,var(--acc) 12%,transparent);margin-bottom:18px}
+.card h3{font:700 20px var(--fh);margin-bottom:6px}
+.card p{color:var(--mute);font-size:15.5px}
+.bk{background:var(--deep);color:#fff;border-radius:36px;margin:0 16px;padding:80px 0}
+.bk h2{color:#fff}
+.bgrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px;align-items:start}
+.bk p.l{color:rgba(255,255,255,.72);margin-top:16px;max-width:430px}
+.bk ul{list-style:none;margin-top:26px;display:grid;gap:12px}
+.bk li{display:flex;gap:12px;align-items:center;color:rgba(255,255,255,.86)}
+.bk li::before{content:"✓";display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--acc);color:#fff;font-size:13px;font-weight:700;flex:none}
+.wid{background:var(--card);color:var(--ink);border-radius:28px;padding:26px;box-shadow:0 30px 80px -30px rgba(0,0,0,.6)}
+.wid h3{font:700 22px var(--fh);margin-bottom:16px}
+.lbl{font-size:13px;font-weight:600;color:var(--mute);margin:16px 0 8px}
+.pills{display:flex;gap:8px;flex-wrap:wrap}
+.pill{padding:9px 15px;border-radius:999px;border:1.5px solid color-mix(in srgb,var(--ink) 15%,transparent);background:transparent;color:var(--ink);font:500 14px var(--fb);cursor:pointer;transition:all .2s}
+.pill.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.day{padding:9px 0;border-radius:14px;text-align:center;border:1.5px solid color-mix(in srgb,var(--ink) 12%,transparent);cursor:pointer;background:none;color:var(--ink);font:500 12px var(--fb)}
+.day b{display:block;font-size:17px}
+.day.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.day:disabled{opacity:.3;cursor:not-allowed}
+.step{display:flex;align-items:center;gap:14px}
+.step button{width:38px;height:38px;border-radius:50%;border:1.5px solid color-mix(in srgb,var(--ink) 18%,transparent);background:none;color:var(--ink);font-size:20px;cursor:pointer}
+.step output{font:700 20px var(--fh);min-width:84px;text-align:center}
+.wid input{width:100%;padding:13px 15px;border-radius:14px;border:1.5px solid color-mix(in srgb,var(--ink) 14%,transparent);background:var(--bg);color:var(--ink);font:15px var(--fb);margin-top:4px}
+.wid .btn{width:100%;margin-top:18px}
+.okm{display:none;text-align:center;padding:26px 6px}
+.okm .big{font-size:52px;animation:pop .5s}
+.okm h4{font:700 22px var(--fh);margin:8px 0}
+.okm p{color:var(--mute)}
+.revs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:44px}
+.rev{background:var(--card);border-radius:var(--r);padding:26px;border:1px solid color-mix(in srgb,var(--ink) 8%,transparent)}
+.rev .st{color:var(--acc2);letter-spacing:2px}
+.rev p{margin:12px 0 16px;font-size:16px}
+.rev b{font-size:14px}
+.note{font-size:13px;color:var(--mute);margin-top:18px}
+.vis{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;margin-top:44px}
+.info{background:var(--card);border-radius:var(--r);padding:28px;border:1px solid color-mix(in srgb,var(--ink) 8%,transparent)}
+.status{display:flex;align-items:center;gap:10px;font-weight:600;margin-bottom:18px}
+.hours{width:100%;border-collapse:collapse;font-size:15.5px}
+.hours td{padding:10px 0;border-bottom:1px solid color-mix(in srgb,var(--ink) 8%,transparent)}
+.hours td:last-child{text-align:right;white-space:nowrap;padding-left:10px}
+.row{display:flex;gap:12px;align-items:center;margin-top:16px;font-size:15.5px}
+.copy{cursor:pointer;border-bottom:1.5px dashed var(--acc);overflow-wrap:anywhere}
+.map{border-radius:var(--r);overflow:hidden;min-height:300px;background:color-mix(in srgb,var(--acc) 8%,var(--card));position:relative;border:1px solid color-mix(in srgb,var(--ink) 8%,transparent)}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.pin{position:absolute;left:50%;top:46%;transform:translate(-50%,-100%);font-size:40px;animation:bob 2s ease-in-out infinite}
+.map small{position:absolute;left:16px;bottom:14px;background:var(--card);padding:6px 12px;border-radius:999px;font-size:12.5px;color:var(--mute)}
+footer{padding:40px 0 100px;color:var(--mute);font-size:14px;border-top:1px solid color-mix(in srgb,var(--ink) 8%,transparent)}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.fab{position:fixed;right:20px;bottom:20px;z-index:70;width:60px;height:60px;border-radius:50%;border:0;background:#25d366;color:#fff;font-size:28px;cursor:pointer;box-shadow:0 14px 30px -8px rgba(0,0,0,.4);animation:pulse2 2.5s infinite}
+.chat{position:fixed;right:20px;bottom:92px;z-index:70;width:min(360px,calc(100vw - 40px));background:#efeae2;border-radius:22px;overflow:hidden;box-shadow:0 30px 70px -20px rgba(0,0,0,.5);transform:translateY(20px) scale(.96);opacity:0;pointer-events:none;transition:all .25s;color:#111;font-size:15px}
+.chat.open{transform:none;opacity:1;pointer-events:auto}
+.chat .hd{background:#075e54;color:#fff;padding:14px 16px;display:flex;align-items:center;gap:10px}
+.chat .hd i{width:36px;height:36px;border-radius:50%;background:var(--acc);display:grid;place-items:center;font:700 13px var(--fb);font-style:normal}
+.chat .hd small{display:block;opacity:.8;font-size:12px}
+.chat .bd{padding:14px;height:250px;overflow-y:auto;display:flex;flex-direction:column;gap:8px}
+.msg{max-width:82%;padding:9px 12px;border-radius:12px;line-height:1.4;animation:pop .25s}
+.msg.b{background:#fff;align-self:flex-start;border-top-left-radius:2px}
+.msg.u{background:#d9fdd3;align-self:flex-end;border-top-right-radius:2px}
+.typing{display:inline-flex;gap:4px}.typing span{width:7px;height:7px;border-radius:50%;background:#999;animation:blink 1s infinite}.typing span:nth-child(2){animation-delay:.2s}.typing span:nth-child(3){animation-delay:.4s}
+.chat .qs{display:flex;gap:6px;flex-wrap:wrap;padding:0 14px 14px}
+.chat .qs button{background:#fff;border:1px solid #cfd8d3;border-radius:999px;padding:7px 12px;font:500 13px var(--fb);cursor:pointer;color:#075e54}
+.chat .ft{font-size:11.5px;text-align:center;color:#667;padding:0 10px 10px}
+.badge{position:fixed;left:16px;bottom:16px;z-index:65;display:flex;align-items:center;gap:8px;background:#fff;color:#1d1d1f;padding:9px 14px;border-radius:999px;font:500 13.5px Inter,system-ui,sans-serif;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.badge b{font-weight:700}.badge b span{color:#2443ff}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .8s}
+.reveal.in{opacity:1;transform:none}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+@keyframes pulse2{0%{box-shadow:0 0 0 0 rgba(37,211,102,.5)}70%{box-shadow:0 0 0 16px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes bob{0%,100%{transform:translate(-50%,-100%)}50%{transform:translate(-50%,-115%)}}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+@keyframes blink{0%,100%{opacity:.3}50%{opacity:1}}
+@keyframes sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+@keyframes rise{0%{transform:translateY(8px);opacity:0}40%{opacity:.9}100%{transform:translateY(-22px);opacity:0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes spinr{to{transform:rotate(-360deg)}}
+@keyframes drive{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes snip{0%,100%{transform:rotate(0)}50%{transform:rotate(14deg)}}
+@keyframes snip2{0%,100%{transform:rotate(0)}50%{transform:rotate(-10deg)}}
+@keyframes popin{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes cable{0%,100%{transform:translateY(0)}50%{transform:translateY(30px)}}
+@keyframes twinkle{0%,100%{opacity:.25}50%{opacity:1}}
+.sway{transform-origin:240px 100px;animation:sway 4s ease-in-out infinite}
+.steam path{animation:rise 3s ease-in-out infinite}.steam path:nth-child(2){animation-delay:1.2s}
+.g1{animation:spin 8s linear infinite;transform-box:fill-box;transform-origin:center}
+.g2{animation:spinr 5s linear infinite;transform-box:fill-box;transform-origin:center}
+.car{animation:drive 3s ease-in-out infinite}
+.spark circle,.spark path{animation:twinkle 1.6s infinite}.spark :nth-child(2){animation-delay:.5s}.spark :nth-child(3){animation-delay:1s}
+.bl1{animation:snip 1.4s ease-in-out infinite}.bl2{animation:snip2 1.4s ease-in-out infinite}
+.pop{animation:popin 3s ease-in-out infinite}.pop.d2{animation-delay:.4s}.pop.d3{animation-delay:.8s}.pop.d4{animation-delay:1.2s}
+.crane .cable,.crane rect{animation:cable 6s ease-in-out infinite}
+.win{animation:twinkle 4s infinite}
+@media (max-width:900px){
+ nav{display:none}
+ .hgrid,.bgrid,.vis{grid-template-columns:minmax(0,1fr)}
+ .cards,.revs{grid-template-columns:minmax(0,1fr)}
+ .artw{max-width:460px;margin:0 auto}
+ .bar .btn{margin-left:auto}
+ section{padding:70px 0}
+}
+@media (max-width:600px){
+ .bar{gap:10px;height:64px}
+ .bar .btn{padding:10px 15px;font-size:13.5px}
+ .logo{font-size:16px}.logo i{width:34px;height:34px;font-size:13px}
+ .hero{padding:30px 0 60px}
+ .chip{display:none}
+ .stats{gap:22px}.stats b{font-size:24px}
+ .bk{margin:0 8px;border-radius:26px;padding:60px 0}
+ .wid{padding:20px}
+ .days{gap:4px}.day b{font-size:15px}
+ .badge{display:none}.badge.show{display:flex}
+}
+
+.artw .chip.c1{bottom:auto;top:26px}
+.btn.main,.pill.on,.day.on,.logo i,.bk li::before{color:#0e0f12!important}
+.btn.main{box-shadow:0 10px 34px -10px rgba(198,255,61,.55)}
+.kind{color:var(--acc)}
+.ekg{stroke-dasharray:900;stroke-dashoffset:900;animation:ekg 3.2s ease-in-out infinite}
+@keyframes ekg{0%{stroke-dashoffset:900}60%{stroke-dashoffset:0}100%{stroke-dashoffset:-900}}
+.lift{animation:lift 2.6s ease-in-out infinite}
+@keyframes lift{0%,100%{transform:translateY(0)}50%{transform:translateY(-26px)}}
+.br{transform-box:fill-box;transform-origin:bottom;animation:grow 2.8s ease-out infinite}
+.br.b2{animation-delay:.15s}.br.b3{animation-delay:.3s}.br.b4{animation-delay:.45s}.br.b5{animation-delay:.6s}
+@keyframes grow{0%{transform:scaleY(.1)}40%,100%{transform:scaleY(1)}}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;margin-top:44px}
+.cbox{background:var(--card);border-radius:var(--r);padding:28px;border:1px solid color-mix(in srgb,var(--ink) 8%,transparent)}
+.cbox label{display:flex;justify-content:space-between;font-weight:600;font-size:15px;margin:18px 0 8px}
+.cbox label b{color:var(--acc);font-family:var(--fh)}
+.cbox input[type=range]{width:100%;accent-color:var(--acc)}
+.res{display:flex;flex-direction:column;justify-content:center;background:linear-gradient(140deg,color-mix(in srgb,var(--acc) 16%,var(--card)),var(--card))}
+.res .big{font:800 clamp(44px,6vw,68px)/1 var(--fh);color:var(--acc)}
+.cmp{margin-top:22px;display:grid;gap:12px}
+.cmp div{display:grid;grid-template-columns:150px minmax(0,1fr) 72px;gap:12px;align-items:center;font-size:14.5px}
+.cmp i{display:block;height:12px;border-radius:6px;background:#3a3e47;transition:width .5s}
+.cmp .us i{background:var(--acc)}
+.cmp span:last-child{text-align:right;font-weight:600}
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:44px;counter-reset:f}
+.fstep{background:var(--card);border-radius:var(--r);padding:20px;border:1px solid color-mix(in srgb,var(--ink) 8%,transparent);position:relative;opacity:.45;transition:opacity .4s,transform .4s,border-color .4s}
+.fstep.on{opacity:1;transform:translateY(-6px);border-color:var(--acc)}
+.fstep small{color:var(--acc);font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.fstep h4{font:700 16px var(--fh);margin:6px 0 10px}
+.fstep .bub{background:#d9fdd3;color:#111;border-radius:12px 12px 12px 2px;padding:9px 11px;font-size:13px;line-height:1.4}
+.kpis{display:flex;gap:26px;flex-wrap:wrap;margin-top:30px}
+.kpis div{font-size:14px;color:var(--mute)}.kpis b{display:block;font:800 30px var(--fh);color:var(--ink)}
+@media (max-width:600px){.cmp div{grid-template-columns:minmax(0,1fr) auto}.cmp div span:nth-child(2){grid-column:1/-1;order:3}}
+@media (max-width:900px){.calc{grid-template-columns:minmax(0,1fr)}.flow{grid-template-columns:minmax(0,1fr)}.fstep{opacity:1}}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="demo" id="demo">✨ <b>Exemplo de site</b> feito pelo Estúdio Ponte para um negócio fictício (estúdio de treino personalizado). <button type="button" aria-label="Fechar" onclick="this.parentNode.remove()">×</button></div>
+<header id="hd"><div class="wrap bar">
+<a class="logo" href="#top"><i>FJ</i><span>Forja</span></a>
+<nav><a href="#servicos">Como funciona</a><a href="#planos">Preços</a><a href="#marcar">Marcações</a><a href="#opinioes">Opiniões</a><a href="#visitar">Contactos</a></nav>
+<a class="btn main" href="#marcar">Treino grátis</a>
+</div></header>
+<main id="top">
+<section class="hero"><div class="wrap hgrid">
+<div>
+<div class="kind reveal">Estúdio de treino personalizado</div>
+<h1 class="reveal">Treino a sério. Com alguém a olhar <em>por si.</em></h1>
+<p class="sub reveal">Grupos de 3 pessoas, plano só seu e um treinador sempre presente. Marque o primeiro treino grátis em 30 segundos e veja logo o que pode poupar.</p>
+<div class="ctas reveal"><a class="btn main" href="#marcar">Treino grátis →</a><a class="btn ghost" href="#planos">Ver planos</a></div>
+<div class="stats reveal"><div><b>3</b><span>pessoas por treino, no máximo</span></div><div><b>12 sem.</b><span>para ver resultados</span></div><div><b>4,9</b><span>avaliação média</span></div></div>
+</div>
+<div class="artw reveal"><svg viewBox="0 0 480 420" class="art" aria-hidden="true">
+<rect x="0" y="0" width="480" height="420" rx="28" fill="#16181d"/>
+<g stroke="rgba(255,255,255,.05)" stroke-width="1"><path d="M40 0V420"/><path d="M80 0V420"/><path d="M120 0V420"/><path d="M160 0V420"/><path d="M200 0V420"/><path d="M240 0V420"/><path d="M280 0V420"/><path d="M320 0V420"/><path d="M360 0V420"/><path d="M400 0V420"/><path d="M440 0V420"/><path d="M0 40H480"/><path d="M0 80H480"/><path d="M0 120H480"/><path d="M0 160H480"/><path d="M0 200H480"/><path d="M0 240H480"/><path d="M0 280H480"/><path d="M0 320H480"/><path d="M0 360H480"/><path d="M0 400H480"/></g>
+<path class="ekg" d="M20 120 H140 l14 -36 l18 70 l16 -60 l12 26 H300 l12 -22 l14 38 l10 -16 H460" fill="none" stroke="var(--acc)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="lift"><rect x="110" y="236" width="260" height="14" rx="7" fill="#d9dbe0"/>
+<rect x="84" y="196" width="30" height="94" rx="8" fill="var(--acc)"/><rect x="62" y="210" width="24" height="66" rx="7" fill="#2b2e36" stroke="var(--acc)" stroke-width="3"/>
+<rect x="366" y="196" width="30" height="94" rx="8" fill="var(--acc)"/><rect x="394" y="210" width="24" height="66" rx="7" fill="#2b2e36" stroke="var(--acc)" stroke-width="3"/></g>
+<g transform="translate(70 322)"><path d="M30 10 q30 -28 60 0" fill="none" stroke="#d9dbe0" stroke-width="9" stroke-linecap="round"/><circle cx="60" cy="44" r="34" fill="#2b2e36" stroke="#d9dbe0" stroke-width="4"/><text x="60" y="52" text-anchor="middle" font-family="Inter,sans-serif" font-weight="800" font-size="20" fill="var(--acc)">16</text></g>
+<g transform="translate(230 312)" font-family="Inter,sans-serif"><rect width="200" height="80" rx="16" fill="#22252c"/>
+<text x="16" y="26" font-size="12" fill="#9aa0aa">Progresso · 12 semanas</text>
+<rect class="br b1" x="16" y="62" width="16" height="10" rx="3" fill="var(--acc)"/><rect class="br b2" x="40" y="54" width="16" height="18" rx="3" fill="var(--acc)"/><rect class="br b3" x="64" y="48" width="16" height="24" rx="3" fill="var(--acc)"/><rect class="br b4" x="88" y="42" width="16" height="30" rx="3" fill="var(--acc)"/><rect class="br b5" x="112" y="38" width="16" height="34" rx="3" fill="var(--acc)"/>
+<text x="140" y="66" font-size="22" font-weight="800" fill="#fff">+38%</text></g>
+</svg>
+<div class="chip c1"><span class="dot" id="cdot"></span><div><span id="cnow">Aberto agora</span><small>Respostas no WhatsApp 24 h</small></div></div>
+<div class="chip c2">⭐ 4,9<div><small>avaliação média</small></div></div>
+</div>
+</div></section>
+
+<section id="servicos"><div class="wrap">
+<div class="kick reveal">Como funciona</div>
+<h2 class="reveal">Tudo o que precisa para não desistir</h2>
+<div class="cards"><div class="card reveal"><div class="ic">🎯</div><h3>Plano só seu</h3><p>Treino e alimentação feitos à medida, revistos todos os meses.</p></div><div class="card reveal"><div class="ic">👥</div><h3>Grupos de 3</h3><p>Treina acompanhado, com o preço de um grupo e a atenção de um PT.</p></div><div class="card reveal"><div class="ic">📲</div><h3>Tudo no telemóvel</h3><p>Marca, desmarca e vê o plano no WhatsApp, sem apps para instalar.</p></div><div class="card reveal"><div class="ic">📈</div><h3>Progresso medido</h3><p>Avaliação física mensal com gráfico da sua evolução.</p></div><div class="card reveal"><div class="ic">🥗</div><h3>Nutrição incluída</h3><p>Plano alimentar simples, sem dietas da moda.</p></div><div class="card reveal"><div class="ic">🔔</div><h3>Lembretes automáticos</h3><p>Nunca mais falha um treino por esquecimento.</p></div></div>
+</div></section>
+
+<section class="bk" id="marcar"><div class="wrap bgrid">
+<div class="reveal">
+<div class="kick" style="color:var(--acc2)">Marcações online</div>
+<h2>Marque o seu treino grátis</h2>
+<p class="l">O cliente escolhe, confirma e recebe tudo no telemóvel. O negócio recebe a marcação organizada, sem telefonemas a meio do trabalho.</p>
+<ul><li>Vagas em tempo real, grupos de 3</li><li>Confirmação automática por WhatsApp</li><li>Lembrete no dia anterior</li></ul>
+</div>
+<div class="wid reveal" id="wid">
+<div id="form">
+<h3>Marque o seu treino grátis</h3>
+<div class="lbl">Tipo de sessão</div><div class="pills" id="opts"></div>
+<div class="lbl">Profissional</div><div class="pills" id="staff"></div>
+<div class="lbl">Dia</div><div class="days" id="days"></div>
+<div class="lbl">Hora</div><div class="pills" id="slots"></div>
+
+<div class="lbl">O seu nome</div><input id="nm" placeholder="Ex.: Ana Silva" autocomplete="off">
+<button class="btn main" id="go" type="button">Confirmar</button>
+</div>
+<div class="okm" id="ok"><div class="big">✅</div><h4>Obrigado!</h4><p id="okt"></p><p class="note">Isto é uma demonstração: nada foi enviado.</p><button class="btn ghost" type="button" id="again" style="margin-top:16px">Fazer outra</button></div>
+</div>
+</div></section>
+
+
+<section id="planos"><div class="wrap">
+<div class="kick reveal">Preços às claras</div>
+<h2 class="reveal">Quanto gasta hoje? Veja quanto poupa.</h2>
+<div class="calc">
+<div class="cbox reveal">
+<label>Mensalidade do ginásio <b id="vg">35 €</b></label><input type="range" id="rg" min="20" max="80" step="5" value="35">
+<label>Sessões de PT por semana <b id="vp">2</b></label><input type="range" id="rp" min="1" max="4" step="1" value="2">
+<label>Preço de cada sessão de PT <b id="vs">30 €</b></label><input type="range" id="rs" min="20" max="50" step="5" value="30">
+<p class="note">Valores ilustrativos. Num site real, a calculadora usa os preços verdadeiros do estúdio.</p>
+</div>
+<div class="cbox res reveal">
+<div class="kick">Poupança por ano</div>
+<div class="big" id="sav">0 €</div>
+<div class="cmp">
+<div><span>Ginásio + PT</span><span><i id="bo"></i></span><span id="to">0 €</span></div>
+<div class="us"><span>Forja (grupo de 3)</span><span><i id="bu"></i></span><span id="tu">0 €</span></div>
+</div>
+<a class="btn main" href="#marcar" style="margin-top:24px;align-self:flex-start">Experimentar grátis →</a>
+</div>
+</div>
+</div></section>
+
+<section id="auto"><div class="wrap">
+<div class="kick reveal">O que acontece nos bastidores</div>
+<h2 class="reveal">Ninguém fica esquecido. Tudo automático.</h2>
+<p class="sub reveal" style="margin:16px 0 0">Do primeiro clique até virar cliente, o WhatsApp trata do seguimento sozinho. O estúdio só treina.</p>
+<div class="flow">
+<div class="fstep"><small>Minuto 0</small><h4>Marcação feita</h4><div class="bub">Olá Ana! ✅ O seu treino grátis está marcado para quinta às 18:30 com o Tiago.</div></div>
+<div class="fstep"><small>Véspera</small><h4>Lembrete</h4><div class="bub">Amanhã às 18:30 💪 Traga água e toalha. Responda 1 para confirmar.</div></div>
+<div class="fstep"><small>2 horas depois</small><h4>Como correu?</h4><div class="bub">Gostou do treino? 😊 Esta semana o 1.º mês tem 20% de desconto.</div></div>
+<div class="fstep"><small>Se faltar</small><h4>Recuperar</h4><div class="bub">Sentimos a sua falta! Quer remarcar? Ainda há vaga sábado às 10:00.</div></div>
+<div class="fstep"><small>Ao fim de 1 mês</small><h4>Avaliação Google</h4><div class="bub">Está a gostar? Deixe-nos 5 ⭐ aqui, ajuda imenso. Obrigado!</div></div>
+</div>
+<div class="kpis reveal"><div><b id="k1">0</b>marcações este mês</div><div><b id="k2">0%</b>compareceram</div><div><b id="k3">0</b>faltas recuperadas</div><div><b id="k4">0</b>novas avaliações</div></div>
+<p class="note reveal">Números de exemplo, para mostrar o painel que o dono do estúdio vê.</p>
+</div></section>
+
+<section id="opinioes"><div class="wrap">
+<div class="kick reveal">Opiniões</div>
+<h2 class="reveal">Quem experimenta, volta.</h2>
+<div class="revs"><div class="rev reveal"><div class="st">★★★★★</div><p>“Já tinha desistido de três ginásios. Aqui o treinador sabe o meu nome e o meu plano.”</p><b>Sofia M.</b></div><div class="rev reveal"><div class="st">★★★★★</div><p>“Perdi 9 kg em 4 meses sem passar fome. O gráfico da evolução motiva imenso.”</p><b>Rui P.</b></div><div class="rev reveal"><div class="st">★★★★★</div><p>“Marco tudo pelo WhatsApp em segundos. Nunca mais falhei um treino.”</p><b>Daniela C.</b></div></div>
+<p class="note reveal">Opiniões de exemplo: num site real, mostramos as avaliações verdadeiras do Google.</p>
+</div></section>
+
+<section id="visitar"><div class="wrap">
+<div class="kick reveal">Contactos</div>
+<h2 class="reveal">Venha visitar-nos.</h2>
+<div class="vis">
+<div class="info reveal">
+<div class="status"><span class="dot" id="sdot"></span><span id="stxt">A verificar o horário…</span></div>
+<table class="hours"><tr><td>Seg–Sex</td><td>06:30–22:00</td></tr><tr><td>Sábado</td><td>09:00–13:00</td></tr><tr><td>Domingo</td><td>Fechado</td></tr></table>
+<div class="row">📍 <span>Rua Exemplo, 10 · A sua cidade</span></div>
+<div class="row">✉️ <span class="copy" data-copy="ola@exemplo.pt" title="Copiar email">ola@exemplo.pt</span></div>
+<div class="row">💬 <span>Resposta automática no WhatsApp, a qualquer hora</span></div>
+</div>
+<div class="map reveal"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g stroke="color-mix(in srgb,var(--ink) 14%,transparent)" stroke-width="10" fill="none"><path d="M-10 90 H410"/><path d="M-10 210 Q200 170 410 230"/><path d="M120 -10 V310"/><path d="M290 -10 Q260 150 310 310"/></g><g stroke="color-mix(in srgb,var(--ink) 8%,transparent)" stroke-width="4" fill="none"><path d="M-10 40 H410"/><path d="M-10 150 H410"/><path d="M60 -10 V310"/><path d="M200 -10 V310"/><path d="M350 -10 V310"/></g><circle cx="320" cy="60" r="34" fill="color-mix(in srgb,#22c55e 25%,transparent)"/></svg><div class="pin">📍</div><small>Mapa ilustrativo</small></div>
+</div>
+</div></section>
+</main>
+<footer><div class="wrap"><span><b>Forja</b> · negócio fictício, criado para mostrar o que o Estúdio Ponte faz.</span><span>Quer um site assim? <a href="https://estudioponte.pt/?ref=exemplo-ginasio">estudioponte.pt</a></span></div></footer>
+
+<button class="fab" id="fab" type="button" aria-label="Abrir conversa no WhatsApp">💬</button>
+<div class="chat" id="chat" role="dialog" aria-label="Conversa de exemplo">
+<div class="hd"><i>FJ</i><div><b>Forja</b><small>responde em segundos</small></div></div>
+<div class="bd" id="bd"></div>
+<div class="qs" id="qs"></div>
+<div class="ft">Exemplo do assistente automático de WhatsApp</div>
+</div>
+<a class="badge" id="badge" href="https://estudioponte.pt/?ref=exemplo-ginasio" target="_blank" rel="noopener"><svg width="26" height="20" viewBox="0 0 400 300" aria-hidden="true"><circle cx="318" cy="52" r="22" fill="#ff6a3d"/><path d="M40 160 Q200 -40 360 160" fill="none" stroke="#2443ff" stroke-width="26" stroke-linecap="round"/><path d="M18 160 H382" stroke="#1d1d1f" stroke-width="18" stroke-linecap="round"/><path d="M40 190 Q200 370 360 190" fill="none" stroke="#2443ff" stroke-width="18" stroke-linecap="round" opacity=".45"/></svg>criado por <b>estúdio<span>/</span>ponte</b></a>
+<script>
+(function(){
+var C={"name": "Forja", "sched": {"1": [[390, 1320]], "2": [[390, 1320]], "3": [[390, 1320]], "4": [[390, 1320]], "5": [[390, 1320]], "6": [[540, 780]]}, "book": {"title": "Marque o seu treino grátis", "what": "Tipo de sessão", "opts": ["Treino experimental", "Avaliação física", "Aula de grupo"], "staff": ["Tiago", "Inês", "Sem preferência"], "who": "", "unit": "", "slots": {"Treino experimental": ["07:00 · 2 vagas", "09:30 · 1 vaga", "12:30 · 3 vagas", "18:30 · 1 vaga", "19:30 · 2 vagas"], "Avaliação física": ["08:00", "11:00", "14:00", "17:30"], "Aula de grupo": ["07:30 · 2 vagas", "13:00 · 3 vagas", "20:00 · 1 vaga"]}, "ok": "Está marcado! Vai receber a confirmação no WhatsApp e um lembrete na véspera."}, "bot": [["Preços", "Sem mensalidade fixa nem contrato. Use a calculadora no site para ver quanto poupa face a ginásio + PT. Quer que lhe envie os planos?"], ["Treino grátis", "Tenho vagas amanhã às 07:00 e às 18:30. Qual prefere? Só preciso do seu nome."], ["Faltei ao treino", "Acontece! 😊 Quer remarcar? Esta semana ainda tenho quinta às 19:30 e sábado às 10:00."]]};
+var hd=document.getElementById('hd');function sc(){hd.classList.toggle('sc',scrollY>10);var b=document.getElementById('badge');if(b)b.classList.toggle('show',scrollY>innerHeight*.6)}addEventListener('scroll',sc,{passive:true});sc();
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+/* janelas acesas (imobiliário) */
+var w=document.getElementById('wins');if(w){var s='';for(var r=0;r<9;r++)for(var c=0;c<4;c++){s+='<rect class="win" x="'+(126+c*44)+'" y="'+(92+r*34)+'" width="26" height="18" rx="2" fill="'+(Math.random()<.55?'#ffd98a':'#2a3b5c')+'" style="animation-delay:'+(Math.random()*4).toFixed(2)+'s"/>'}for(r=0;r<6;r++)for(c=0;c<2;c++){s+='<rect class="win" x="'+(318+c*46)+'" y="'+(180+r*34)+'" width="28" height="18" rx="2" fill="'+(Math.random()<.5?'#ffd98a':'#26354f')+'" style="animation-delay:'+(Math.random()*4).toFixed(2)+'s"/>'}w.innerHTML=s}
+/* horário em tempo real (hora de Lisboa) */
+function lis(){var p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Lisbon',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());var o={};p.forEach(function(x){o[x.type]=x.value});var wd={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6}[o.weekday];return{d:wd,m:(+o.hour%24)*60+ +o.minute}}
+function st(){var t=lis(),sl=C.sched[t.d]||[],open=sl.some(function(a){return t.m>=a[0]&&t.m<a[1]});var nx='';if(!open){var f=sl.filter(function(a){return a[0]>t.m})[0];nx=f?' · abre às '+String(Math.floor(f[0]/60)).padStart(2,'0')+':'+String(f[0]%60).padStart(2,'0'):''}
+['sdot','cdot'].forEach(function(id){var e=document.getElementById(id);if(e)e.classList.toggle('off',!open)});document.getElementById('stxt').textContent=open?'Aberto agora':'Fechado agora'+nx;document.getElementById('cnow').textContent=open?'Aberto agora':'Fechado agora'}st();setInterval(st,60000);
+/* marcações */
+var B=C.book,sel={o:B.opts[0],d:null,h:null,q:B.unit==='pessoas'?2:1,s:B.staff?B.staff[0]:null};
+function pills(id,arr,key,cb){var el=document.getElementById(id);if(!el)return;el.innerHTML='';arr.forEach(function(v){var b=document.createElement('button');b.type='button';b.className='pill'+(sel[key]===v?' on':'');b.textContent=v;b.onclick=function(){sel[key]=v;pills(id,arr,key,cb);cb&&cb()};el.appendChild(b)})}
+function slots(){pills('slots',B.slots[sel.o],'h')}
+pills('opts',B.opts,'o',function(){sel.h=null;slots()});if(B.staff)pills('staff',B.staff,'s');slots();
+var dn=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'],de=document.getElementById('days'),now=new Date();for(var i=0;i<7;i++){(function(i){var d=new Date(now);d.setDate(now.getDate()+i);var closed=!(C.sched[d.getDay()]||[]).length;var b=document.createElement('button');b.type='button';b.className='day';b.disabled=closed;b.innerHTML=(i===0?'Hoje':dn[d.getDay()])+'<b>'+d.getDate()+'</b>';b.onclick=function(){sel.d=d;[].forEach.call(de.children,function(x){x.classList.remove('on')});b.classList.add('on')};de.appendChild(b);if(!closed&&!sel.d){sel.d=d;b.classList.add('on')}})(i)}
+var q=document.getElementById('qty');if(q){var out=q.querySelector('output');function upd(){out.textContent=sel.q+(B.unit?' '+(B.unit==='pessoas'&&sel.q===1?'pessoa':B.unit==='carro'&&sel.q>1?'carros':B.unit):'')}q.querySelectorAll('button').forEach(function(b){b.onclick=function(){sel.q=Math.max(1,Math.min(B.unit==='un.'?48:12,sel.q+(+b.dataset.v)));upd()}});upd()}
+document.getElementById('go').onclick=function(){var n=document.getElementById('nm');if(!sel.h){document.getElementById('slots').animate([{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'none'}],{duration:300});return}if(!n.value.trim()){n.focus();n.style.borderColor='var(--acc)';return}
+document.getElementById('okt').textContent=n.value.trim().split(' ')[0]+', '+B.ok.charAt(0).toLowerCase()+B.ok.slice(1)+' '+sel.o+' · '+sel.d.toLocaleDateString('pt-PT',{weekday:'long',day:'numeric',month:'long'})+' · '+sel.h+'.';document.getElementById('form').style.display='none';document.getElementById('ok').style.display='block'};
+document.getElementById('again').onclick=function(){document.getElementById('ok').style.display='none';document.getElementById('form').style.display='block'};
+/* email: clicar para copiar */
+document.addEventListener('click',function(e){var a=e.target.closest('[data-copy]');if(!a||!navigator.clipboard)return;var v=a.dataset.copy,o=a.textContent;navigator.clipboard.writeText(v).then(function(){a.textContent='Email copiado ✓';setTimeout(function(){a.textContent=o},1800)})});
+/* WhatsApp de exemplo */
+var fab=document.getElementById('fab'),ch=document.getElementById('chat'),bd=document.getElementById('bd'),qs=document.getElementById('qs'),started=false;
+function add(t,c){var m=document.createElement('div');m.className='msg '+c;m.textContent=t;bd.appendChild(m);bd.scrollTop=bd.scrollHeight;return m}
+function bot(t){var m=document.createElement('div');m.className='msg b';m.innerHTML='<span class="typing"><span></span><span></span><span></span></span>';bd.appendChild(m);bd.scrollTop=bd.scrollHeight;setTimeout(function(){m.textContent=t;bd.scrollTop=bd.scrollHeight},900)}
+C.bot.forEach(function(x){var b=document.createElement('button');b.type='button';b.textContent=x[0];b.onclick=function(){add(x[0],'u');bot(x[1])};qs.appendChild(b)});
+fab.onclick=function(){ch.classList.toggle('open');fab.textContent=ch.classList.contains('open')?'×':'💬';if(!started){started=true;bot('Olá! 👋 Sou o assistente da '+C.name+'. Em que posso ajudar?')}};
+})();
+</script>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},f=function(n){return Math.round(n).toLocaleString('pt-PT')+' €'};
+function calc(){var g=+$('rg').value,p=+$('rp').value,s=+$('rs').value;$('vg').textContent=g+' €';$('vp').textContent=p;$('vs').textContent=s+' €';
+var old=(g+p*4.33*s)*12,us=(p*4.33*15)*12,sv=Math.max(0,old-us);$('to').textContent=f(old);$('tu').textContent=f(us);
+$('bo').style.width='100%';$('bu').style.width=Math.max(8,us/old*100)+'%';
+var el=$('sav'),from=parseInt(el.dataset.v||0),t0=performance.now();el.dataset.v=sv;(function an(t){var k=Math.min(1,(t-t0)/500);el.textContent=f(from+(sv-from)*k);if(k<1)requestAnimationFrame(an)})(t0)}
+['rg','rp','rs'].forEach(function(i){$(i).addEventListener('input',calc)});calc();
+var st=document.querySelectorAll('.fstep'),k=0;setInterval(function(){st.forEach(function(e,i){e.classList.toggle('on',i===k)});k=(k+1)%st.length},1800);
+var done=false,io=new IntersectionObserver(function(es){if(es[0].isIntersecting&&!done){done=true;[['k1',64,''],['k2',91,'%'],['k3',11,''],['k4',23,'']].forEach(function(a){var e=$(a[0]),t0=performance.now();(function an(t){var q=Math.min(1,(t-t0)/1400);e.textContent=Math.round(a[1]*q)+a[2];if(q<1)requestAnimationFrame(an)})(t0)})}},{threshold:.3});io.observe($('auto'));
+})();
+</script>
+</body>
+</html>
