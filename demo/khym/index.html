@@ -294,5 +294,7 @@ document.querySelectorAll('.cat').forEach(function(c){c.addEventListener('pointe
 var ph=document.getElementById('phone');if(matchMedia('(min-width:861px)').matches){ph.addEventListener('pointermove',function(e){var r=ph.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;ph.style.transform='perspective(900px) rotateY('+(x*16)+'deg) rotateX('+(-y*12)+'deg)'});ph.addEventListener('pointerleave',function(){ph.style.transform=''})}
 })();
 </script>
+<style id="ep-fix">@media(max-width:760px){.badge{transition:opacity .3s,transform .3s}.badge.ep-hide{opacity:0!important;transform:translateY(18px)!important;pointer-events:none!important}}</style>
+<script>/* selo: no telemóvel só aparece no topo e no fim, para não tapar o conteúdo */(function(){var b=document.querySelector('.badge');if(!b)return;var mq=matchMedia('(max-width:760px)');function u(){var h=document.documentElement.scrollHeight-innerHeight;b.classList.toggle('ep-hide',mq.matches&&scrollY>120&&scrollY<h-280)}addEventListener('scroll',u,{passive:true});addEventListener('resize',u);u()})();</script>
 </body>
 </html>
