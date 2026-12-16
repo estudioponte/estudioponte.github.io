@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Diagnóstico grátis · Quanto está o seu negócio a perder online? · Estúdio Ponte</title>
+<meta name="description" content="Responda a 8 perguntas rápidas e receba na hora uma nota de 0 a 100 da presença online do seu negócio, com as 3 melhorias que mais contam. Grátis, sem registo.">
+<meta property="og:title" content="Diagnóstico grátis · Estúdio Ponte">
+<meta property="og:description" content="8 perguntas, 1 minuto: a nota da presença online do seu negócio e as 3 melhorias que mais contam.">
+<meta name="theme-color" content="#0d0e14">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Crect width='400' height='300' rx='60' fill='%230d0e14'/%3E%3Ccircle cx='318' cy='62' r='22' fill='%23ff6a3d'/%3E%3Cpath d='M40 170 Q200 -30 360 170' fill='none' stroke='%232443ff' stroke-width='26' stroke-linecap='round'/%3E%3Cpath d='M40 200 Q200 380 360 200' fill='none' stroke='%232443ff' stroke-width='18' stroke-linecap='round' opacity='.45'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0e14;--bg2:#14151d;--card:#191a24;--ink:#f1eee8;--soft:#c4c0b8;--mute:#9b978f;--cob:#2443ff;--cob2:#7d93ff;--sun:#ff6a3d;--line:#2a2c3a;--ok:#3ddc97}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased;min-height:100vh;overflow-x:hidden}
+h1,h2,h3,.u{font-family:Unbounded,Inter,sans-serif;letter-spacing:-.02em;line-height:1.08}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+.glow{position:fixed;border-radius:50%;filter:blur(120px);pointer-events:none;z-index:0}
+.grid{position:fixed;inset:0;pointer-events:none;z-index:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse at 50% 30%,#000 20%,transparent 70%);mask-image:radial-gradient(ellipse at 50% 30%,#000 20%,transparent 70%)}
+.wrap{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:0 22px}
+nav{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
+.brand{display:flex;align-items:center;gap:10px;font-family:Unbounded,sans-serif;font-weight:700;font-size:17px;text-decoration:none}
+.brand span{color:var(--cob2)}
+.back{font-size:14px;color:var(--soft);text-decoration:none;border:1px solid var(--line);padding:9px 16px;border-radius:999px;transition:.2s}
+
+.hero{padding:46px 0 26px;text-align:center}
+.kick{display:inline-flex;align-items:center;gap:9px;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--cob2);background:rgba(36,67,255,.12);border:1px solid rgba(125,147,255,.25);padding:8px 15px;border-radius:999px}
+.kick i{width:8px;height:8px;border-radius:50%;background:var(--sun);box-shadow:0 0 12px var(--sun)}
+.hero h1{font-size:clamp(32px,6.4vw,54px);font-weight:800;margin:22px 0 16px}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,#7d93ff,#ff7a4f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--soft);font-size:17px;max-width:540px;margin:0 auto}
+.meta{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin-top:20px;font-size:14px;color:var(--mute)}
+.meta b{color:var(--ink);font-weight:600}
+.card{background:linear-gradient(180deg,rgba(25,26,36,.92),rgba(20,21,29,.92));border:1px solid var(--line);border-radius:28px;padding:30px;margin:26px 0 60px;box-shadow:0 40px 80px -30px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.02) inset;backdrop-filter:blur(10px);min-height:420px;position:relative;overflow:hidden}
+.bar{height:6px;background:var(--line);border-radius:9px;overflow:hidden;margin-bottom:26px}
+.bar div{height:100%;width:0;background:linear-gradient(90deg,var(--cob),var(--cob2),var(--sun));border-radius:9px;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.step{display:none;animation:in .45s cubic-bezier(.2,.8,.2,1)}
+.step.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.qn{font-size:13px;color:var(--mute);font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+.step h2{font-size:clamp(21px,3.6vw,27px);font-weight:700;margin:10px 0 8px}
+.hint{color:var(--soft);font-size:15px;margin-bottom:22px}
+.types{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opt{display:flex;align-items:center;gap:12px;text-align:left;padding:16px 18px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.02);font-weight:500;font-size:15.5px;transition:transform .15s,border-color .2s,background .2s}
+
+.opt .ic{font-size:20px;width:26px;text-align:center;flex:none}
+.yn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.yn .opt{justify-content:center;padding:18px 10px;font-weight:600}
+
+
+.prev{margin-top:22px;font-size:14px;color:var(--mute)}
+
+.res{text-align:center}
+.gauge{position:relative;width:200px;height:200px;margin:6px auto 18px}
+.gauge svg{transform:rotate(-90deg)}
+.gauge .num{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.gauge .num b{font-family:Unbounded,sans-serif;font-size:56px;font-weight:800;line-height:1}
+.gauge .num small{color:var(--mute);font-size:14px;margin-top:6px}
+.verdict{font-size:clamp(22px,4vw,30px);font-weight:700;margin-bottom:10px}
+.res > p{color:var(--soft);max-width:520px;margin:0 auto 26px}
+.fixes{display:grid;gap:12px;text-align:left;margin:8px 0 26px}
+.fix{display:flex;gap:14px;padding:18px;border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.02)}
+.fix .n{flex:none;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-family:Unbounded,sans-serif;font-weight:700;font-size:14px;background:rgba(255,106,61,.14);color:var(--sun)}
+.fix h3{font-family:Inter,sans-serif;font-size:16px;font-weight:600;letter-spacing:0;margin-bottom:4px}
+.fix p{color:var(--soft);font-size:14.5px}
+.good{padding:16px 18px;border-radius:16px;background:rgba(61,220,151,.07);border:1px solid rgba(61,220,151,.25);color:#bdf3da;font-size:14.5px;text-align:left;margin-bottom:24px}
+.cta{border-radius:22px;padding:26px;background:linear-gradient(135deg,rgba(36,67,255,.22),rgba(255,106,61,.12));border:1px solid rgba(125,147,255,.3);text-align:center}
+.cta h3{font-size:clamp(19px,3.4vw,24px);font-weight:700;margin-bottom:8px}
+.cta p{color:var(--soft);font-size:15px;margin-bottom:18px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:14px 22px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;transition:transform .15s,box-shadow .2s}
+
+.btn.p{background:var(--ink);color:#121212;box-shadow:0 10px 30px -8px rgba(241,238,232,.35)}
+.btn.s{border:1px solid rgba(241,238,232,.3)}
+.small{font-size:12.5px;color:var(--mute);margin-top:14px}
+.again{margin-top:20px;font-size:14px;color:var(--mute);text-decoration:underline}
+footer{position:relative;z-index:1;text-align:center;color:var(--mute);font-size:13px;padding:0 22px 40px}
+@media (hover:hover){.back:hover{border-color:var(--cob2);color:var(--ink)}.opt:hover{border-color:var(--cob2);background:rgba(36,67,255,.08);transform:translateY(-2px)}.yn .opt.y:hover{border-color:var(--ok);background:rgba(61,220,151,.08)}.yn .opt.n:hover{border-color:var(--sun);background:rgba(255,106,61,.08)}.btn:hover{transform:translateY(-2px)}.prev:hover{color:var(--ink)}}
+.opt:active{border-color:var(--cob2);background:rgba(36,67,255,.12)}
+@media (max-width:560px){
+ .brand{font-size:15px;gap:8px}.brand svg{width:32px}
+ .back{font-size:13px;padding:8px 13px}
+ .btns{flex-direction:column}
+ .card{padding:22px 18px;border-radius:24px}
+ .types{grid-template-columns:minmax(0,1fr)}
+ .opt{padding:15px 16px}
+ .gauge{width:170px;height:170px}
+ .gauge svg{width:170px;height:170px}
+ .gauge .num b{font-size:46px}
+ .btn{width:100%;justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="glow" style="width:620px;height:620px;background:#2443ff;opacity:.28;left:-160px;top:-120px"></div>
+<div class="glow" style="width:480px;height:480px;background:#ff6a3d;opacity:.13;right:-180px;top:340px"></div>
+<div class="grid"></div>
+
+<div class="wrap">
+ <nav>
+  <a class="brand" href="/"><svg viewBox="0 0 400 300" width="38" aria-hidden="true"><circle cx="318" cy="52" r="20" fill="#ff6a3d"/><path d="M40 160 Q200 -40 360 160" fill="none" stroke="#2443ff" stroke-width="26" stroke-linecap="round"/><path d="M18 160 H382" stroke="#f1eee8" stroke-width="18" stroke-linecap="round"/><path d="M40 190 Q200 370 360 190" fill="none" stroke="#2443ff" stroke-width="18" stroke-linecap="round" opacity=".45"/></svg>estúdio<span>/</span>ponte</a>
+  <a class="back" href="/#trabalho">Ver exemplos</a>
+ </nav>
+
+ <header class="hero">
+  <span class="kick"><i></i>Diagnóstico grátis</span>
+  <h1>Quanto está o seu negócio <em>a perder online?</em></h1>
+  <p>8 perguntas rápidas. No fim recebe uma nota de 0 a 100 e as 3 melhorias que mais contam para o seu tipo de negócio.</p>
+  <div class="meta"><span><b>1 minuto</b></span><span><b>Sem registo</b></span><span><b>Nada é guardado</b></span></div>
+ </header>
+
+ <main class="card" id="app">
+  <div class="bar"><div id="bar"></div></div>
+  <div id="steps"></div>
+ </main>
+</div>
+
+<footer>© Estúdio Ponte · Sites que trazem clientes · <a href="/">estudioponte.pt</a></footer>
+
+<script>
+(function(){
+var TYPES=[
+ ['rest','🍽️','Restaurante, tasca ou café'],
+ ['ofi','🔧','Oficina ou serviço auto'],
+ ['gin','🏋️','Ginásio ou estúdio de treino'],
+ ['sal','✂️','Salão, barbearia ou estética'],
+ ['pas','🥐','Pastelaria ou padaria'],
+ ['loj','🛍️','Loja ou comércio local'],
+ ['con','🏗️','Construção ou imobiliário'],
+ ['out','✨','Outro tipo de negócio']
+];
+var ACT={rest:'reservar mesa',ofi:'marcar a revisão',gin:'marcar o treino',sal:'marcar a hora',pas:'fazer encomendas',loj:'encomendar ou reservar',con:'pedir orçamento',out:'marcar ou pedir orçamento'};
+var Q=[
+ {k:'site',w:20,q:'O seu negócio tem site próprio?',h:'Uma página só de Facebook ou Instagram não conta como site.',
+  f:'Ter um site próprio',d:'Sem site, quem pesquisa no Google encontra primeiro a concorrência. Um site rápido e bonito é a montra que trabalha 24 horas.'},
+ {k:'mob',w:15,q:'O site abre bem no telemóvel?',h:'Letras legíveis, botões fáceis de tocar e carrega em poucos segundos.',
+  f:'Um site feito para o telemóvel',d:'A maioria das visitas chega pelo telemóvel. Se o site é lento ou aparece cortado, a pessoa volta para trás e escolhe outro.'},
+ {k:'maps',w:15,q:'Aparece no Google Maps com fotos, horário e telefone?',h:'Procure o nome do seu negócio no Google e veja o que aparece.',
+  f:'Perfil no Google completo',d:'É o primeiro sítio onde os clientes da zona procuram. Fotos, horário certo e link para o site fazem toda a diferença.'},
+ {k:'book',w:15,q:'Os clientes conseguem __ACT__ sem telefonar?',h:'Por exemplo: um formulário no site, um calendário ou um botão de pedido.',
+  f:'Pedidos sem telefonar',d:'Muita gente prefere não ligar, sobretudo fora de horas. Poder __ACT__ em dois toques traz clientes que hoje desistem.'},
+ {k:'wa',w:10,q:'Tem um botão de WhatsApp direto no site e nas redes?',h:'Um toque e a conversa abre, sem copiar números.',
+  f:'Botão de WhatsApp direto',d:'É o canal preferido em Portugal. Com respostas automáticas, ninguém fica sem resposta, mesmo de noite.'},
+ {k:'rev',w:10,q:'Pede aos clientes que deixem avaliação no Google?',h:'Por exemplo, uma mensagem depois do serviço com o link direto.',
+  f:'Mais avaliações no Google',d:'As estrelas decidem a escolha. Um pedido automático depois de cada serviço faz as avaliações crescer sozinhas.'},
+ {k:'soc',w:10,q:'Publica nas redes sociais pelo menos 1 vez por semana?',h:'Facebook, Instagram ou TikTok.',
+  f:'Redes sociais com ritmo',d:'Uma página parada parece um negócio fechado. Uma publicação por semana chega para manter o negócio presente.'},
+ {k:'mail',w:5,q:'Tem email profissional, do género geral@onegocio.pt?',h:'Em vez de um endereço Gmail ou Hotmail.',
+  f:'Email profissional',d:'Passa confiança logo no primeiro contacto e protege o nome do negócio. Custa pouco e configura-se uma vez.'}
+];
+var ans={},type=null,cur=0,dir=1,box=document.getElementById('steps'),bar=document.getElementById('bar');
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function act(s){return s.split('__ACT__').join(ACT[type]||ACT.out)}
+function prog(){bar.style.width=(cur/(Q.length+1)*100)+'%'}
+function stepType(){
+ var h='<div class="step on"><div class="qn">Primeiro passo</div><h2>Que tipo de negócio tem?</h2><p class="hint">Assim as recomendações ficam feitas à sua medida.</p><div class="types">';
+ TYPES.forEach(function(t){h+='<button class="opt" data-t="'+t[0]+'"><span class="ic">'+t[1]+'</span>'+t[2]+'</button>'});
+ box.innerHTML=h+'</div></div>';
+ box.querySelectorAll('[data-t]').forEach(function(b){b.onclick=function(){type=b.dataset.t;cur=1;render()}});
+}
+function stepQ(i){
+ var q=Q[i];
+ box.innerHTML='<div class="step on"><div class="qn">Pergunta '+(i+1)+' de '+Q.length+'</div><h2>'+esc(act(q.q))+'</h2><p class="hint">'+esc(q.h)+'</p>'+
+ '<div class="yn"><button class="opt y" data-v="1">Sim</button><button class="opt n" data-v="0">Não</button><button class="opt" data-v="0.5">Mais ou menos</button></div>'+
+ '<button class="prev">← Voltar</button></div>';
+ box.querySelectorAll('[data-v]').forEach(function(b){b.onclick=function(){ans[q.k]=parseFloat(b.dataset.v);cur++;dir=1;render()}});
+ box.querySelector('.prev').onclick=function(){cur--;dir=-1;render()};
+}
+function result(){
+ var sc=0;Q.forEach(function(q){sc+=q.w*(ans[q.k]||0)});
+ sc=Math.max(0,Math.min(100,Math.round(sc)));
+ var miss=Q.filter(function(q){return ans[q.k]<1&&!(q.k==='mob'&&!ans.site)}).sort(function(a,b){return b.w*(1-ans[b.k])-a.w*(1-ans[a.k])}).slice(0,3);
+ var v,t,col;
+ if(sc<40){v='Está a deixar clientes à porta.';t='Hoje, quem procura um negócio como o seu na internet encontra primeiro a concorrência. A boa notícia: é aqui que as melhorias rendem mais e mais depressa.';col='#ff6a3d'}
+ else if(sc<70){v='Bom começo, mas há fugas.';t='Já tem parte do caminho feito. Com os ajustes certos, os clientes que hoje desistem a meio passam a chegar até si.';col='#ffb03d'}
+ else if(sc<90){v='Está acima da média.';t='O seu negócio já está bem apresentado. Os detalhes que faltam são os que separam um bom negócio do favorito da zona.';col='#7d93ff'}
+ else{v='Presença de topo!';t='Parabéns, está ao nível dos melhores. Se quiser automatizar ainda mais (reservas, lembretes, avaliações), fale connosco.';col='#3ddc97'}
+ var R=88,C=2*Math.PI*R;
+ var h='<div class="step on res"><div class="gauge"><svg width="200" height="200" viewBox="0 0 200 200"><circle cx="100" cy="100" r="'+R+'" fill="none" stroke="#2a2c3a" stroke-width="14"/><circle id="arc" cx="100" cy="100" r="'+R+'" fill="none" stroke="'+col+'" stroke-width="14" stroke-linecap="round" stroke-dasharray="'+C+'" stroke-dashoffset="'+C+'" style="transition:stroke-dashoffset 1.4s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 0 10px '+col+')"/></svg><div class="num"><b id="sc">0</b><small>de 100</small></div></div>'+
+  '<div class="verdict">'+v+'</div><p>'+t+'</p>';
+ if(miss.length){h+='<div class="fixes">';miss.forEach(function(q,i){h+='<div class="fix"><span class="n">'+(i+1)+'</span><div><h3>'+esc(q.f)+'</h3><p>'+esc(act(q.d))+'</p></div></div>'});h+='</div>'}
+ else{h+='<div class="good">Tudo em dia nas 8 frentes. Continue assim!</div>'}
+ var msg='Olá! Fiz o diagnóstico grátis no site: tive '+sc+'/100. O meu negócio: '+TYPES.filter(function(x){return x[0]===type})[0][2].toLowerCase()+'. Gostava de ver a demonstração grátis.';
+ h+='<div class="cta"><h3>Quer ver como ficaria o seu?</h3><p>Fazemos uma demonstração grátis com a cara do seu negócio. Só avança se gostar.</p><div class="btns">'+
+  '<button class="btn p" id="dm">Pedir demonstração grátis →</button>'+
+  '<button class="btn s" id="em" data-copy="contacto@estudioponte.pt">contacto@estudioponte.pt</button></div>'+
+  '<p class="small" id="dmh">Ao tocar, a sua mensagem fica copiada e abre o nosso Instagram: é só colar e enviar.</p></div>'+
+  '<button class="again">Fazer outra vez</button></div>';
+ box.innerHTML=h;bar.style.width='100%';
+ requestAnimationFrame(function(){requestAnimationFrame(function(){document.getElementById('arc').style.strokeDashoffset=C*(1-sc/100)})});
+ var el=document.getElementById('sc'),t0=null;function tick(ts){if(!t0)t0=ts;var p=Math.min(1,(ts-t0)/1400);el.textContent=Math.round(sc*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(tick)}requestAnimationFrame(tick);
+ function cp(text,done){if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(text).then(done,done)}else{var ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(e){}ta.remove();done()}}
+ document.getElementById('dm').onclick=function(){var b=this;cp(msg,function(){b.textContent='Mensagem copiada ✓';window.open('https://ig.me/m/estudioponte.pt','_blank','noopener')})};
+ document.getElementById('em').onclick=function(){var b=this,o=b.textContent;cp(b.dataset.copy,function(){b.textContent='Email copiado ✓';setTimeout(function(){b.textContent=o},1800)})};
+ box.querySelector('.again').onclick=function(){ans={};type=null;cur=0;render()};
+}
+function render(){if(cur===2&&ans.site===0){ans.mob=0;cur+=dir}prog();if(cur===0)stepType();else if(cur<=Q.length)stepQ(cur-1);else result();
+ var a=document.getElementById('app');if(a.getBoundingClientRect().top<0)a.scrollIntoView({behavior:'smooth',block:'start'})}
+render();
+})();
+</script>
+</body>
+</html>
