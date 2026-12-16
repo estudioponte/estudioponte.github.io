@@ -139,5 +139,7 @@ footer{padding:30px 0 90px;font-size:14px;color:#6b5240;text-align:center}
 (function(){var els=document.querySelectorAll('.rv');if(!('IntersectionObserver'in window)){els.forEach(function(e){e.classList.add('on')});return}
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:.12});els.forEach(function(e){io.observe(e)})})();
 </script>
+<style id="ep-fix">@media(max-width:760px){.badge{transition:opacity .3s,transform .3s}.badge.ep-hide{opacity:0!important;transform:translateY(18px)!important;pointer-events:none!important}}</style>
+<script>/* selo: no telemóvel só aparece no topo e no fim, para não tapar o conteúdo */(function(){var b=document.querySelector('.badge');if(!b)return;var mq=matchMedia('(max-width:760px)');function u(){var h=document.documentElement.scrollHeight-innerHeight;b.classList.toggle('ep-hide',mq.matches&&scrollY>120&&scrollY<h-280)}addEventListener('scroll',u,{passive:true});addEventListener('resize',u);u()})();</script>
 </body>
 </html>
