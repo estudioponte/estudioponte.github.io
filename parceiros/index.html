@@ -155,7 +155,7 @@ footer{position:relative;z-index:1;text-align:center;color:var(--mute);font-size
    <div class="card step"><div class="n">1</div><span class="who">Nós</span><h3>Escolhemos os negócios</h3><p>Recebe uma lista de negócios da sua zona com site fraco ou sem site, já com uma demonstração feita para cada um.</p></div>
    <div class="card step"><div class="n">2</div><span class="who">Você</span><h3>Apresenta</h3><p>Uma chamada ou uma visita. Mostra a demonstração no telemóvel e deixa o seu cartão. Não precisa de saber de tecnologia.</p></div>
    <div class="card step"><div class="n">3</div><span class="who">Nós</span><h3>Fechamos e fazemos</h3><p>Tratamos da proposta, do site, do WhatsApp e do apoio ao cliente. Você não fica com trabalho técnico nenhum.</p></div>
-   <div class="card step"><div class="n">4</div><span class="who">Você</span><h3>Recebe</h3><p>30% da instalação de cada cliente e 10% da mensalidade durante 12 meses. Ao 5.º cliente, ganha ainda um bónus.</p></div>
+   <div class="card step"><div class="n">4</div><span class="who">Você</span><h3>Recebe</h3><p>30% da instalação de cada cliente, 10% da mensalidade no 1.º ano e 5% para sempre, enquanto o cliente ficar. Ao 5.º cliente, ganha ainda um bónus.</p></div>
   </div>
  </section>
 
@@ -268,7 +268,7 @@ footer{position:relative;z-index:1;text-align:center;color:var(--mute);font-size
    <details><summary>E os impostos?</summary><p>Como em qualquer trabalho independente, o parceiro é responsável pelas suas obrigações fiscais e contributivas.</p></details>
    <details><summary>Posso fazer isto ao mesmo tempo que outro trabalho?</summary><p>Sim. A maioria dos parceiros faz isto nas horas livres, ao seu ritmo.</p></details>
    <details><summary>Como é escolhida a minha zona?</summary><p>Indica a zona na candidatura. Se ainda estiver livre e a candidatura avançar, fica com ela em exclusivo enquanto fechar pelo menos um cliente a cada 90 dias.</p></details>
-   <details><summary>E se eu deixar de ser parceiro?</summary><p>Pode sair quando quiser, sem custos. Continua a receber as comissões mensais dos clientes que já fechou, até completarem os 12 meses.</p></details>
+   <details><summary>E se eu deixar de ser parceiro?</summary><p>Pode sair quando quiser, sem custos. Continua a receber as comissões mensais dos clientes que já fechou, até completarem os 12 meses. Os 5% para sempre são para quem continua ativo.</p></details>
   </div>
  </section>
 
@@ -283,7 +283,7 @@ footer{position:relative;z-index:1;text-align:center;color:var(--mute);font-size
 <script>
 (function(){
  // Regra de comissões (ajustar aqui)
- var INST=[149,249,249], MES=[29,59,149], PCT_INST=0.3, BONUS=100, PCT_MES=0.10, MESES=12;
+ var INST=[149,249,249], MES=[29,59,149], PCT_INST=0.3, BONUS=100, PCT_MES=0.10, MESES=12, PCT_SEMPRE=0.05;
  var n=document.getElementById('n'),plan=1,nv=document.getElementById('nv');
  function fmt(v){return Math.round(v).toLocaleString('pt-PT')+' €'}
  function calc(){
@@ -293,8 +293,8 @@ footer{position:relative;z-index:1;text-align:center;color:var(--mute);font-size
   document.getElementById('b1').textContent=fmt(entry);
   document.getElementById('b2').textContent=fmt(monthly);
   document.getElementById('tot').textContent=fmt(entry+monthly);
-  document.getElementById('sub').textContent=(c*12)+' clientes no ano · plano '+['Inteligente','Pro','Tudo Tratado'][plan];
-  document.getElementById('rule').textContent='Comissão: '+(PCT_INST*100)+'% da instalação de cada cliente + '+(PCT_MES*100)+'% da mensalidade durante '+MESES+' meses + bónus de '+BONUS+' € ao 5.º cliente.';
+  document.getElementById('sub').textContent=(c*12)+' clientes no ano · plano '+['Inteligente','Pro','Tudo Tratado'][plan]+' · depois, mais '+fmt(c*12*MES[plan]*PCT_SEMPRE)+'/mês para sempre';
+  document.getElementById('rule').textContent='Comissão: '+(PCT_INST*100)+'% da instalação de cada cliente + '+(PCT_MES*100)+'% da mensalidade no 1.º ano + '+(PCT_SEMPRE*100)+'% para sempre + bónus de '+BONUS+' € ao 5.º cliente.';
  }
  n.addEventListener('input',calc);
  document.querySelectorAll('#plan button').forEach(function(b){b.onclick=function(){document.querySelectorAll('#plan button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');plan=+b.dataset.i;calc()}});
