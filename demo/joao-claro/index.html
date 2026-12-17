@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>João Claro · Prestígio &amp; Coleção · Proposta de site (demonstração)</title>
+<meta name="description" content="Proposta de site criada pelo Estúdio Ponte para João Claro. Demonstração, não é o site oficial.">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0b0c'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23d9b779' stroke-width='2'/%3E%3Cpath d='M11 16c1.6-2.4 3.4-2.4 5 0s3.4 2.4 5 0' fill='none' stroke='%23d9b779' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,300;1,9..144,400&family=Inter+Tight:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+ --bg:#0b0b0c;--bg2:#121214;--card:#161619;--line:rgba(255,255,255,.09);--line2:rgba(255,255,255,.16);
+ --ink:#f3efe7;--soft:#bdb6aa;--mute:#8a847a;--gold:#d9b779;--gold2:#f0d9a8;--wa:#25d366;
+ --serif:"Fraunces",Georgia,serif;--sans:"Inter Tight",system-ui,-apple-system,Segoe UI,sans-serif;
+ --ease:cubic-bezier(.2,.7,.1,1)
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.w{max-width:1320px;margin:0 auto;padding:0 32px}
+.serif{font-family:var(--serif);font-weight:300;letter-spacing:-.01em}
+.eyebrow{font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);font-weight:600}
+.gold{color:var(--gold)}
+::selection{background:var(--gold);color:#111}
+
+/* demo strip */
+.demo{position:relative;z-index:70;background:#1a1712;color:#e9dcc3;text-align:center;font-size:12.5px;padding:8px 16px;letter-spacing:.2px;border-bottom:1px solid rgba(217,183,121,.25)}
+.demo b{color:var(--gold2)}
+
+/* intro */
+#intro{position:fixed;inset:0;z-index:200;background:var(--bg);display:grid;place-items:center;transition:opacity 1s var(--ease),visibility 1s}
+#intro.out{opacity:0;visibility:hidden}
+#intro .m{display:flex;flex-direction:column;align-items:center;gap:22px}
+#intro svg{width:120px;height:60px}
+#intro svg circle,#intro svg path{fill:none;stroke:var(--gold);stroke-width:2.2;stroke-linecap:round;stroke-dasharray:200;stroke-dashoffset:200;animation:draw 1.3s var(--ease) forwards}
+#intro svg .c2{animation-delay:.25s}#intro svg .p1{animation-delay:.55s}#intro svg .p2{animation-delay:.75s}
+#intro .t{font-family:var(--serif);font-size:15px;letter-spacing:.5em;text-transform:uppercase;color:var(--soft);opacity:0;animation:fade 1s ease .9s forwards;padding-left:.5em}
+@keyframes draw{to{stroke-dashoffset:0}}@keyframes fade{to{opacity:1}}
+
+/* nav */
+header.nav{position:fixed;left:0;right:0;top:var(--demo-h,35px);z-index:60;transition:background .4s,backdrop-filter .4s,top .3s,border-color .4s;border-bottom:1px solid transparent}
+header.nav.solid{top:0;background:rgba(11,11,12,.78);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);border-color:var(--line)}
+.nav .w{display:flex;align-items:center;justify-content:space-between;height:78px;gap:20px}
+.logo{display:flex;align-items:center;gap:14px}
+.logo svg{width:58px;height:29px;flex:none}
+.logo svg *{fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round}
+.logo .n{font-family:var(--serif);font-size:19px;letter-spacing:.32em;text-transform:uppercase;line-height:1;font-weight:400}
+.logo .n b{font-weight:600}
+.logo .s{display:block;font-family:var(--sans);font-size:10px;letter-spacing:.38em;color:var(--gold);margin-top:6px;font-weight:500}
+.menu{display:flex;align-items:center;gap:34px;font-size:14px;color:var(--soft)}
+.menu a{position:relative;transition:color .3s}
+.menu a:after{content:"";position:absolute;left:0;right:100%;bottom:-6px;height:1px;background:var(--gold);transition:right .4s var(--ease)}
+@media(hover:hover){.menu a:hover{color:var(--ink)}.menu a:hover:after{right:0}}
+.tools{display:flex;align-items:center;gap:12px}
+.lang{display:flex;border:1px solid var(--line2);border-radius:999px;padding:3px;font-size:12px;font-weight:600;letter-spacing:.08em}
+.lang button{padding:6px 11px;border-radius:999px;color:var(--mute);transition:.3s}
+.lang button.on{background:var(--ink);color:#111}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:48px;padding:0 24px;border-radius:999px;font-size:14.5px;font-weight:600;letter-spacing:.01em;transition:transform .35s var(--ease),background .3s,box-shadow .3s,color .3s;white-space:nowrap}
+.btn svg{width:18px;height:18px;flex:none}
+.btn.gold{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#17130c;box-shadow:0 12px 40px -12px rgba(217,183,121,.55)}
+.btn.ghost{border:1px solid var(--line2);color:var(--ink);background:rgba(255,255,255,.03);backdrop-filter:blur(8px)}
+.btn.wa{background:var(--wa);color:#06280f}
+@media(hover:hover){.btn:hover{transform:translateY(-2px)}.btn.ghost:hover{background:rgba(255,255,255,.08)}}
+.navwa{height:42px;padding:0 18px;font-size:13.5px}
+.burger{display:none;width:44px;height:44px;border:1px solid var(--line2);border-radius:50%;place-items:center}
+.burger span{display:block;width:16px;height:1.5px;background:var(--ink);position:relative}
+.burger span:before,.burger span:after{content:"";position:absolute;left:0;width:16px;height:1.5px;background:var(--ink)}
+.burger span:before{top:-5px}.burger span:after{top:5px}
+.drawer{position:fixed;inset:0;z-index:90;background:rgba(11,11,12,.97);backdrop-filter:blur(10px);display:flex;flex-direction:column;justify-content:center;padding:40px 34px;gap:8px;opacity:0;visibility:hidden;transition:.45s var(--ease)}
+.drawer.on{opacity:1;visibility:visible}
+.drawer a{font-family:var(--serif);font-size:40px;font-weight:300;padding:6px 0;border-bottom:1px solid var(--line)}
+.drawer .x{position:absolute;top:22px;right:24px;width:44px;height:44px;border:1px solid var(--line2);border-radius:50%;font-size:22px}
+.drawer .row{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+
+/* hero */
+.hero{position:relative;height:100vh;height:100svh;min-height:640px;overflow:hidden;display:flex;align-items:flex-end}
+.slides{position:absolute;inset:0}
+.slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transform:scale(1.12);transition:opacity 1.8s ease,transform 9s linear}
+.slide.on{opacity:1;transform:scale(1)}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,12,.55) 0%,rgba(11,11,12,.1) 30%,rgba(11,11,12,.35) 62%,var(--bg) 100%),radial-gradient(120% 80% at 10% 100%,rgba(11,11,12,.85),transparent 60%)}
+.hero .w{position:relative;z-index:2;width:100%;padding-bottom:9vh}
+.hero h1{font-family:var(--serif);font-weight:300;font-size:clamp(44px,6.4vw,104px);line-height:.98;letter-spacing:-.025em}
+.hero h1 em{font-style:italic;color:var(--gold2)}
+.hero p.lead{max-width:520px;font-size:clamp(16px,1.35vw,19px);color:#d8d2c7;margin:26px 0 34px}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
+.hero .meta{position:absolute;right:32px;bottom:9vh;z-index:2;text-align:right;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--soft)}
+.hero .meta b{display:block;font-family:var(--serif);font-size:22px;letter-spacing:0;text-transform:none;color:var(--ink);font-weight:400;margin-top:4px}
+.dots{display:flex;gap:8px;margin-top:40px}
+.dots i{width:34px;height:2px;background:rgba(255,255,255,.22);position:relative;overflow:hidden}
+.dots i.on:after{content:"";position:absolute;inset:0;background:var(--gold);transform-origin:left;animation:bar 6s linear forwards}
+@keyframes bar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.reveal-h span{display:inline-block;opacity:0;transform:translateY(40px);filter:blur(6px);transition:1.1s var(--ease)}
+.ready .reveal-h span{opacity:1;transform:none;filter:none}
+
+/* marquee */
+.marq{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;white-space:nowrap;padding:20px 0;background:var(--bg)}
+.marq .tr{display:inline-flex;gap:56px;animation:mq 48s linear infinite;padding-right:56px}
+.marq span{font-family:var(--serif);font-size:24px;font-weight:300;color:var(--soft)}
+.marq span i{font-style:normal;color:var(--gold);margin-right:56px}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}
+.stats div{padding:46px 32px;border-right:1px solid var(--line)}
+.stats div:last-child{border-right:0}
+.stats b{display:block;font-family:var(--serif);font-weight:300;font-size:clamp(36px,4vw,58px);line-height:1}
+.stats span{display:block;color:var(--mute);font-size:13.5px;margin-top:12px}
+
+/* sections */
+section{position:relative}
+.sec{padding:130px 0}
+.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:54px;flex-wrap:wrap}
+.sh h2{font-family:var(--serif);font-weight:300;font-size:clamp(38px,5vw,72px);line-height:1.02;letter-spacing:-.02em;margin-top:16px}
+.sh h2 em{font-style:italic;color:var(--gold2)}
+.sh p{max-width:420px;color:var(--soft)}
+.rv{opacity:0;transform:translateY(34px);transition:1s var(--ease)}
+.rv.in{opacity:1;transform:none}
+
+/* featured */
+.feat{display:grid;grid-template-columns:1.35fr 1fr;gap:0;border:1px solid var(--line);border-radius:28px;overflow:hidden;background:var(--bg2)}
+.feat .ph{position:relative;min-height:560px;overflow:hidden}
+.feat .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.6s var(--ease)}
+@media(hover:hover){.feat:hover .ph img{transform:scale(1.04)}}
+.feat .ph .lab{position:absolute;left:22px;top:22px;background:rgba(11,11,12,.7);backdrop-filter:blur(10px);border:1px solid var(--line2);padding:8px 14px;border-radius:999px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold2)}
+.feat .tx{padding:56px 50px;display:flex;flex-direction:column;justify-content:center}
+.feat h3{font-family:var(--serif);font-weight:300;font-size:clamp(34px,3.4vw,52px);line-height:1.05;margin:14px 0 18px}
+.feat .d{color:var(--soft);margin-bottom:28px}
+.specs{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:30px}
+.specs div{padding:16px 0}
+.specs div+div{padding-left:18px;border-left:1px solid var(--line)}
+.specs span{display:block;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.specs b{font-weight:500;font-size:16px}
+.price{font-family:var(--serif);font-size:40px;font-weight:300;margin-bottom:24px}
+.feat .ctas{display:flex;gap:10px;flex-wrap:wrap}
+
+/* collection */
+.bar{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center;margin-bottom:34px;position:sticky;top:78px;z-index:20;padding:14px 0;background:linear-gradient(var(--bg) 70%,transparent)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{height:40px;padding:0 18px;border:1px solid var(--line2);border-radius:999px;font-size:13.5px;color:var(--soft);transition:.3s}
+.chip.on{background:var(--ink);color:#111;border-color:var(--ink)}
+@media(hover:hover){.chip:not(.on):hover{border-color:var(--gold);color:var(--ink)}}
+.sel{height:40px;border:1px solid var(--line2);border-radius:999px;background:transparent;color:var(--soft);padding:0 38px 0 18px;font:inherit;font-size:13.5px;appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23bdb6aa' stroke-width='1.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;cursor:pointer}
+.sel option{background:#161619}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.car{position:relative;border-radius:22px;overflow:hidden;background:var(--card);border:1px solid var(--line);cursor:pointer;transition:transform .6s var(--ease),border-color .4s,box-shadow .6s;text-align:left;width:100%}
+@media(hover:hover){.car:hover{transform:translateY(-6px);border-color:rgba(217,183,121,.45);box-shadow:0 40px 80px -40px rgba(0,0,0,.9)}}
+.car .im{position:relative;aspect-ratio:4/3;overflow:hidden;background:#1d1d21}
+.car .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .7s ease,transform 1.2s var(--ease)}
+.car .im img.b{opacity:0}
+@media(hover:hover){.car:hover .im img.a{transform:scale(1.05)}.car:hover .im img.b{opacity:1;transform:scale(1.05)}}
+.car .tag{position:absolute;left:14px;top:14px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;background:rgba(11,11,12,.72);backdrop-filter:blur(8px);padding:6px 11px;border-radius:999px;color:var(--gold2);border:1px solid var(--line)}
+.car .yr{position:absolute;right:14px;bottom:12px;font-family:var(--serif);font-size:56px;font-weight:300;line-height:1;color:rgba(255,255,255,.92);text-shadow:0 6px 30px rgba(0,0,0,.6)}
+.car .bd{padding:22px 22px 24px}
+.car h3{font-family:var(--serif);font-weight:400;font-size:23px;line-height:1.2}
+.car .ln{display:flex;gap:14px;color:var(--mute);font-size:13px;margin-top:8px;flex-wrap:wrap}
+.car .ft{display:flex;justify-content:space-between;align-items:center;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.car .pr{font-size:20px;font-weight:600;letter-spacing:-.01em}
+.car .go{font-size:13px;color:var(--gold);display:flex;align-items:center;gap:6px}
+.car .go svg{width:16px;height:16px;transition:transform .4s var(--ease)}
+@media(hover:hover){.car:hover .go svg{transform:translateX(4px)}}
+.empty{display:none;color:var(--mute);padding:40px 0;text-align:center}
+
+/* modal */
+.modal{position:fixed;inset:0;z-index:150;background:rgba(5,5,6,.82);backdrop-filter:blur(14px);display:flex;align-items:center;justify-content:center;padding:28px;opacity:0;visibility:hidden;transition:.45s var(--ease)}
+.modal.on{opacity:1;visibility:visible}
+.mbox{width:min(1180px,100%);max-height:calc(100vh - 56px);overflow:auto;background:var(--bg2);border:1px solid var(--line2);border-radius:28px;display:grid;grid-template-columns:1.3fr 1fr;transform:translateY(30px) scale(.98);transition:.6s var(--ease)}
+.modal.on .mbox{transform:none}
+.gal{position:relative;background:#000;min-height:520px}
+.gal .main{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .4s}
+.gal .th{position:absolute;left:16px;right:16px;bottom:16px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.gal .th::-webkit-scrollbar{display:none}
+.gal .th button{flex:none;width:76px;height:54px;border-radius:10px;overflow:hidden;border:2px solid transparent;opacity:.65;transition:.3s}
+.gal .th button.on{border-color:var(--gold);opacity:1}
+.gal .th img{width:100%;height:100%;object-fit:cover}
+.mtx{padding:44px 40px;display:flex;flex-direction:column}
+.mtx h3{font-family:var(--serif);font-weight:300;font-size:clamp(30px,3vw,42px);line-height:1.08;margin:12px 0 14px}
+.mtx .d{color:var(--soft);margin-bottom:24px;font-size:15.5px}
+.mtx .ctas{display:grid;gap:10px;margin-top:auto}
+.mtx .ctas .btn{width:100%}
+.close{position:absolute;right:16px;top:16px;z-index:3;width:46px;height:46px;border-radius:50%;background:rgba(11,11,12,.75);border:1px solid var(--line2);font-size:20px;display:grid;place-items:center}
+.mwrap{position:relative}
+.note{font-size:12.5px;color:var(--mute);margin-top:14px;text-align:center}
+
+/* story */
+.story{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.story .pic{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:4/5}
+.story .pic img{width:100%;height:100%;object-fit:cover}
+.story .pic .q{position:absolute;left:22px;right:22px;bottom:22px;background:rgba(11,11,12,.72);backdrop-filter:blur(12px);border:1px solid var(--line2);border-radius:18px;padding:20px 22px;font-family:var(--serif);font-style:italic;font-size:19px;line-height:1.4}
+.story h2{font-family:var(--serif);font-weight:300;font-size:clamp(38px,4.6vw,66px);line-height:1.04;letter-spacing:-.02em;margin:16px 0 24px}
+.story h2 em{font-style:italic;color:var(--gold2)}
+.story p{color:var(--soft);margin-bottom:16px;max-width:520px}
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:34px}
+.pillars div{border:1px solid var(--line);border-radius:18px;padding:20px}
+.pillars b{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+.pillars span{font-size:13.5px;color:var(--mute);line-height:1.5;display:block}
+
+/* services */
+.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.svc article{border:1px solid var(--line);border-radius:24px;padding:34px 30px;background:linear-gradient(180deg,rgba(255,255,255,.025),transparent);transition:border-color .4s,transform .6s var(--ease)}
+@media(hover:hover){.svc article:hover{border-color:rgba(217,183,121,.45);transform:translateY(-4px)}}
+.svc .n{font-family:var(--serif);font-size:15px;color:var(--gold)}
+.svc h3{font-family:var(--serif);font-weight:400;font-size:28px;margin:16px 0 12px;line-height:1.15}
+.svc p{color:var(--soft);font-size:15px}
+
+/* finder */
+.finder{border:1px solid var(--line2);border-radius:32px;padding:64px;background:radial-gradient(120% 140% at 100% 0%,rgba(217,183,121,.14),transparent 55%),var(--bg2);display:grid;grid-template-columns:1fr 1.1fr;gap:60px;align-items:center}
+.finder h2{font-family:var(--serif);font-weight:300;font-size:clamp(36px,4.2vw,60px);line-height:1.04;margin:16px 0 18px}
+.finder h2 em{font-style:italic;color:var(--gold2)}
+.finder p{color:var(--soft)}
+form.f{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.f label{display:block}
+.f label>span{display:block;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute);margin-bottom:7px}
+.f input,.f select{width:100%;height:52px;border-radius:14px;border:1px solid var(--line2);background:rgba(255,255,255,.03);color:var(--ink);padding:0 16px;font:inherit;font-size:15px;transition:border-color .3s}
+.f input:focus,.f select:focus{outline:none;border-color:var(--gold)}
+.f select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23bdb6aa' stroke-width='1.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center}
+.f select option{background:#161619}
+.f .full{grid-column:1/-1}
+.f .btn{width:100%;margin-top:6px}
+
+/* visit */
+.visit{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.vcard{border:1px solid var(--line);border-radius:24px;padding:36px}
+.vcard h3{font-family:var(--serif);font-weight:400;font-size:30px;margin:14px 0 18px}
+.vrow{display:flex;justify-content:space-between;gap:20px;padding:16px 0;border-top:1px solid var(--line);font-size:15px;align-items:center}
+.vrow span{color:var(--mute)}
+.vrow .cp{display:inline-flex;align-items:center;gap:8px;color:var(--ink);font-weight:500;cursor:pointer}
+.vrow .cp svg{width:15px;height:15px;color:var(--gold)}
+.map{border-radius:24px;overflow:hidden;position:relative;min-height:340px;border:1px dashed rgba(217,183,121,.45);background:repeating-linear-gradient(45deg,rgba(255,255,255,.02) 0 12px,transparent 12px 24px),#111113;display:grid;place-items:center;text-align:center;padding:30px}
+.map b{font-family:var(--serif);font-weight:400;font-size:24px;display:block;margin:12px 0 8px}
+.map p{color:var(--mute);font-size:14px;max-width:330px}
+.pin{width:54px;height:54px;border-radius:50%;margin:0 auto;display:grid;place-items:center;background:rgba(217,183,121,.12);border:1px solid rgba(217,183,121,.4)}
+.pin svg{width:22px;height:22px;color:var(--gold)}
+
+/* footer */
+footer{border-top:1px solid var(--line);padding:70px 0 120px;color:var(--mute);font-size:14px}
+footer .w{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px}
+footer h4{color:var(--ink);font-weight:600;font-size:13px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:16px}
+footer a{display:block;padding:4px 0;transition:color .3s}
+@media(hover:hover){footer a:hover{color:var(--ink)}}
+.legal{max-width:1320px;margin:50px auto 0;padding:24px 32px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:12.5px}
+
+/* floating wa */
+.fwa{position:fixed;right:22px;bottom:22px;z-index:80;width:62px;height:62px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 18px 40px -10px rgba(37,211,102,.6);transition:transform .4s var(--ease)}
+.fwa svg{width:30px;height:30px;color:#fff}
+.fwa:before{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--wa);opacity:.5;animation:ping 2.4s ease-out infinite}
+@keyframes ping{0%{transform:scale(.9);opacity:.6}100%{transform:scale(1.35);opacity:0}}
+@media(hover:hover){.fwa:hover{transform:scale(1.07)}}
+.toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,20px);z-index:300;background:var(--ink);color:#111;padding:12px 20px;border-radius:999px;font-size:14px;font-weight:600;opacity:0;transition:.4s var(--ease);pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* responsive */
+@media(max-width:1100px){
+ .grid{grid-template-columns:repeat(2,1fr)}
+ .feat{grid-template-columns:1fr}.feat .ph{min-height:420px}
+ .story{grid-template-columns:1fr;gap:50px}.story .pic{aspect-ratio:16/11}
+ .finder{grid-template-columns:1fr;gap:36px;padding:48px}
+ footer .w{grid-template-columns:1fr 1fr}
+ .menu{display:none}.burger{display:grid}
+}
+@media(max-width:760px){
+ .w{padding:0 20px}
+ .nav .w{height:66px}
+ .logo svg{width:46px}.logo .n{font-size:15px;letter-spacing:.26em}.logo .s{font-size:9px;letter-spacing:.3em}
+ .navwa,.lang{display:none}
+ .hero{min-height:600px}
+ .hero .w{padding-bottom:13vh}
+ .hero .meta{display:none}
+ .hero .eyebrow{letter-spacing:.18em;font-size:11px}
+ .hero .ctas .btn{flex:1 1 100%}
+ .stats{grid-template-columns:1fr 1fr}
+ .stats div{padding:30px 20px}
+ .stats div:nth-child(2){border-right:0}
+ .stats div:nth-child(-n+2){border-bottom:1px solid var(--line)}
+ .sec{padding:90px 0}
+ .sh{margin-bottom:34px}
+ .grid{grid-template-columns:1fr;gap:18px}
+ .bar{top:66px;margin-left:-20px;margin-right:-20px;padding:12px 20px}
+ .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;width:100%}
+ .chips::-webkit-scrollbar{display:none}
+ .chip{flex:none}
+ .feat .ph{min-height:300px}.feat .tx{padding:32px 24px}
+ .feat .ctas .btn{flex:1 1 100%}
+ .specs b{font-size:14.5px}
+ .modal{padding:0;align-items:flex-end}
+ .mbox{grid-template-columns:1fr;max-height:94vh;border-radius:26px 26px 0 0}
+ .gal{min-height:300px}
+ .mtx{padding:28px 22px 30px}
+ .pillars{grid-template-columns:1fr}
+ .svc{grid-template-columns:1fr}
+ .finder{padding:34px 22px;border-radius:26px}
+ form.f{grid-template-columns:1fr}
+ .visit{grid-template-columns:1fr}
+ .vcard{padding:28px 22px}
+ footer .w{grid-template-columns:1fr}
+ .marq span{font-size:19px}
+ .fwa{right:16px;bottom:16px;width:58px;height:58px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.reveal-h span{opacity:1;transform:none;filter:none}}
+</style>
+</head>
+<body>
+
+<div id="intro" aria-hidden="true"><div class="m">
+ <svg viewBox="0 0 120 60"><circle class="c1" cx="30" cy="30" r="24"/><circle class="c2" cx="90" cy="30" r="24"/><path class="p1" d="M17 30c4-7 9-7 13 0s9 7 13 0"/><path class="p2" d="M100 20a12 12 0 1 0 0 20"/></svg>
+ <div class="t">João Claro</div>
+</div></div>
+
+<div class="demo" id="demo">✨ <b>Demonstração</b> feita pelo Estúdio Ponte para mostrar como poderia ser o novo site do João Claro. Não é o site oficial.</div>
+
+<header class="nav" id="nav"><div class="w">
+ <a href="#top" class="logo" aria-label="João Claro">
+  <svg viewBox="0 0 120 60" aria-hidden="true"><circle cx="30" cy="30" r="24"/><circle cx="90" cy="30" r="24"/><path d="M17 30c4-7 9-7 13 0s9 7 13 0"/><path d="M100 20a12 12 0 1 0 0 20"/></svg>
+  <div><div class="n">João <b>Claro</b></div><span class="s" data-i="tag">PRESTÍGIO &amp; COLEÇÃO</span></div>
+ </a>
+ <nav class="menu">
+  <a href="#colecao" data-i="m1">Coleção</a><a href="#historia" data-i="m2">A casa</a><a href="#servicos" data-i="m3">Serviços</a><a href="#procuro" data-i="m4">Procuro um carro</a><a href="#visita" data-i="m5">Visita</a>
+ </nav>
+ <div class="tools">
+  <div class="lang" role="group" aria-label="Idioma"><button class="on" data-l="pt">PT</button><button data-l="en">EN</button></div>
+  <a class="btn wa navwa" data-wa="geral" href="#"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .3-3.4-.7-2.9-1.1-4.7-4.1-4.8-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.4 2.6 1.6.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3.1.2.1.8-.1 1.4z"/></svg>WhatsApp</a>
+  <button class="burger" id="burger" aria-label="Menu"><span></span></button>
+ </div>
+</div></header>
+
+<div class="drawer" id="drawer">
+ <button class="x" id="dx" aria-label="Fechar">×</button>
+ <a href="#colecao" data-i="m1">Coleção</a><a href="#historia" data-i="m2">A casa</a><a href="#servicos" data-i="m3">Serviços</a><a href="#procuro" data-i="m4">Procuro um carro</a><a href="#visita" data-i="m5">Visita</a>
+ <div class="row"><div class="lang" style="display:flex"><button class="on" data-l="pt">PT</button><button data-l="en">EN</button></div></div>
+</div>
+
+<main id="top">
+<section class="hero" id="hero">
+ <div class="slides" id="slides"></div>
+ <div class="w">
+  <span class="eyebrow" data-i="heroK">Clássicos e desportivos · Portugal</span>
+  <h1 class="reveal-h" id="h1"></h1>
+  <p class="lead" data-i="heroP">Automóveis e motos de coleção, escolhidos um a um, com história e documentação. Veja, pergunte e marque a sua visita.</p>
+  <div class="ctas">
+   <a href="#colecao" class="btn gold" data-i="heroB1">Ver a coleção</a>
+   <a href="#" class="btn ghost" data-wa="geral"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12a9 9 0 1 1-4-7.5L21 3l-1 4.5A9 9 0 0 1 21 12z"/></svg><span data-i="heroB2">Falar com o João</span></a>
+  </div>
+  <div class="dots" id="dots"></div>
+ </div>
+ <div class="meta" id="hmeta"></div>
+</section>
+
+<div class="marq" aria-hidden="true"><div class="tr" id="marq"></div></div>
+
+<div class="stats w" style="padding:0;max-width:none">
+ <div><b id="sN">18</b><span data-i="s1">viaturas em exposição</span></div>
+ <div><b id="sY">1959</b><span data-i="s2">o modelo mais antigo</span></div>
+ <div><b>12 + 6</b><span data-i="s3">automóveis e motos</span></div>
+ <div><b>PT · EN</b><span data-i="s4">atendimento em português e inglês</span></div>
+</div>
+
+<section class="sec"><div class="w">
+ <div class="sh rv"><div><span class="eyebrow" data-i="fK">Peça em destaque</span><h2 data-i="fT">A estrela <em>da semana</em></h2></div><p data-i="fP">Todas as semanas, um carro da coleção ganha destaque na página inicial e nas redes, para ser visto por quem procura exatamente isto.</p></div>
+ <article class="feat rv" id="feat"></article>
+</div></section>
+
+<section class="sec" id="colecao" style="padding-top:40px"><div class="w">
+ <div class="sh rv"><div><span class="eyebrow" data-i="cK">A coleção</span><h2 data-i="cT">Cada uma com <em>a sua história</em></h2></div><p data-i="cP">Toque em qualquer viatura para ver fotos, detalhes e falar connosco diretamente sobre ela.</p></div>
+ <div class="bar">
+  <div class="chips" id="chips"></div>
+  <select class="sel" id="sort" aria-label="Ordenar">
+   <option value="rec" data-i="o1">Mais recentes</option>
+   <option value="pa" data-i="o2">Preço: menor</option>
+   <option value="pd" data-i="o3">Preço: maior</option>
+   <option value="old" data-i="o4">Mais antigos</option>
+  </select>
+ </div>
+ <div class="grid" id="grid"></div>
+ <p class="empty" id="empty" data-i="emp">Nenhuma viatura nesta seleção. Diga-nos o que procura e encontramos por si.</p>
+</div></section>
+
+<section class="sec" id="historia" style="background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)"><div class="w story">
+ <div class="pic rv"><img id="storyImg" alt="" loading="lazy"><div class="q" data-i="q">Clássicos e desportivos, automóveis e motos de coleção.</div></div>
+ <div class="rv">
+  <span class="eyebrow" data-i="hK">A casa</span>
+  <h2 data-i="hT">Paixão por clássicos, <em>com rigor</em></h2>
+  <p data-i="hP1">Aqui entra a história do João Claro: como começou, quantos anos de experiência, que tipo de carros procura e porque é que os clientes voltam.</p>
+  <p data-i="hP2">Escrevemos este texto consigo numa conversa de 15 minutos. Fica com a sua voz, em português e inglês.</p>
+  <div class="pillars">
+   <div><b data-i="p1t">Escolhidos a dedo</b><span data-i="p1d">Cada viatura é vista, conduzida e verificada antes de entrar.</span></div>
+   <div><b data-i="p2t">Tudo às claras</b><span data-i="p2d">Fotos reais, quilómetros e estado explicados sem rodeios.</span></div>
+   <div><b data-i="p3t">Acompanhamento</b><span data-i="p3d">Da primeira mensagem à entrega, sempre a mesma pessoa.</span></div>
+  </div>
+ </div>
+</div></section>
+
+<section class="sec" id="servicos"><div class="w">
+ <div class="sh rv"><div><span class="eyebrow" data-i="vK">Serviços</span><h2 data-i="vT">Comprar, vender <em>ou encontrar</em></h2></div></div>
+ <div class="svc">
+  <article class="rv"><span class="n">01</span><h3 data-i="v1t">Comprar com confiança</h3><p data-i="v1d">Visita marcada à sua hora, toda a informação da viatura e apoio na documentação e transferência.</p></article>
+  <article class="rv"><span class="n">02</span><h3 data-i="v2t">Vender o seu clássico</h3><p data-i="v2d">Avaliamos o seu carro ou mota e apresentamo-lo a quem procura exatamente isso, aqui e lá fora.</p></article>
+  <article class="rv"><span class="n">03</span><h3 data-i="v3t">Procura personalizada</h3><p data-i="v3d">Diga-nos o modelo dos seus sonhos e o orçamento. Avisamos assim que encontrarmos o certo.</p></article>
+ </div>
+</div></section>
+
+<section class="sec" id="procuro" style="padding-top:20px"><div class="w">
+ <div class="finder rv">
+  <div><span class="eyebrow" data-i="pK">Procuro um carro</span><h2 data-i="pT">Ainda não está <em>na coleção?</em></h2><p data-i="pP">Deixe-nos o que procura. Recebe uma mensagem assim que surgir a viatura certa, antes de ser anunciada.</p></div>
+  <form class="f" id="ff">
+   <label><span data-i="l1">Marca</span><input id="fb" placeholder="Ex.: Porsche" required></label>
+   <label><span data-i="l2">Modelo / época</span><input id="fm" placeholder="Ex.: 911 dos anos 80"></label>
+   <label><span data-i="l3">Orçamento</span><select id="fo"><option>Até 20.000 €</option><option>20.000 – 50.000 €</option><option>50.000 – 100.000 €</option><option>Mais de 100.000 €</option></select></label>
+   <label><span data-i="l4">O seu nome</span><input id="fn" required autocomplete="name"></label>
+   <div class="full"><button class="btn gold" type="submit"><span data-i="l5">Enviar pelo WhatsApp</span></button></div>
+  </form>
+ </div>
+</div></section>
+
+<section class="sec" id="visita" style="padding-top:30px"><div class="w">
+ <div class="sh rv"><div><span class="eyebrow" data-i="xK">Visita</span><h2 data-i="xT">Venha ver <em>ao vivo</em></h2></div><p data-i="xP">Os clássicos vêem-se melhor pessoalmente. Marque a sua visita e temos a viatura pronta à sua espera.</p></div>
+ <div class="visit">
+  <div class="vcard rv">
+   <span class="eyebrow" data-i="xc">Contactos</span><h3>João Claro, Lda.</h3>
+   <div class="vrow"><span data-i="x1">Telemóvel</span><a href="tel:+351917555608" style="font-weight:500">+351 917 555 608</a></div>
+   <div class="vrow"><span>WhatsApp</span><a href="#" data-wa="visita" style="font-weight:500;color:var(--wa)" data-i="x2">Marcar visita →</a></div>
+   <div class="vrow"><span>Email</span><button class="cp" data-copy="joaoclaro.lda@gmail.com">joaoclaro.lda@gmail.com<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg></button></div>
+   <div class="vrow"><span data-i="x3">Horário</span><span style="color:var(--ink)" data-i="x4">Visitas por marcação</span></div>
+   <div class="vrow"><span data-i="x5">Redes</span><span style="display:flex;gap:16px"><a href="https://www.facebook.com/joaoclaro.prestigio.colecao" target="_blank" rel="noopener">Facebook</a><a href="https://www.instagram.com/joaoclaro.lda" target="_blank" rel="noopener">Instagram</a></span></div>
+  </div>
+  <div class="map rv"><div><div class="pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div><b data-i="mT">Aqui entra o mapa do stand</b><p data-i="mP">Com a morada, o botão “Como chegar” e a ligação ao Google Maps. O seu site atual ainda não mostra onde fica.</p></div></div>
+ </div>
+</div></section>
+</main>
+
+<footer><div class="w">
+ <div><a href="#top" class="logo" style="display:flex"><svg viewBox="0 0 120 60" aria-hidden="true"><circle cx="30" cy="30" r="24"/><circle cx="90" cy="30" r="24"/><path d="M17 30c4-7 9-7 13 0s9 7 13 0"/><path d="M100 20a12 12 0 1 0 0 20"/></svg><div><div class="n">João <b>Claro</b></div><span class="s" data-i="tag">PRESTÍGIO &amp; COLEÇÃO</span></div></a><p style="margin-top:20px;max-width:320px" data-i="fd">Viaturas clássicas e desportivas, automóveis e motos de coleção.</p></div>
+ <div><h4 data-i="f1">Coleção</h4><a href="#colecao" data-i="f1a">Automóveis</a><a href="#colecao" data-i="f1b">Motos</a><a href="#procuro" data-i="m4">Procuro um carro</a></div>
+ <div><h4 data-i="f2">A casa</h4><a href="#historia" data-i="m2">A casa</a><a href="#servicos" data-i="m3">Serviços</a><a href="#visita" data-i="m5">Visita</a></div>
+ <div><h4 data-i="f3">Informação</h4><a href="https://joaoclaro.com/politica-de-privacidade/" target="_blank" rel="noopener" data-i="f3a">Política de privacidade</a><a href="https://joaoclaro.com/resolucao-de-conflitos/" target="_blank" rel="noopener" data-i="f3b">Resolução de conflitos</a><a href="https://www.livroreclamacoes.pt" target="_blank" rel="noopener" data-i="f3c">Livro de reclamações</a></div>
+</div>
+<div class="legal"><span>© <span id="yr"></span> João Claro, Lda.</span><span data-i="cr">Proposta de site por Estúdio Ponte</span></div>
+</footer>
+
+<a class="fwa" href="#" data-wa="geral" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .3-3.4-.7-2.9-1.1-4.7-4.1-4.8-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.4 2.6 1.6.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3.1.2.1.8-.1 1.4z"/></svg></a>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="mwrap" style="width:min(1180px,100%)"><div class="mbox" id="mbox"></div></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+var U='https://joaoclaro.com/wp-content/uploads/';
+var WA='351917555608';
+// [tipo, nome, preço, ano, km, caixa, imagens, desc PT, desc EN]
+var V=[
+['c','Mercedes-Benz 230 SL “Pagoda”',95000,1965,85000,'m',['2026/06/20260615_190134-1024x768.jpg','2026/06/20260615_190126-768x576.jpg','2026/06/20260615_190115-768x576.jpg'],'Da lendária série “Pagoda” (W113), um dos desportivos de luxo mais icónicos da Mercedes. Excelente estado geral, cuidadosamente preservado.','From the legendary “Pagoda” series (W113), one of Mercedes’ most iconic luxury roadsters. Excellent overall condition, carefully preserved.'],
+['c','Alfa Romeo GT 1300 Junior “Scalino”',59000,1967,55000,'m',['2026/12/20261202_165129-1024x768.jpg','2026/12/20261202_165135-768x576.jpg','2026/12/20261202_165106-768x576.jpg','2026/12/20261202_165145-768x576.jpg','2026/12/20261202_165030-768x576.jpg'],'Primeira série com o raro tablier plano, a versão mais procurada. Restauro minucioso e 100% original.','First series with the rare flat dashboard, the most sought-after version. Meticulously restored and 100% original.'],
+['c','Citroën SM Injection Électronique',60000,1973,47000,'m',['2026/12/20261210_165748-1024x768.jpg','2026/12/20261210_165758-768x576.jpg','2026/12/20261210_165935-768x576.jpg'],'Um dos automóveis mais inovadores da história. Injeção eletrónica, nacional, apenas 47.000 km e excelente estado de conservação.','One of the most innovative cars ever made. Fuel injection, Portuguese-registered, only 47,000 km and in excellent condition.'],
+['c','Bentley Continental GT 6.0 W12',67000,2006,32000,'a',['2026/11/20261007_1733161-1024x743.jpg','2026/11/20261007_1733291-768x554.jpg','2026/11/20261007_1733421-768x555.jpg','2026/11/20261007_173409-768x576.jpg'],'O icónico W12 biturbo de 560 cv, com apenas 32.000 km. Estado de coleção.','The iconic 560 hp twin-turbo W12, with only 32,000 km. Collector condition.'],
+['c','BMW 850i',47000,1992,144000,'m',['2020/09/API_NCAUTO_17370752293550-0-1024x768.webp','2020/09/API_NCAUTO_17370752292570-0-768x576.webp','2020/09/API_NCAUTO_17370752293030-0-768x576.webp']],
+['c','Jaguar XJS 4.0 Convertible',42500,1996,215000,'a',['2025/06/API_NCAUTO_17139971783120-0-1024x768.webp','2025/06/API_NCAUTO_17139972206110-0-768x576.webp']],
+['c','Lancia Flaminia Coupé 2.5 V6',29000,1960,91000,'m',['2025/10/20250702_185754-1024x768.jpg','2025/10/20250702_185759-768x576.jpg','2025/10/20250702_185808-768x576.jpg']],
+['c','Peugeot 205 1.9 GTi',28500,1989,83000,'m',['2025/06/API_NCAUTO_17152079899330-0-1024x768.webp','2025/06/API_NCAUTO_17152080470650-0-768x576.webp','2025/06/API_NCAUTO_17152080442910-0-768x576.webp']],
+['c','BMW 323i E21',22000,1982,142000,'m',['2026/04/20260212_124539-1-1024x768.jpg','2026/04/20260420_174538-1-768x576.jpg']],
+['c','Jaguar XJ6 2.8',19000,1971,91000,'a',['2026/11/20260911_191200-1024x768.jpg','2026/11/20260911_191208-768x576.jpg','2026/11/20260911_191227-768x576.jpg']],
+['c','NSU Prinz',15000,1959,36000,'m',['2025/10/20251008_175156-1024x768.jpg','2025/10/20251008_175203-768x576.jpg','2025/10/20251008_175210-768x576.jpg']],
+['c','Lancia Kappa SW 2.0 20V LS',5500,2001,215000,'m',['2025/06/API_NCAUTO_17370757555920-1111-1024x768.webp','2025/06/API_NCAUTO_17370757551800-0-768x576.webp','2025/06/API_NCAUTO_17370757557380-0-768x576.webp']],
+['m','Yamaha RZV500 R',25000,1986,19000,'m',['2025/06/API_NCAUTO_17326629031420-0-1-768x576.webp']],
+['m','Kawasaki ZXR 750-R M2',25000,1996,14000,'m',['2025/06/API_NCAUTO_17326259253500-0-1024x768.webp','2025/06/API_NCAUTO_17326619305690-0-768x576.webp']],
+['m','Bimota SB-6',20000,1994,4500,'m',['2026/07/20260718_200352-1024x768.jpg','2026/07/20260718_200324-768x1024.jpg']],
+['m','Suzuki GSX-R 750',12500,1986,48000,'m',['2025/06/API_NCAUTO_17326622601800-0-1024x768.webp','2025/06/API_NCAUTO_17326622602800-0-768x576.webp']],
+['m','Kawasaki GPZ1000 RX',6800,1986,40000,'',['2026/05/20260506_165839-1-768x576.jpg','2026/05/20260506_165845-768x576.jpg']],
+['m','Honda Z50 Mini Trail',5500,1969,null,'',['2025/07/20250705_124302-1024x768.jpg','2025/07/20250705_124308-768x576.jpg']]
+].map(function(a,i){return {i:i,t:a[0],n:a[1],p:a[2],y:a[3],k:a[4],x:a[5],im:a[6].map(function(s){return U+s}),dp:a[7]||'',de:a[8]||''}});
+
+var T={
+pt:{tag:'PRESTÍGIO & COLEÇÃO',m1:'Coleção',m2:'A casa',m3:'Serviços',m4:'Procuro um carro',m5:'Visita',heroK:'Clássicos e desportivos · Portugal',h1:['Clássicos que','contam histórias.','<em>Prontos</em> para a próxima.'],heroP:'Automóveis e motos de coleção, escolhidos um a um, com história e documentação. Veja, pergunte e marque a sua visita.',heroB1:'Ver a coleção',heroB2:'Falar com o João',s1:'viaturas em exposição',s2:'o modelo mais antigo',s3:'automóveis e motos',s4:'atendimento em português e inglês',fK:'Peça em destaque',fT:'A estrela <em>da semana</em>',fP:'Todas as semanas, um carro da coleção ganha destaque na página inicial e nas redes, para ser visto por quem procura exatamente isto.',cK:'A coleção',cT:'Cada uma com <em>a sua história</em>',cP:'Toque em qualquer viatura para ver fotos, detalhes e falar connosco diretamente sobre ela.',o1:'Mais recentes',o2:'Preço: menor',o3:'Preço: maior',o4:'Mais antigos',emp:'Nenhuma viatura nesta seleção. Diga-nos o que procura e encontramos por si.',ch:['Todas','Automóveis','Motos','Anos 50–60','Anos 70–80','Anos 90+'],car:'Automóvel',mot:'Mota',see:'Ver detalhes',yr:'Ano',km:'Quilómetros',gb:'Caixa',man:'Manual',aut:'Automática',ask:'Perguntar no WhatsApp',vis:'Marcar visita para ver',more:'Pedir mais fotos ou vídeo',call:'Ligar agora',nt:'Resposta normalmente no próprio dia.',gen:'Viatura de coleção disponível para visita. Peça-nos fotos de detalhe, histórico e vídeo a trabalhar.',q:'Clássicos e desportivos, automóveis e motos de coleção.',hK:'A casa',hT:'Paixão por clássicos, <em>com rigor</em>',hP1:'Aqui entra a história do João Claro: como começou, quantos anos de experiência, que tipo de carros procura e porque é que os clientes voltam.',hP2:'Escrevemos este texto consigo numa conversa de 15 minutos. Fica com a sua voz, em português e inglês.',p1t:'Escolhidos a dedo',p1d:'Cada viatura é vista, conduzida e verificada antes de entrar.',p2t:'Tudo às claras',p2d:'Fotos reais, quilómetros e estado explicados sem rodeios.',p3t:'Acompanhamento',p3d:'Da primeira mensagem à entrega, sempre a mesma pessoa.',vK:'Serviços',vT:'Comprar, vender <em>ou encontrar</em>',v1t:'Comprar com confiança',v1d:'Visita marcada à sua hora, toda a informação da viatura e apoio na documentação e transferência.',v2t:'Vender o seu clássico',v2d:'Avaliamos o seu carro ou mota e apresentamo-lo a quem procura exatamente isso, aqui e lá fora.',v3t:'Procura personalizada',v3d:'Diga-nos o modelo dos seus sonhos e o orçamento. Avisamos assim que encontrarmos o certo.',pK:'Procuro um carro',pT:'Ainda não está <em>na coleção?</em>',pP:'Deixe-nos o que procura. Recebe uma mensagem assim que surgir a viatura certa, antes de ser anunciada.',l1:'Marca',l2:'Modelo / época',l3:'Orçamento',l4:'O seu nome',l5:'Enviar pelo WhatsApp',xK:'Visita',xT:'Venha ver <em>ao vivo</em>',xP:'Os clássicos vêem-se melhor pessoalmente. Marque a sua visita e temos a viatura pronta à sua espera.',xc:'Contactos',x1:'Telemóvel',x2:'Marcar visita →',x3:'Horário',x4:'Visitas por marcação',x5:'Redes',mT:'Aqui entra o mapa do stand',mP:'Com a morada, o botão “Como chegar” e a ligação ao Google Maps. O seu site atual ainda não mostra onde fica.',fd:'Viaturas clássicas e desportivas, automóveis e motos de coleção.',f1:'Coleção',f1a:'Automóveis',f1b:'Motos',f2:'A casa',f3:'Informação',f3a:'Política de privacidade',f3b:'Resolução de conflitos',f3c:'Livro de reclamações',cr:'Proposta de site por Estúdio Ponte',cp:'Email copiado',wG:'Olá João! Vi o vosso site e gostava de saber mais sobre a coleção.',wC:function(v){return 'Olá João! Tenho interesse no '+v.n+' ('+v.y+'), '+eur(v.p)+'. Ainda está disponível?'},wV:function(v){return 'Olá João! Gostava de marcar uma visita para ver o '+v.n+' ('+v.y+'). Que dias tem disponíveis?'},wM:function(v){return 'Olá João! Pode enviar-me mais fotos ou um vídeo do '+v.n+' ('+v.y+')?'},wVis:'Olá João! Gostava de marcar uma visita ao stand. Que dias tem disponíveis?',wF:function(b,m,o,n){return 'Olá João! Chamo-me '+n+'. Procuro um '+b+(m?' '+m:'')+', com orçamento '+o.toLowerCase()+'. Se encontrar, avise-me por favor.'},ph:['Ex.: Porsche','Ex.: 911 dos anos 80'],bud:['Até 20.000 €','20.000 – 50.000 €','50.000 – 100.000 €','Mais de 100.000 €'],marq:['Mercedes-Benz','Alfa Romeo','Citroën','Bentley','Jaguar','Lancia','BMW','Peugeot','NSU','Bimota','Kawasaki','Yamaha'],meta:'Em destaque'},
+en:{tag:'PRESTIGE & COLLECTION',m1:'Collection',m2:'About',m3:'Services',m4:'Car finder',m5:'Visit',heroK:'Classic & sports cars · Portugal',h1:['Classics that','tell a story.','<em>Ready</em> for the next one.'],heroP:'Collector cars and motorcycles, hand-picked one by one, with history and paperwork. Browse, ask and book your visit.',heroB1:'View the collection',heroB2:'Talk to João',s1:'vehicles on display',s2:'our oldest model',s3:'cars and motorcycles',s4:'service in Portuguese and English',fK:'Featured',fT:'Car <em>of the week</em>',fP:'Every week, one car from the collection is featured on the homepage and on social media, in front of people looking for exactly that.',cK:'The collection',cT:'Each with <em>its own story</em>',cP:'Tap any vehicle to see photos and details, and message us directly about it.',o1:'Newest',o2:'Price: low to high',o3:'Price: high to low',o4:'Oldest first',emp:'Nothing in this selection. Tell us what you are looking for and we will find it.',ch:['All','Cars','Motorcycles','1950s–60s','1970s–80s','1990s+'],car:'Car',mot:'Motorcycle',see:'View details',yr:'Year',km:'Mileage',gb:'Gearbox',man:'Manual',aut:'Automatic',ask:'Ask on WhatsApp',vis:'Book a viewing',more:'Request more photos or a video',call:'Call now',nt:'We usually reply the same day.',gen:'Collector vehicle available for viewing. Ask us for detail photos, history and a running video.',q:'Classic and sports vehicles, collector cars and motorcycles.',hK:'About',hT:'A passion for classics, <em>done properly</em>',hP1:'This is where João Claro’s story goes: how it started, years of experience, the cars he looks for and why clients come back.',hP2:'We write it with you in a 15-minute chat. Your voice, in Portuguese and English.',p1t:'Hand-picked',p1d:'Every vehicle is inspected and driven before it joins the collection.',p2t:'Fully transparent',p2d:'Real photos, real mileage and condition explained plainly.',p3t:'Personal service',p3d:'From the first message to delivery, always the same person.',vK:'Services',vT:'Buy, sell <em>or find</em>',v1t:'Buy with confidence',v1d:'Viewings at a time that suits you, full vehicle information and help with paperwork and transfer.',v2t:'Sell your classic',v2d:'We appraise your car or motorcycle and present it to buyers looking for exactly that, in Portugal and abroad.',v3t:'Personal search',v3d:'Tell us your dream model and budget. We will let you know as soon as we find the right one.',pK:'Car finder',pT:'Not in the <em>collection yet?</em>',pP:'Tell us what you are looking for. You will hear from us as soon as the right vehicle turns up, before it is listed.',l1:'Make',l2:'Model / era',l3:'Budget',l4:'Your name',l5:'Send via WhatsApp',xK:'Visit',xT:'See it <em>in person</em>',xP:'Classics are best seen in person. Book your visit and the car will be ready for you.',xc:'Contact',x1:'Mobile',x2:'Book a visit →',x3:'Opening hours',x4:'Visits by appointment',x5:'Social',mT:'The showroom map goes here',mP:'With the address, a “Get directions” button and a Google Maps link. Your current site does not show where you are yet.',fd:'Classic and sports vehicles, collector cars and motorcycles.',f1:'Collection',f1a:'Cars',f1b:'Motorcycles',f2:'About',f3:'Information',f3a:'Privacy policy',f3b:'Dispute resolution',f3c:'Complaints book',cr:'Website proposal by Estúdio Ponte',cp:'Email copied',wG:'Hello João! I saw your website and would like to know more about the collection.',wC:function(v){return 'Hello João! I am interested in the '+v.n+' ('+v.y+'), '+eur(v.p)+'. Is it still available?'},wV:function(v){return 'Hello João! I would like to book a viewing of the '+v.n+' ('+v.y+'). Which days are available?'},wM:function(v){return 'Hello João! Could you send me more photos or a video of the '+v.n+' ('+v.y+')?'},wVis:'Hello João! I would like to book a visit to the showroom. Which days are available?',wF:function(b,m,o,n){return 'Hello João! My name is '+n+'. I am looking for a '+b+(m?' '+m:'')+', budget '+o+'. Please let me know if you find one.'},ph:['E.g. Porsche','E.g. 1980s 911'],bud:['Up to €20,000','€20,000 – 50,000','€50,000 – 100,000','Over €100,000'],marq:['Mercedes-Benz','Alfa Romeo','Citroën','Bentley','Jaguar','Lancia','BMW','Peugeot','NSU','Bimota','Kawasaki','Yamaha'],meta:'Featured'}
+};
+var L='pt',s=null;try{s=localStorage.getItem('jc-lang');if(s==='en'||s==='pt')L=s}catch(e){}
+if(/^en/i.test(navigator.language||'')&&!s)L='en';
+function t(k){return T[L][k]}
+function eur(p){return L==='en'?'€'+p.toLocaleString('en-GB'):p.toLocaleString('pt-PT').replace(/\u202f|\s/g,'.')+' €'}
+function kmf(k){return k==null?'—':(L==='en'?k.toLocaleString('en-GB'):k.toLocaleString('pt-PT').replace(/\u202f|\s/g,'.'))+' km'}
+function wa(msg){return 'https://wa.me/'+WA+'?text='+encodeURIComponent(msg)}
+function gx(v){return v.x==='a'?t('aut'):v.x==='m'?t('man'):'—'}
+var ICO_WA='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .3-3.4-.7-2.9-1.1-4.7-4.1-4.8-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.4 2.6 1.6.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3.1.2.1.8-.1 1.4z"/></svg>';
+var ARR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+
+/* hero */
+var HS=[U+'2025/07/banner1.webp',U+'2026/06/20260615_190134-1024x768.jpg',U+'2026/12/20261202_165129-1024x768.jpg',U+'2026/11/20261007_1733161-1024x743.jpg'];
+var HN=['','Mercedes-Benz 230 SL · 1965','Alfa Romeo GT 1300 Junior · 1967','Bentley Continental GT · 2006'];
+var slides=document.getElementById('slides'),dots=document.getElementById('dots'),hm=document.getElementById('hmeta'),cur=0,timer;
+HS.forEach(function(s,i){var d=document.createElement('div');d.className='slide';d.style.backgroundImage='url("'+s+'")';slides.appendChild(d);var b=document.createElement('i');dots.appendChild(b)});
+function show(i){var S=slides.children,D=dots.children;for(var k=0;k<S.length;k++){S[k].classList.toggle('on',k===i);D[k].classList.toggle('on',k===i)}cur=i;hm.innerHTML=HN[i]?t('meta')+'<b>'+HN[i]+'</b>':'';}
+function loop(){clearInterval(timer);timer=setInterval(function(){show((cur+1)%HS.length)},6000)}
+
+function h1(){var el=document.getElementById('h1');el.innerHTML=t('h1').map(function(l,i){return '<span style="transition-delay:'+(0.15+i*0.14)+'s">'+l+'</span>'}).join('<br>')}
+
+/* marquee */
+function marq(){var m=t('marq'),h=m.map(function(x){return '<span><i>◦</i>'+x+'</span>'}).join('');document.getElementById('marq').innerHTML=h+h}
+
+/* featured */
+function feat(){var v=V[0];document.getElementById('feat').innerHTML='<div class="ph"><img src="'+v.im[0]+'" alt="'+v.n+'" loading="lazy"><span class="lab">'+v.y+'</span></div><div class="tx"><span class="eyebrow">'+t('car')+' · '+v.y+'</span><h3>'+v.n+'</h3><p class="d">'+(L==='en'?v.de:v.dp)+'</p><div class="specs"><div><span>'+t('yr')+'</span><b>'+v.y+'</b></div><div><span>'+t('km')+'</span><b>'+kmf(v.k)+'</b></div><div><span>'+t('gb')+'</span><b>'+gx(v)+'</b></div></div><div class="price">'+eur(v.p)+'</div><div class="ctas"><a class="btn wa" target="_blank" rel="noopener" href="'+wa(t('wC')(v))+'">'+ICO_WA+t('ask')+'</a><button class="btn ghost" data-open="0">'+t('see')+'</button></div></div>'}
+
+/* collection */
+var F=0,SO='rec';
+function chips(){document.getElementById('chips').innerHTML=t('ch').map(function(c,i){return '<button class="chip'+(i===F?' on':'')+'" data-f="'+i+'">'+c+'</button>'}).join('')}
+function pass(v){if(F===1)return v.t==='c';if(F===2)return v.t==='m';if(F===3)return v.y<1970;if(F===4)return v.y>=1970&&v.y<1990;if(F===5)return v.y>=1990;return true}
+function grid(){var a=V.filter(pass).slice();
+ if(SO==='pa')a.sort(function(x,y){return x.p-y.p});else if(SO==='pd')a.sort(function(x,y){return y.p-x.p});else if(SO==='old')a.sort(function(x,y){return x.y-y.y});
+ var g=document.getElementById('grid');
+ g.innerHTML=a.map(function(v){return '<button class="car rv" data-open="'+v.i+'"><div class="im"><img class="a" src="'+v.im[0]+'" alt="'+v.n+'" loading="lazy">'+(v.im[1]?'<img class="b" src="'+v.im[1]+'" alt="" loading="lazy">':'')+'<span class="tag">'+(v.t==='c'?t('car'):t('mot'))+'</span><span class="yr">'+v.y+'</span></div><div class="bd"><h3>'+v.n+'</h3><div class="ln"><span>'+kmf(v.k)+'</span><span>'+gx(v)+'</span></div><div class="ft"><span class="pr">'+eur(v.p)+'</span><span class="go">'+t('see')+ARR+'</span></div></div></button>'}).join('');
+ document.getElementById('empty').style.display=a.length?'none':'block';
+ observe(g.querySelectorAll('.rv'));}
+
+/* modal */
+var M=document.getElementById('modal'),MB=document.getElementById('mbox');
+function openCar(i){var v=V[i];var d=(L==='en'?v.de:v.dp)||t('gen');
+ MB.innerHTML='<div class="gal"><img class="main" id="gm" src="'+v.im[0]+'" alt="'+v.n+'"><button class="close" id="mc" aria-label="Fechar">×</button><div class="th">'+v.im.map(function(s,k){return '<button data-g="'+k+'"'+(k===0?' class="on"':'')+'><img src="'+s+'" alt="" loading="lazy"></button>'}).join('')+'</div></div><div class="mtx"><span class="eyebrow">'+(v.t==='c'?t('car'):t('mot'))+' · '+v.y+'</span><h3>'+v.n+'</h3><p class="d">'+d+'</p><div class="specs"><div><span>'+t('yr')+'</span><b>'+v.y+'</b></div><div><span>'+t('km')+'</span><b>'+kmf(v.k)+'</b></div><div><span>'+t('gb')+'</span><b>'+gx(v)+'</b></div></div><div class="price">'+eur(v.p)+'</div><div class="ctas"><a class="btn wa" target="_blank" rel="noopener" href="'+wa(t('wC')(v))+'">'+ICO_WA+t('ask')+'</a><a class="btn gold" target="_blank" rel="noopener" href="'+wa(t('wV')(v))+'">'+t('vis')+'</a><a class="btn ghost" target="_blank" rel="noopener" href="'+wa(t('wM')(v))+'">'+t('more')+'</a><a class="btn ghost" href="tel:+351917555608">'+t('call')+' · +351 917 555 608</a></div><p class="note">'+t('nt')+'</p></div>';
+ M.classList.add('on');document.body.style.overflow='hidden';
+ MB.querySelectorAll('[data-g]').forEach(function(b){b.onclick=function(){var gm=document.getElementById('gm');gm.style.opacity=0;setTimeout(function(){gm.src=v.im[+b.dataset.g];gm.style.opacity=1},180);MB.querySelectorAll('[data-g]').forEach(function(x){x.classList.toggle('on',x===b)})}});
+ document.getElementById('mc').onclick=closeCar;}
+function closeCar(){M.classList.remove('on');document.body.style.overflow=''}
+M.addEventListener('click',function(e){if(e.target===M||e.target.classList.contains('mwrap'))closeCar()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeCar()});
+document.addEventListener('click',function(e){var o=e.target.closest('[data-open]');if(o){e.preventDefault();openCar(+o.dataset.open)}
+ var c=e.target.closest('.chip');if(c){F=+c.dataset.f;chips();grid()}
+ var l=e.target.closest('[data-l]');if(l){setLang(l.dataset.l)}
+ var w=e.target.closest('[data-wa]');if(w){e.preventDefault();window.open(wa(w.dataset.wa==='visita'?t('wVis'):t('wG')),'_blank','noopener')}
+ var cp=e.target.closest('[data-copy]');if(cp){var v=cp.dataset.copy;(navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).catch(function(){var ta=document.createElement('textarea');ta.value=v;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(x){}ta.remove()}).finally(function(){toast(t('cp'))})}
+ var dl=e.target.closest('.drawer a');if(dl)drawer(false);
+});
+document.getElementById('sort').onchange=function(){SO=this.value;grid()};
+function toast(m){var x=document.getElementById('toast');x.textContent=m;x.classList.add('on');setTimeout(function(){x.classList.remove('on')},1800)}
+
+/* finder */
+document.getElementById('ff').onsubmit=function(e){e.preventDefault();var b=document.getElementById('fb').value.trim(),m=document.getElementById('fm').value.trim(),o=document.getElementById('fo').value,n=document.getElementById('fn').value.trim();window.open(wa(t('wF')(b,m,o,n)),'_blank','noopener')};
+
+/* i18n */
+function setLang(l){L=l;try{localStorage.setItem('jc-lang',l)}catch(e){}document.documentElement.lang=l==='en'?'en':'pt-PT';
+ document.querySelectorAll('[data-l]').forEach(function(b){b.classList.toggle('on',b.dataset.l===l)});
+ document.querySelectorAll('[data-i]').forEach(function(el){var v=T[l][el.dataset.i];if(typeof v==='string')el.innerHTML=v});
+ var ph=t('ph');document.getElementById('fb').placeholder=ph[0];document.getElementById('fm').placeholder=ph[1];
+ var fo=document.getElementById('fo');t('bud').forEach(function(x,i){fo.options[i].textContent=x;fo.options[i].value=x});
+ h1();marq();feat();chips();grid();show(cur);
+}
+
+/* nav */
+var nav=document.getElementById('nav'),demo=document.getElementById('demo');
+function onScroll(){var dh=demo.offsetHeight;document.documentElement.style.setProperty('--demo-h',Math.max(0,dh-scrollY)+'px');nav.classList.toggle('solid',scrollY>dh+40)}
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);
+var dr=document.getElementById('drawer');function drawer(on){dr.classList.toggle('on',on);document.body.style.overflow=on?'hidden':''}
+document.getElementById('burger').onclick=function(){drawer(true)};document.getElementById('dx').onclick=function(){drawer(false)};
+
+/* reveal */
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.08,rootMargin:'0px 0px -40px 0px'});
+function observe(list){list.forEach(function(e){io.observe(e)})}
+
+document.getElementById('storyImg').src=U+'2025/07/banner4.webp';
+document.getElementById('yr').textContent=new Date().getFullYear();
+document.getElementById('sN').textContent=V.length;
+document.getElementById('sY').textContent=Math.min.apply(null,V.map(function(v){return v.y}));
+setLang(L);show(0);loop();onScroll();observe(document.querySelectorAll('.rv'));
+var intro=document.getElementById('intro');
+function go(){intro.classList.add('out');document.body.classList.add('ready')}
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)go();else setTimeout(go,1900);
+})();
+</script>
+</body>
+</html>
