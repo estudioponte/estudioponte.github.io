@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quanto está a perder sem resposta automática? · Calculadora · Estúdio Ponte</title>
+<meta name="description" content="Calculadora grátis: descubra quanto dinheiro o seu negócio perde por mês com mensagens e chamadas sem resposta fora de horas.">
+<link rel="canonical" href="https://estudioponte.pt/calculadora/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Quanto está a perder sem resposta automática? · Calculadora · Estúdio Ponte">
+<meta property="og:description" content="Calculadora grátis: descubra quanto dinheiro o seu negócio perde por mês com mensagens e chamadas sem resposta fora de horas.">
+<meta property="og:url" content="https://estudioponte.pt/calculadora/">
+<meta property="og:locale" content="pt_PT">
+<meta name="theme-color" content="#0d0e14">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Crect width='400' height='300' rx='60' fill='%230d0e14'/%3E%3Ccircle cx='318' cy='62' r='22' fill='%23ff6a3d'/%3E%3Cpath d='M40 170 Q200 -30 360 170' fill='none' stroke='%232443ff' stroke-width='26' stroke-linecap='round'/%3E%3Cpath d='M40 200 Q200 380 360 200' fill='none' stroke='%232443ff' stroke-width='18' stroke-linecap='round' opacity='.45'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Calculadora de clientes perdidos", "url": "https://estudioponte.pt/calculadora/", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "provider": {"@type": "ProfessionalService", "name": "Estúdio Ponte", "url": "https://estudioponte.pt/"}}</script>
+<style>
+:root{--bg:#0d0e14;--bg2:#14151d;--card:#191a24;--ink:#f1eee8;--soft:#c4c0b8;--mute:#9b978f;--cob:#2443ff;--cob2:#7d93ff;--sun:#ff6a3d;--line:#2a2c3a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Unbounded,Inter,sans-serif;margin:0;line-height:1.2;font-weight:700;letter-spacing:-.01em}
+h1{font-size:clamp(32px,5.2vw,58px)}
+h2{font-size:clamp(26px,3.6vw,40px)}
+h3{font-size:19px}
+p{margin:0}
+a{color:inherit}
+em{font-style:normal;color:var(--sun)}
+.wrap{max-width:1140px;margin:auto;padding:0 22px}
+.kicker{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--cob2);font-weight:600;margin-bottom:14px}
+.lead{color:var(--soft);font-size:clamp(17px,1.9vw,20px);max-width:58ch;margin-top:18px}
+section{padding:90px 0}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 24px;border-radius:999px;font-weight:600;text-decoration:none;transition:transform .2s,background .2s;border:0;font-size:16px;cursor:pointer;font-family:inherit}
+.btn:hover{transform:translateY(-2px)}
+.btn.main{background:var(--cob);color:#fff}.btn.main:hover{background:#3a56ff}
+.btn.ghost{border:1.5px solid var(--line);color:var(--ink);background:transparent}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}.reveal.on{opacity:1;transform:none}
+nav{position:sticky;top:0;z-index:20;background:rgba(13,14,20,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:14px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 18px Unbounded,Inter,sans-serif;white-space:nowrap}
+.brand svg{width:40px;height:30px;flex:none}.brand span{color:var(--cob2)}
+nav .btn{padding:11px 18px;font-size:15px;white-space:nowrap}
+.crumbs{font-size:14px;color:var(--mute);padding-top:26px}.crumbs a{color:var(--soft);text-decoration:none}
+.hero{padding:40px 0 80px;position:relative}
+.hero::before{content:"";position:absolute;inset:-80px 0 0;background:radial-gradient(560px 380px at 88% 10%,rgba(36,67,255,.35),transparent 70%),radial-gradient(420px 320px at 0% 90%,rgba(255,106,61,.18),transparent 70%);z-index:-1;pointer-events:none}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.price-chip{display:inline-block;line-height:1.5;margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px 16px;font-size:15px;color:var(--soft)}.price-chip b{color:var(--ink)}
+.phone{width:300px;max-width:100%;margin:0 auto;aspect-ratio:300/600;border-radius:36px;background:#000;padding:9px;box-shadow:0 40px 90px -30px rgba(36,67,255,.55),0 0 0 1.5px #2a2f45;position:relative}
+.phone .scr{width:100%;height:100%;border-radius:28px;overflow:hidden;position:relative;background:#fff}
+.phone iframe{border:0;width:375px;height:732px;transform:scale(.7627);transform-origin:0 0;position:absolute;left:0;top:0}
+.phone .lbl{position:absolute;bottom:-38px;left:0;right:0;text-align:center;font-size:14px;color:var(--mute)}
+.phone .lbl a{color:var(--cob2)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:36px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:36px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px}
+.card .ic{font-size:28px;margin-bottom:12px}
+.card p{color:var(--soft);font-size:16px;margin-top:8px}
+.pain{border-left:3px solid var(--sun)}
+.alt{background:var(--bg2)}
+.faq{margin-top:30px;display:grid;gap:12px;max-width:860px}
+details{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 22px}
+summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::after{content:"+";color:var(--cob2);font-size:22px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{color:var(--soft);margin-top:12px;font-size:16.5px}
+.band{background:linear-gradient(135deg,#1a2bd6,#2443ff 55%,#5468ff);border-radius:28px;padding:44px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.band h2{font-size:clamp(24px,3vw,34px)}
+.band p{color:#dfe3ff;margin-top:8px}
+.band .btn.main{background:#fff;color:#1a2bd6}
+.mail{background:none;border:0;color:var(--cob2);font:600 16px Inter;cursor:pointer;padding:0;border-bottom:1px dashed var(--cob2)}
+.others{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.others a{border:1px solid var(--line);border-radius:999px;padding:8px 15px;text-decoration:none;color:var(--soft);font-size:15px}
+.others a:hover{border-color:var(--cob2);color:var(--ink)}
+footer{border-top:1px solid var(--line);padding:34px 0;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer a{color:var(--soft);text-decoration:none}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:var(--card);border:1px solid var(--line);color:var(--ink);padding:12px 18px;border-radius:12px;font-weight:600;transition:transform .35s,opacity .35s;z-index:50;opacity:0;pointer-events:none}.toast.on{transform:translate(-50%,0);opacity:1}
+@media (max-width:900px){.hero .wrap{grid-template-columns:1fr}.phone{margin-top:20px;width:270px}.grid3,.grid2{grid-template-columns:1fr}section{padding:64px 0}.band{padding:30px}}
+@media (max-width:480px){.brand{font-size:15px;gap:7px}.brand svg{width:32px;height:24px}nav .btn{padding:9px 13px;font-size:13.5px}h1{font-size:30px}.btn{padding:14px 20px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}.reveal{opacity:1;transform:none}}
+
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:34px;align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:28px}
+label.f{display:block;font-weight:600;margin:0 0 8px}
+.f small{display:block;color:var(--mute);font-weight:400;font-size:14px}
+select{width:100%;background:var(--bg2);color:var(--ink);border:1.5px solid var(--line);border-radius:14px;padding:13px 14px;font:16px Inter;margin-bottom:24px}
+.rng{margin-bottom:26px}
+.rng .top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.rng output{font:700 22px Unbounded,Inter,sans-serif;color:var(--cob2);white-space:nowrap}
+input[type=range]{width:100%;margin-top:10px;accent-color:var(--cob);height:28px}
+.res{position:sticky;top:90px;text-align:center;background:radial-gradient(400px 260px at 50% 0%,rgba(255,106,61,.22),transparent 70%),var(--card)}
+.res .big{font:700 clamp(44px,7vw,72px)/1 Unbounded,Inter,sans-serif;color:var(--sun);margin:14px 0 6px;letter-spacing:-.03em}
+.res .per{color:var(--soft)}
+.res .yr{margin-top:18px;font-size:17px;color:var(--soft)}.res .yr b{color:var(--ink)}
+.meter{height:14px;background:var(--bg2);border-radius:999px;overflow:hidden;margin:22px 0 8px;border:1px solid var(--line)}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--sun),#ffb03d);border-radius:999px;transition:width .5s cubic-bezier(.2,.9,.3,1)}
+.cmp{font-size:15px;color:var(--mute)}
+.roi{margin-top:20px;background:rgba(36,67,255,.14);border:1px solid rgba(125,147,255,.4);border-radius:16px;padding:16px;font-size:16px}
+.roi b{color:var(--cob2)}
+.res .btn{margin-top:22px;width:100%;justify-content:center}
+.note{font-size:13.5px;color:var(--mute);margin-top:16px}
+@media (max-width:900px){.calc{grid-template-columns:1fr}.res{position:static}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a class="brand" href="/" aria-label="Estúdio Ponte, início"><svg viewBox="0 0 400 300" aria-hidden="true"><circle cx="318" cy="52" r="20" fill="#ff6a3d"/><path d="M40 160 Q200 -40 360 160" fill="none" stroke="#2443ff" stroke-width="26" stroke-linecap="round"/><path d="M18 160 H382" stroke="#f1eee8" stroke-width="18" stroke-linecap="round"/><path d="M40 190 Q200 370 360 190" fill="none" stroke="#2443ff" stroke-width="18" stroke-linecap="round" opacity=".45"/></svg>estúdio<span>/</span>ponte</a><a class="btn main" href="/diagnostico/">Diagnóstico grátis</a></div></nav>
+
+<div class="wrap crumbs"><a href="/">Estúdio Ponte</a> › Calculadora</div>
+<header class="hero" style="padding-bottom:40px"><div class="wrap" style="display:block">
+ <div class="kicker">Calculadora grátis · 30 segundos</div>
+ <h1>Quanto dinheiro está a <em>perder</em> sem resposta automática?</h1>
+ <p class="lead">Todas as mensagens e chamadas que ficam sem resposta à noite, ao fim de semana ou durante o trabalho são clientes que vão à concorrência. Mexa nos valores e veja o número.</p>
+</div></header>
+<section style="padding-top:0"><div class="wrap">
+ <div class="calc">
+  <div class="panel">
+   <label class="f" for="sec">O seu negócio</label>
+   <select id="sec"><option value="restaurante">Restaurante</option><option value="oficina">Oficina</option><option value="ginasio">Ginásio</option><option value="cabeleireiro">Cabeleireiro e estética</option><option value="pastelaria">Pastelaria e padaria</option><option value="imobiliario">Imobiliária e construção</option><option value="outro">Outro negócio</option></select>
+   <div class="rng"><div class="top"><label class="f" for="msg">Mensagens ou chamadas sem resposta por semana<small>Fora de horas, ao fim de semana ou com as mãos ocupadas</small></label><output id="o_msg"></output></div><input type="range" id="msg" min="0" max="60" step="1"></div>
+   <div class="rng"><div class="top"><label class="f" for="pct">Quantas dessas virariam cliente<small>Se tivessem resposta na hora</small></label><output id="o_pct"></output></div><input type="range" id="pct" min="1" max="80" step="1"></div>
+   <div class="rng"><div class="top"><label class="f" for="val">Valor médio de cada cliente<small>Uma refeição, uma revisão, uma mensalidade…</small></label><output id="o_val"></output></div><input type="range" id="val" min="5" max="3000" step="5"></div>
+  </div>
+  <div class="panel res" aria-live="polite">
+   <div class="kicker" style="margin:0">Está a perder cerca de</div>
+   <div class="big" id="big">0 €</div>
+   <div class="per">por mês</div>
+   <div class="meter"><i id="bar"></i></div>
+   <div class="cmp" id="cmp"></div>
+   <div class="yr">Num ano: <b id="year">0 €</b></div>
+   <div class="roi" id="roi"></div>
+   <a class="btn main" href="/diagnostico/">Quero parar de perder clientes →</a>
+   <p class="note">Estimativa simples: mensagens por semana × 4,3 semanas × percentagem que viraria cliente × valor médio. Ajuste os valores à realidade do seu negócio. Dúvidas? <button class="mail" type="button">contacto@estudioponte.pt</button></p>
+  </div>
+ </div>
+</div></section>
+<footer><div class="wrap"><span>© <span id="yr">2026</span> Estúdio Ponte · Sites, redes e WhatsApp para negócios de língua portuguesa</span><span><a href="/">Início</a> · <a href="/calculadora/">Calculadora</a> · <a href="/diagnostico/">Diagnóstico grátis</a></span></div></footer>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+function toast(m){const e=document.getElementById('toast');e.textContent=m;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2600)}
+document.querySelectorAll('.mail').forEach(b=>b.addEventListener('click',()=>{const a='contacto@estudioponte.pt';(navigator.clipboard?navigator.clipboard.writeText(a):Promise.reject()).then(()=>toast('Email copiado ✓ '+a),()=>toast(a))}));
+document.getElementById('yr').textContent=new Date().getFullYear();
+
+const S={"restaurante": ["Restaurante", 8, 35, 30], "oficina": ["Oficina", 5, 150, 30], "ginasio": ["Ginásio", 6, 180, 20], "cabeleireiro": ["Cabeleireiro e estética", 8, 30, 40], "pastelaria": ["Pastelaria e padaria", 8, 20, 40], "imobiliario": ["Imobiliária e construção", 4, 1500, 3], "outro": ["Outro negócio", 6, 60, 25]};const $=id=>document.getElementById(id);
+const eur=n=>new Intl.NumberFormat('pt-PT',{maximumFractionDigits:0}).format(Math.round(n))+' €';
+let shown=0,raf;
+function anim(to){cancelAnimationFrame(raf);const from=shown,t0=performance.now();const step=t=>{const k=Math.min(1,(t-t0)/600),e=1-Math.pow(1-k,3);shown=from+(to-from)*e;$('big').textContent=eur(shown);if(k<1)raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step)}
+function calc(){const m=+$('msg').value,p=+$('pct').value,v=+$('val').value;
+ $('o_msg').textContent=m;$('o_pct').textContent=p+'%';$('o_val').textContent=eur(v);
+ const lost=m*4.33*(p/100)*v;anim(lost);$('year').textContent=eur(lost*12);
+ $('bar').style.width=Math.min(100,lost/2000*100)+'%';
+ const clients=m*4.33*(p/100);$('cmp').textContent='≈ '+(clients<10?clients.toFixed(1).replace('.',','):Math.round(clients))+' clientes por mês que vão à concorrência';
+ const r=lost/29;$('roi').innerHTML=lost<29?'Com estes valores, a perda é pequena. Mesmo assim, um site e um WhatsApp profissionais ajudam a ser encontrado.':'O WhatsApp Inteligente custa <b>29 €/mês</b>. Estes números dizem que a perda é <b>'+(r>=10?Math.round(r):r.toFixed(1).replace('.',','))+'× maior</b> do que o custo.'}
+function setSec(k){const d=S[k];$('val').max=k==='imobiliario'?10000:3000;$('val').step=k==='imobiliario'?50:5;$('val').min=k==='imobiliario'?50:5;$('msg').value=d[1];$('pct').value=d[3];$('val').value=d[2];calc()}
+$('sec').addEventListener('change',e=>setSec(e.target.value));['msg','pct','val'].forEach(i=>$(i).addEventListener('input',calc));
+const q=new URLSearchParams(location.search).get('setor');setSec(S[q]?q:'restaurante');if(S[q])$('sec').value=q;
+</script>
+</body>
+</html>
