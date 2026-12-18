@@ -2,4 +2,11 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://estudioponte.pt/</loc><changefreq>monthly</changefreq><priority>1.0</priority></url>
   <url><loc>https://estudioponte.pt/aquakarpa/</loc><changefreq>yearly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://estudioponte.pt/sites-para-restaurantes/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://estudioponte.pt/sites-para-oficinas/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://estudioponte.pt/sites-para-ginasios/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://estudioponte.pt/sites-para-cabeleireiros/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://estudioponte.pt/sites-para-pastelarias/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://estudioponte.pt/sites-para-imobiliarias/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://estudioponte.pt/calculadora/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
 </urlset>
