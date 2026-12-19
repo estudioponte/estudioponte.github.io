@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0d0e14">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Parceiros">
+<title>Portal dos Parceiros · Estúdio Ponte</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0e14;--bg2:#14151d;--card:#191a24;--ink:#f1eee8;--soft:#c4c0b8;--mute:#9b978f;--cob:#2443ff;--cob2:#7d93ff;--sun:#ff6a3d;--line:#2a2c3a;--ok:#3ddc97;--nav:68px}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{min-height:100vh;padding-bottom:calc(var(--nav) + env(safe-area-inset-bottom) + 16px)}
+h1,h2,h3{font-family:Unbounded,Inter,sans-serif;font-weight:700;line-height:1.2}
+a{color:var(--cob2)}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:640px;margin:0 auto;padding:0 18px}
+.top{display:flex;align-items:center;justify-content:space-between;padding:calc(14px + env(safe-area-inset-top)) 18px 12px;max-width:640px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:10px;font-family:Unbounded,sans-serif;font-weight:500;font-size:15px;color:var(--ink);text-decoration:none}
+.brand b{font-weight:700}
+.brand svg{width:34px;height:26px}
+.pill{font-size:12px;color:var(--soft);border:1px solid var(--line);border-radius:99px;padding:4px 10px;background:var(--bg2)}
+.view{display:none;animation:in .25s ease}
+.view.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.hello{padding:8px 0 18px}
+.hello h1{font-size:clamp(24px,7vw,32px)}
+.hello p{color:var(--soft);margin-top:6px}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:#1a1300;background:linear-gradient(90deg,#ffd36a,#ff9f45);border-radius:99px;padding:4px 10px;margin-top:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:14px}
+.card h2{font-size:16px;margin-bottom:10px}
+.card h3{font-size:14px;margin:14px 0 6px}
+.card p,.card li{color:var(--soft);font-size:15px}
+.card ul{padding-left:18px}
+.card li{margin:4px 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 10px;text-align:center}
+.stat b{display:block;font-family:Unbounded,sans-serif;font-size:20px;color:var(--ink)}
+.stat span{font-size:12px;color:var(--mute)}
+.stat.hi b{color:var(--ok)}
+.news{list-style:none;padding:0}
+.news li{padding:10px 0;border-top:1px solid var(--line)}
+.news li:first-child{border-top:0;padding-top:0}
+.news small{display:block;color:var(--mute);font-size:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:14px;padding:13px 18px;font-weight:600;font-size:15px;background:var(--cob);color:#fff;text-decoration:none;width:100%}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.btn.sun{background:var(--sun);color:#1b0c05}
+.btn:disabled{opacity:.6}
+.row{display:flex;gap:10px}
+.row>*{flex:1}
+@media(max-width:480px){form .row{flex-direction:column;gap:0}}
+.demos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.demo{display:block;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;text-decoration:none;color:var(--ink)}
+.demo .e{font-size:26px}
+.demo b{display:block;font-size:14px;margin-top:6px}
+.demo span{font-size:12px;color:var(--mute)}
+label{display:block;font-size:13px;color:var(--soft);margin:12px 0 6px}
+input,select,textarea{width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--ink);font:inherit;font-size:16px}
+textarea{min-height:80px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--cob);border-color:transparent}
+.check{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:14px;color:var(--soft)}
+.check input{width:20px;height:20px;flex:0 0 20px;margin-top:2px}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+.ok{color:var(--ok)}
+.err{color:#ff7d7d;font-size:14px;margin-top:10px;min-height:20px}
+.client{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-top:1px solid var(--line)}
+.client:first-of-type{border-top:0}
+.client b{display:block}
+.client small{color:var(--mute)}
+.tag{align-self:center;font-size:12px;border-radius:99px;padding:3px 10px;white-space:nowrap;border:1px solid var(--line);color:var(--soft)}
+.tag.ativo,.tag.fechado{color:#062a1a;background:var(--ok);border-color:var(--ok)}
+.tag.demo,.tag.contactado{color:var(--ink);background:#26306b;border-color:#26306b}
+.tag.perdido{color:var(--mute)}
+.empty{text-align:center;padding:10px 0;color:var(--mute)}
+.empty .e{font-size:34px;display:block;margin-bottom:6px}
+.msg{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:10px}
+.msg p{white-space:pre-wrap;color:var(--ink);font-size:14px}
+.msg .copy{margin-top:10px;width:auto;padding:8px 14px;font-size:13px}
+details{border-top:1px solid var(--line);padding:12px 0}
+details:first-of-type{border-top:0;padding-top:0}
+summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:10px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--mute)}
+details[open] summary::after{content:"–"}
+details p{margin-top:8px}
+.price{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:15px}
+.price:first-of-type{border-top:0}
+.price span{color:var(--soft)}
+.price b{white-space:nowrap}
+nav.bar{position:fixed;left:0;right:0;bottom:0;background:rgba(13,14,20,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:10}
+nav.bar .in{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);height:var(--nav)}
+nav.bar button{background:none;border:0;color:var(--mute);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px}
+nav.bar button i{font-style:normal;font-size:21px;line-height:1}
+nav.bar button.on{color:var(--ink)}
+nav.bar button.plus i{background:var(--sun);color:#1b0c05;width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700}
+#login.on{min-height:80vh;display:flex;flex-direction:column;justify-content:center}
+#login h1{font-size:clamp(24px,7vw,30px);margin-bottom:8px}
+#login p{color:var(--soft);margin-bottom:18px}
+#login input{text-transform:uppercase;letter-spacing:.12em;text-align:center;font-size:20px;font-family:Unbounded,sans-serif}
+.install{display:none}
+.toast{position:fixed;left:50%;bottom:calc(var(--nav) + 20px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ok);color:#062a1a;font-weight:600;font-size:14px;padding:10px 16px;border-radius:12px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:20}
+.toast.show{opacity:1}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="./" aria-label="Estúdio Ponte">
+    <svg viewBox="0 0 400 300" aria-hidden="true"><rect width="400" height="300" rx="60" fill="#191a24"/><circle cx="318" cy="62" r="22" fill="#ff6a3d"/><path d="M40 170 Q200 -30 360 170" fill="none" stroke="#2443ff" stroke-width="26" stroke-linecap="round"/><path d="M40 200 Q200 380 360 200" fill="none" stroke="#2443ff" stroke-width="18" stroke-linecap="round" opacity=".45"/></svg>
+    <span>estúdio / <b>ponte</b></span>
+  </a>
+  <span class="pill" id="who">Parceiros</span>
+</header>
+
+<main class="wrap">
+
+<!-- LOGIN -->
+<section id="login" class="view on">
+  <h1>Portal dos Parceiros</h1>
+  <p>Escreva o seu código de acesso. Foi-lhe enviado pelo Estúdio Ponte.</p>
+  <form id="loginForm" autocomplete="off">
+    <input id="code" inputmode="text" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX" aria-label="Código de acesso" required>
+    <label class="check"><input type="checkbox" id="remember" checked> Lembrar neste telemóvel</label>
+    <div class="err" id="loginErr" role="alert"></div>
+    <button class="btn" type="submit" id="loginBtn">Entrar</button>
+  </form>
+  <p class="note">Ainda não é parceiro? <a href="../">Saiba como funciona</a>.</p>
+</section>
+
+<!-- INÍCIO -->
+<section id="v-inicio" class="view">
+  <div class="hello">
+    <h1 id="hi">Olá!</h1>
+    <p id="zona"></p>
+    <span class="badge hidden" id="fundadora">🏆 Parceira fundadora</span>
+  </div>
+  <div class="stats">
+    <div class="stat"><b id="sClientes">0</b><span>clientes</span></div>
+    <div class="stat hi"><b id="sMes">0 €</b><span>por mês</span></div>
+    <div class="stat"><b id="sRecebido">0 €</b><span>recebido</span></div>
+  </div>
+  <div class="card">
+    <h2>Novidades</h2>
+    <ul class="news" id="news"></ul>
+  </div>
+  <div class="card">
+    <h2>Por onde começar</h2>
+    <ul>
+      <li>Escolha 3 negócios da sua zona com site fraco ou sem site.</li>
+      <li><b>Registe-os aqui antes de falar com eles</b>: ficam seus durante 90 dias.</li>
+      <li>Mostre a demonstração no telemóvel. Nós tratamos do resto.</li>
+    </ul>
+    <div class="row" style="margin-top:14px">
+      <button class="btn sun" data-go="novo">➕ Registar negócio</button>
+    </div>
+  </div>
+  <div class="card install" id="installCard">
+    <h2>Instalar no telemóvel</h2>
+    <p id="installTxt">Ponha o portal no ecrã inicial, com ícone, como uma app.</p>
+    <button class="btn ghost" id="installBtn" style="margin-top:12px">📲 Instalar</button>
+  </div>
+</section>
+
+<!-- DEMOS -->
+<section id="v-demos" class="view">
+  <div class="hello"><h1>Demonstrações</h1><p>Abra no telemóvel e mostre ao cliente na hora.</p></div>
+  <div class="demos">
+    <a class="demo" href="/exemplos/restaurante/" target="_blank" rel="noopener"><span class="e">🍲</span><b>Restaurante</b><span>Tasca do Largo</span></a>
+    <a class="demo" href="/exemplos/oficina/" target="_blank" rel="noopener"><span class="e">🚗</span><b>Oficina</b><span>Motorvia</span></a>
+    <a class="demo" href="/exemplos/cabeleireiro/" target="_blank" rel="noopener"><span class="e">✂️</span><b>Cabeleireiro</b><span>Studio Lume</span></a>
+    <a class="demo" href="/exemplos/pastelaria/" target="_blank" rel="noopener"><span class="e">🥐</span><b>Pastelaria</b><span>Forno da Praça</span></a>
+    <a class="demo" href="/exemplos/imobiliario/" target="_blank" rel="noopener"><span class="e">🏢</span><b>Construção e imobiliário</b><span>Horizonte Habitat</span></a>
+    <a class="demo" href="/exemplos/ginasio/" target="_blank" rel="noopener"><span class="e">🏋️</span><b>Ginásio</b><span>Forja</span></a>
+    <a class="demo" href="/exemplos/limpezas/" target="_blank" rel="noopener"><span class="e">🫧</span><b>Limpezas (inglês)</b><span>Shine</span></a>
+    <a class="demo" href="/crescer/" target="_blank" rel="noopener"><span class="e">📅</span><b>Plano Crescer</b><span>Marcações e avaliações</span></a>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <h2>Trabalhos reais</h2>
+    <div class="demos">
+      <a class="demo" href="/aquakarpa/" target="_blank" rel="noopener"><span class="e">🐟</span><b>AquaKarpa Koi</b><span>Viseu</span></a>
+      <a class="demo" href="https://comproterrenos.pt" target="_blank" rel="noopener"><span class="e">🌳</span><b>Compro Terrenos</b><span>comproterrenos.pt</span></a>
+    </div>
+    <p class="note">Dica: antes de visitar, peça-nos uma demonstração com a cara do negócio. Fazemos em poucos dias.</p>
+  </div>
+</section>
+
+<!-- NOVO CONTACTO -->
+<section id="v-novo" class="view">
+  <div class="hello"><h1>Registar negócio</h1><p>Registe antes de contactar. Fica seu durante 90 dias.</p></div>
+  <form class="card" id="leadForm" action="https://formsubmit.co/contacto@estudioponte.pt" method="POST">
+    <input type="hidden" name="_subject" id="leadSubject" value="Novo contacto de parceiro">
+    <input type="hidden" name="_template" value="table">
+    <input type="hidden" name="_captcha" value="false">
+    <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+    <input type="hidden" name="Parceiro" id="leadPartner">
+    <label for="lNeg">Nome do negócio *</label>
+    <input id="lNeg" name="Negócio" required maxlength="120">
+    <div class="row">
+      <div><label for="lLoc">Localidade *</label><input id="lLoc" name="Localidade" required maxlength="80"></div>
+      <div><label for="lSet">Setor</label>
+        <select id="lSet" name="Setor">
+          <option>Restaurante / café</option><option>Pastelaria / padaria</option><option>Cabeleireiro / estética</option><option>Oficina / automóvel</option><option>Construção / imobiliário</option><option>Ginásio</option><option>Loja</option><option>Limpezas / serviços</option><option>Outro</option>
+        </select></div>
+    </div>
+    <label for="lSite">Site ou página atual</label>
+    <input id="lSite" name="Site atual" placeholder="Facebook, site, ou &quot;não tem&quot;" maxlength="200">
+    <label for="lPes">Pessoa de contacto</label>
+    <input id="lPes" name="Pessoa" maxlength="80">
+    <label for="lTel">Telefone / WhatsApp do negócio</label>
+    <input id="lTel" name="Telefone" type="tel" inputmode="tel" maxlength="30">
+    <label for="lInt">O que precisa?</label>
+    <select id="lInt" name="Interesse">
+      <option>Ainda não sei</option><option>Site</option><option>WhatsApp automático</option><option>Redes sociais</option><option>Tudo Tratado</option>
+    </select>
+    <label for="lNot">Notas</label>
+    <textarea id="lNot" name="Notas" maxlength="800" placeholder="Ex.: site em baixo há meses, muitas avaliações no Google, dono simpático…"></textarea>
+    <label class="check"><input type="checkbox" name="Autorização" value="Sim" id="lAut"> O negócio já aceitou ser contactado pelo Estúdio Ponte</label>
+    <div class="err" id="leadErr" role="alert"></div>
+    <button class="btn sun" type="submit" id="leadBtn" style="margin-top:14px">Registar negócio</button>
+    <p class="note">Os dados do negócio servem só para esta apresentação. Não se partilham com ninguém.</p>
+  </form>
+  <div class="card hidden" id="leadOk">
+    <h2 class="ok">✓ Negócio registado</h2>
+    <p>Recebemos o registo. Fica seu durante 90 dias a contar de hoje. Avisamos assim que a demonstração estiver pronta.</p>
+    <button class="btn ghost" id="leadAgain" style="margin-top:14px">Registar outro</button>
+  </div>
+</section>
+
+<!-- CLIENTES -->
+<section id="v-clientes" class="view">
+  <div class="hello"><h1>Clientes e comissões</h1><p>Os seus negócios e o que já ganhou.</p></div>
+  <div class="card">
+    <h2>Os meus clientes</h2>
+    <div id="clientList"></div>
+  </div>
+  <div class="card">
+    <h2>Pagamentos</h2>
+    <div id="payList"></div>
+    <p class="note">Pagamos por transferência no início de cada mês, a partir de 25 € acumulados.</p>
+  </div>
+  <div class="card">
+    <h2>Como ganha</h2>
+    <div class="price"><span>Instalação de cada cliente</span><b>30%</b></div>
+    <div class="price"><span>Mensalidade no 1.º ano</span><b>10%</b></div>
+    <div class="price"><span>Mensalidade depois, enquanto ficar</span><b>5%</b></div>
+    <div class="price"><span>Bónus ao 5.º cliente</span><b>100 €</b></div>
+    <p class="note">A comissão de entrada é paga quando o cliente completa 30 dias connosco. A mensal, nos meses em que ele paga.</p>
+  </div>
+</section>
+
+<!-- KIT -->
+<section id="v-kit" class="view">
+  <div class="hello"><h1>Kit de vendas</h1><p>Mensagens prontas, preços e respostas.</p></div>
+
+  <div class="card">
+    <h2>Mensagens prontas</h2>
+    <div class="msg"><h3>Primeiro contacto (WhatsApp)</h3><p>Olá! Sou a {NOME}, trabalho com o Estúdio Ponte. Vi o vosso negócio e gostava de vos mostrar uma ideia para receberem mais clientes pelo telemóvel: um site moderno e o WhatsApp a responder sozinho. Posso mostrar-vos uma demonstração em 2 minutos? É sem compromisso. 😊</p><button class="btn ghost copy">📋 Copiar</button></div>
+    <div class="msg"><h3>Depois de mostrar a demo</h3><p>Obrigada pelo vosso tempo hoje! Aqui fica a demonstração para verem com calma: {LINK}
+Se gostarem, o Estúdio Ponte prepara uma proposta com a vossa marca. Qualquer dúvida, estou por aqui.</p><button class="btn ghost copy">📋 Copiar</button></div>
+    <div class="msg"><h3>Lembrete (passados 3 dias)</h3><p>Olá! Já tiveram oportunidade de ver a demonstração? Se quiserem, marcamos 10 minutos e explico tudo ao vivo. 😊</p><button class="btn ghost copy">📋 Copiar</button></div>
+  </div>
+
+  <div class="card">
+    <h2>Conversa de 2 minutos</h2>
+    <ul>
+      <li><b>Abrir:</b> "Vi o vosso negócio e gostei. Posso mostrar-vos uma coisa rápida?"</li>
+      <li><b>Problema:</b> "Hoje, quem vos procura no telemóvel encontra o quê?"</li>
+      <li><b>Mostrar:</b> abra a demonstração e deixe a pessoa mexer.</li>
+      <li><b>Fechar:</b> "Querem que o Estúdio Ponte prepare uma com a vossa marca? É grátis ver."</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>Respostas às dúvidas</h2>
+    <details><summary>"É caro."</summary><p>O WhatsApp Inteligente começa nos 29 €/mês, menos de 1 € por dia. Um só cliente a mais por mês já paga o serviço. E vê a demonstração antes de pagar.</p></details>
+    <details><summary>"Já tenho Facebook."</summary><p>O Facebook ajuda, mas não é seu: quem procura no Google não o encontra. O site fica em nome do negócio e o WhatsApp responde mesmo quando está ocupado.</p></details>
+    <details><summary>"Não tenho tempo."</summary><p>É por isso mesmo: o Estúdio Ponte trata de tudo. Só precisa de mandar umas fotos.</p></details>
+    <details><summary>"E se não gostar?"</summary><p>Não há fidelização. Vê a demonstração antes de decidir e pode cancelar a mensalidade quando quiser.</p></details>
+    <details><summary>"O domínio fica meu?"</summary><p>Sim. O domínio fica sempre em nome do negócio. Se um dia sair, leva-o consigo.</p></details>
+  </div>
+
+  <div class="card">
+    <h2>Preços</h2>
+    <div class="price"><span>WhatsApp Inteligente</span><b>29 €/mês · instalação 149 €</b></div>
+    <div class="price"><span>WhatsApp Pro</span><b>59 €/mês · instalação 249 €</b></div>
+    <div class="price"><span>Tudo Tratado</span><b>desde 149 €/mês · arranque 249 €</b></div>
+    <h3>Oferta de lançamento</h3>
+    <p>Para os 5 primeiros clientes: 30% de desconto na mensalidade nos primeiros 6 meses, em troca de uma opinião sincera. Sem fidelização.</p>
+    <p class="note">Nunca prometa preços ou serviços fora desta tabela. Propostas especiais, fale connosco primeiro.</p>
+  </div>
+
+  <div class="card">
+    <h2>Regras do parceiro</h2>
+    <ul>
+      <li>Registe o negócio aqui antes de o contactar.</li>
+      <li>Não insista com quem disse que não.</li>
+      <li>Sem publicidade em nome do Estúdio Ponte sem acordo.</li>
+      <li>Os contactos dos negócios servem só para a apresentação.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>Precisa de ajuda?</h2>
+    <p>Fale connosco por WhatsApp. Respondemos no próprio dia.</p>
+    <a class="btn" href="https://wa.me/351308811145" target="_blank" rel="noopener" style="margin-top:12px">💬 WhatsApp do Estúdio Ponte</a>
+    <button class="btn ghost" id="logout" style="margin-top:10px">Sair</button>
+  </div>
+</section>
+
+</main>
+
+<nav class="bar hidden" id="bar" aria-label="Menu">
+  <div class="in">
+    <button data-go="inicio" class="on"><i>🏠</i>Início</button>
+    <button data-go="demos"><i>📱</i>Demos</button>
+    <button data-go="novo" class="plus"><i>+</i>Registar</button>
+    <button data-go="clientes"><i>📊</i>Clientes</button>
+    <button data-go="kit"><i>💬</i>Kit</button>
+  </div>
+</nav>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+"use strict";
+var KEY="ep-portal-code", P=null;
+var $=function(id){return document.getElementById(id)};
+function norm(c){return String(c||"").toUpperCase().replace(/[^A-Z0-9]/g,"")}
+function b64(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
+function hex(buf){return Array.prototype.map.call(new Uint8Array(buf),function(x){return("0"+x.toString(16)).slice(-2)}).join("")}
+function eur(n){n=Number(n)||0;return (Math.round(n*100)/100).toLocaleString("pt-PT",{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2})+" €"}
+function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+function toast(t){var x=$("toast");x.textContent=t;x.classList.add("show");setTimeout(function(){x.classList.remove("show")},1800)}
+
+async function unlock(code){
+  var n=norm(code);
+  if(n.length<8) throw new Error("short");
+  var id=hex(await crypto.subtle.digest("SHA-256",new TextEncoder().encode("ep-portal:"+n))).slice(0,20);
+  var r=await fetch("d/"+id+".json",{cache:"no-store"});
+  if(!r.ok) throw new Error("nf");
+  var j=await r.json();
+  var base=await crypto.subtle.importKey("raw",new TextEncoder().encode(n),"PBKDF2",false,["deriveKey"]);
+  var key=await crypto.subtle.deriveKey({name:"PBKDF2",salt:b64(j.salt),iterations:j.iter,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["decrypt"]);
+  var pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:b64(j.iv)},key,b64(j.ct));
+  return JSON.parse(new TextDecoder().decode(pt));
+}
+
+function show(v){
+  document.querySelectorAll(".view").forEach(function(s){s.classList.remove("on")});
+  $("v-"+v).classList.add("on");
+  document.querySelectorAll("#bar button").forEach(function(b){b.classList.toggle("on",b.dataset.go===v)});
+  window.scrollTo(0,0);
+  try{history.replaceState(null,"","#"+v)}catch(e){}
+}
+
+var ESTADOS={registado:"Registado",contactado:"Contactado",demo:"Demo enviada",fechado:"Fechado",ativo:"Ativo",perdido:"Não avançou"};
+
+function render(){
+  var c=P.clientes||[], pg=P.pagamentos||[];
+  $("who").textContent=P.nome||"Parceiro";
+  $("hi").textContent="Olá, "+(P.nome||"parceiro")+"! 💚";
+  $("zona").textContent=(P.zona?"Zona: "+P.zona:"")+(P.desde?" · parceiro desde "+P.desde:"");
+  $("fundadora").classList.toggle("hidden",!P.fundadora);
+  var ativos=c.filter(function(x){return x.estado==="ativo"||x.estado==="fechado"});
+  var mes=ativos.reduce(function(s,x){return s+(Number(x.mensal)||0)*(x.ano2?0.05:0.10)},0);
+  var rec=pg.reduce(function(s,x){return s+(Number(x.valor)||0)},0);
+  $("sClientes").textContent=ativos.length;
+  $("sMes").textContent=eur(mes);
+  $("sRecebido").textContent=eur(rec);
+  var news=$("news");news.textContent="";
+  (P.novidades||[]).forEach(function(n){var li=el("li");li.appendChild(el("small",null,n.data||""));li.appendChild(el("span",null,n.texto||""));news.appendChild(li)});
+  if(!news.children.length) news.appendChild(el("li",null,"Sem novidades por agora."));
+  var cl=$("clientList");cl.textContent="";
+  if(!c.length){var e=el("div","empty");e.appendChild(el("span","e","🌱"));e.appendChild(el("span",null,"Ainda não tem clientes. Registe o primeiro negócio e começamos!"));cl.appendChild(e)}
+  c.forEach(function(x){
+    var r=el("div","client"),l=el("div");
+    l.appendChild(el("b",null,x.negocio||"—"));
+    l.appendChild(el("small",null,[x.plano,x.registado?"registado a "+x.registado:""].filter(Boolean).join(" · ")));
+    r.appendChild(l);r.appendChild(el("span","tag "+(ESTADOS[x.estado]?x.estado:""),ESTADOS[x.estado]||x.estado||""));
+    cl.appendChild(r);
+  });
+  var pl=$("payList");pl.textContent="";
+  if(!pg.length) pl.appendChild(el("p","empty","Ainda sem pagamentos."));
+  pg.forEach(function(x){var r=el("div","price");r.appendChild(el("span",null,(x.data||"")+(x.descricao?" · "+x.descricao:"")));r.appendChild(el("b",null,eur(x.valor)));pl.appendChild(r)});
+  document.querySelectorAll(".msg p").forEach(function(p){
+    if(!p.dataset.t)p.dataset.t=p.textContent;
+    p.textContent=p.dataset.t.replace(/\{NOME\}/g,P.nome||"").replace(/\{LINK\}/g,"estudioponte.pt");
+  });
+  $("leadPartner").value=(P.nome||"")+" ("+(P.zona||"")+")";
+}
+
+function enter(data){
+  P=data;render();
+  $("login").classList.remove("on");$("bar").classList.remove("hidden");
+  var h=(location.hash||"").slice(1);
+  show(["inicio","demos","novo","clientes","kit"].indexOf(h)>=0?h:"inicio");
+}
+
+$("loginForm").addEventListener("submit",async function(ev){
+  ev.preventDefault();
+  var btn=$("loginBtn"),code=$("code").value;
+  btn.disabled=true;btn.textContent="A entrar…";$("loginErr").textContent="";
+  try{
+    var d=await unlock(code);
+    try{ if($("remember").checked) localStorage.setItem(KEY,norm(code)); else localStorage.removeItem(KEY);}catch(e){}
+    enter(d);
+  }catch(e){
+    $("loginErr").textContent=e&&e.message==="short"?"O código tem 12 letras e números.":"Código não reconhecido. Confirme e tente outra vez.";
+  }
+  btn.disabled=false;btn.textContent="Entrar";
+});
+
+document.querySelectorAll("[data-go]").forEach(function(b){b.addEventListener("click",function(){show(b.dataset.go)})});
+
+document.addEventListener("click",function(e){
+  var b=e.target.closest(".copy");if(!b)return;
+  var t=b.parentNode.querySelector("p").textContent;
+  (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){toast("Copiado ✓")},function(){
+    var ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");toast("Copiado ✓")}catch(x){}ta.remove();
+  });
+});
+
+$("leadForm").addEventListener("submit",async function(ev){
+  ev.preventDefault();
+  var f=ev.target,btn=$("leadBtn");
+  if(!f.reportValidity())return;
+  $("leadSubject").value="Novo negócio registado por "+(P&&P.nome||"parceiro")+": "+$("lNeg").value;
+  btn.disabled=true;btn.textContent="A enviar…";$("leadErr").textContent="";
+  try{
+    var r=await fetch("https://formsubmit.co/ajax/contacto@estudioponte.pt",{method:"POST",headers:{"Accept":"application/json"},body:new FormData(f)});
+    if(!r.ok)throw 0;
+    f.reset();f.classList.add("hidden");$("leadOk").classList.remove("hidden");
+  }catch(e){$("leadErr").textContent="Não foi possível enviar. Verifique a internet e tente outra vez."}
+  btn.disabled=false;btn.textContent="Registar negócio";
+});
+$("leadAgain").addEventListener("click",function(){$("leadOk").classList.add("hidden");$("leadForm").classList.remove("hidden")});
+
+$("logout").addEventListener("click",function(){try{localStorage.removeItem(KEY)}catch(e){}location.href=location.pathname});
+
+// Instalar no ecrã inicial
+var deferred=null;
+window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();deferred=e;$("installCard").style.display="block"});
+$("installBtn").addEventListener("click",async function(){if(deferred){deferred.prompt();deferred=null;$("installCard").style.display="none"}});
+var ios=/iphone|ipad|ipod/i.test(navigator.userAgent), standalone=window.navigator.standalone||matchMedia("(display-mode: standalone)").matches;
+if(ios&&!standalone){$("installCard").style.display="block";$("installTxt").textContent="No iPhone: carregue em Partilhar (o quadrado com a seta) e depois em \"Adicionar ao ecrã principal\".";$("installBtn").style.display="none"}
+if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(function(){})}
+
+// Entrada automática
+var saved=null;try{saved=localStorage.getItem(KEY)}catch(e){}
+var q=new URLSearchParams(location.search).get("c");
+if(q){$("code").value=q;try{history.replaceState(null,"",location.pathname+location.hash)}catch(e){}}
+if(saved){unlock(saved).then(enter).catch(function(){try{localStorage.removeItem(KEY)}catch(e){}})}
+})();
+</script>
+</body>
+</html>
